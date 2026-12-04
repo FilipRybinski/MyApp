@@ -22,14 +22,14 @@ runs:
   using: "composite"
   steps:
     - name: Update Shared Settings
-      uses: devops-actions/json-to-file@v1.0.0
+      uses: devops-actions/json-to-file@v2.0.0
       with:
         filename: ${{ inputs.shared_settings_path }}
         json: ${{ inputs.shared_settings }}
 
     - name: Update Service Settings
       if: ${{ inputs.service_settings_path != '' && inputs.service_settings != '' }}
-      uses: devops-actions/json-to-file@v1.0.0
+      uses: devops-actions/json-to-file@v2.0.0
       with:
         filename: ${{ inputs.service_settings_path }}
         json: ${{ inputs.service_settings }}
