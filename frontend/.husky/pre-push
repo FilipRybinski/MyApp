@@ -1,0 +1,4 @@
+# Fast architecture checks before pushing: import graph rules (Dependency
+# Cruiser) and unused files/exports/dependencies (Knip). Run from frontend/.
+cd frontend || exit 1
+npm run --silent deps && npm run --silent knip

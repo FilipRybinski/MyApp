@@ -1,0 +1,43 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": false,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2022", "dom"],
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@myapp/shared/ui": ["./libs/shared/ui/src/index.ts"],
+      "@myapp/shared/ui/motion": ["./libs/shared/ui/src/motion.ts"],
+      "@zard/*": ["./libs/shared/ui/src/lib/*"],
+      "@myapp/shared/ui-layout": ["./libs/shared/ui-layout/src/index.ts"],
+      "@myapp/shared/util-config": ["./libs/shared/util-config/src/index.ts"],
+      "@myapp/auth/data-access": ["./libs/auth/data-access/src/index.ts"],
+      "@myapp/auth/feature-auth": ["./libs/auth/feature-auth/src/index.ts"],
+      "@myapp/marketing/feature-landing": [
+        "./libs/marketing/feature-landing/src/index.ts"
+      ],
+      "@myapp/marketing/feature-cv": [
+        "./libs/marketing/feature-cv/src/index.ts"
+      ],
+      "@myapp/dashboard/feature-shell": [
+        "./libs/dashboard/feature-shell/src/index.ts"
+      ],
+      "@myapp/shared/util-i18n": ["./libs/shared/util-i18n/src/index.ts"],
+      "@myapp/shared/util-i18n/testing": [
+        "./libs/shared/util-i18n/src/testing.ts"
+      ],
+      "@myapp/shared/util-models": ["./libs/shared/util-models/src/index.ts"],
+      "@myapp/shared/state": ["./libs/shared/state/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

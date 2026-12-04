@@ -1,0 +1,32 @@
+/*
+ * 1. Palette: raw colors, no meaning attached.
+ * FR-TECH brand colors are set directly in semantic.css (the design gives
+ * role-based values for light and dark). This file keeps the neutral and
+ * status scales. Components never use these directly.
+ * Format: oklch(L C H) is recommended (Tailwind v4 default), hex works too.
+ */
+:root {
+  /* Neutral: greys for surfaces, text and borders. */
+  --palette-neutral-0: oklch(1 0 0);
+  --palette-neutral-50: oklch(0.985 0 0);
+  --palette-neutral-100: oklch(0.97 0 0);
+  --palette-neutral-200: oklch(0.922 0 0);
+  --palette-neutral-300: oklch(0.87 0 0);
+  --palette-neutral-400: oklch(0.708 0 0);
+  --palette-neutral-500: oklch(0.556 0 0);
+  --palette-neutral-600: oklch(0.439 0 0);
+  --palette-neutral-700: oklch(0.371 0 0);
+  --palette-neutral-800: oklch(0.269 0 0);
+  --palette-neutral-900: oklch(0.205 0 0);
+  --palette-neutral-950: oklch(0.145 0 0);
+
+  /* Status colors. */
+  --palette-red-500: oklch(0.637 0.237 25.331);
+  --palette-red-600: oklch(0.577 0.245 27.325);
+  --palette-green-500: oklch(0.723 0.219 149.579);
+  --palette-green-600: oklch(0.627 0.194 149.214);
+  --palette-amber-500: oklch(0.769 0.188 70.08);
+  --palette-amber-600: oklch(0.666 0.179 58.318);
+  --palette-sky-500: oklch(0.685 0.169 237.323);
+  --palette-sky-600: oklch(0.588 0.158 241.966);
+}

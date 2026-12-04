@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "badge": "Darmowe aplikacje webowe dla każdego",
+    "titleLine1": "Przydatne narzędzia",
+    "titleLine2": "nie muszą",
+    "titleAccent": "kosztować",
+    "lead": "FR-TECH to zestaw darmowych aplikacji webowych z prostymi narzędziami na co dzień. Wybierz moduł i korzystaj od razu w przeglądarce — bez instalacji i bez opłat. A jeśli czegoś Ci brakuje, powiedz nam — może to będzie nasz następny moduł.",
+    "ctaRegister": "Załóż darmowe konto",
+    "ctaIdea": "Zaproponuj moduł",
+    "perks": {
+      "free": "Całkowicie za darmo",
+      "browser": "Działa w przeglądarce",
+      "noInstall": "Bez instalacji"
+    }
+  },
+  "modules": {
+    "badge": "Już wkrótce",
+    "title": "Pierwsze moduły są w drodze",
+    "text": "Pracujemy nad pierwszymi narzędziami. Załóż darmowe konto, żeby dostać dostęp od pierwszego dnia, albo podpowiedz nam, od czego zacząć."
+  },
+  "how": {
+    "title": "Jak to działa?",
+    "step1": {
+      "title": "Wybierz moduł",
+      "text": "Przejrzyj listę i znajdź narzędzie, które rozwiąże Twój problem."
+    },
+    "step2": {
+      "title": "Otwórz w przeglądarce",
+      "text": "Jedno kliknięcie i działa — bez instalacji i bez płatności."
+    },
+    "step3": {
+      "title": "Korzystaj i dziel się opinią",
+      "text": "Używaj ile chcesz, a swoimi uwagami pomóż ulepszać kolejne wersje."
+    }
+  },
+  "idea": {
+    "title": "Masz pomysł na narzędzie?",
+    "text": "Najlepsze narzędzia biorą się z codziennych problemów. Napisz, czego potrzebujesz — najczęściej zgłaszane pomysły trafiają na listę kolejnych darmowych modułów.",
+    "label": "Twój pomysł na moduł",
+    "placeholder": "Np. kalkulator domowego budżetu",
+    "submit": "Wyślij pomysł",
+    "empty": "Wpisz pomysł na moduł.",
+    "thanks": "Dziękujemy za pomysł!"
+  },
+  "developer": {
+    "title": "Szukasz programisty?",
+    "text": "Za FR-TECH stoi człowiek, nie korporacja. Zobacz moje CV, projekty i sposoby współpracy — chętnie pomogę także przy Twoim pomyśle.",
+    "link": "CV i współpraca"
+  }
+}

@@ -1,0 +1,101 @@
+<ng-container *transloco="let t">
+  <header class="flex justify-center">
+    <nav
+      [attr.aria-label]="t('nav.label')"
+      class="flex flex-wrap items-center justify-center gap-1 rounded-xl border border-border bg-nav py-1 ps-3 pe-1 shadow-card backdrop-blur-md"
+    >
+      <a
+        routerLink="/"
+        class="me-2.5 flex min-h-11 items-center rounded-lg"
+        [attr.aria-label]="t('brand.homeLink')"
+      >
+        <app-logo [size]="26" />
+      </a>
+
+      @for (item of links(); track item.labelKey) {
+        <a
+          [routerLink]="item.link"
+          [fragment]="item.fragment"
+          [attr.aria-current]="item.current ? 'page' : null"
+          class="hidden min-h-10 items-center rounded-lg px-3.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex"
+          [class.bg-accent]="item.current"
+          [class.text-foreground]="item.current"
+          >{{ t(item.labelKey) }}</a
+        >
+      }
+
+      <span
+        aria-hidden="true"
+        class="mx-1 hidden h-[22px] w-px bg-border sm:block"
+      ></span>
+      <app-language-toggle />
+      <app-theme-toggle />
+
+      @if (secondaryAction(); as action) {
+        <a
+          [routerLink]="action.link"
+          [fragment]="action.fragment"
+          class="hidden min-h-10 items-center rounded-lg px-3.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex"
+          >{{ t(action.labelKey) }}</a
+        >
+      }
+      <a
+        [routerLink]="primaryAction().link"
+        [fragment]="primaryAction().fragment"
+        class="ms-1 hidden min-h-10 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 sm:inline-flex"
+        >{{ t(primaryAction().labelKey) }}</a
+      >
+
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground sm:hidden"
+        [attr.aria-label]="menuOpen() ? t('menu.close') : t('menu.open')"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-controls]="menuId"
+        (click)="toggleMenu()"
+      >
+        <ng-icon
+          [name]="menuOpen() ? 'lucideX' : 'lucideMenu'"
+          size="20"
+          aria-hidden="true"
+        />
+      </button>
+    </nav>
+  </header>
+
+  @if (menuOpen()) {
+    <div
+      [id]="menuId"
+      class="mt-2.5 flex flex-col gap-0.5 rounded-xl border border-border bg-card p-2 shadow-card sm:hidden"
+    >
+      @for (item of links(); track item.labelKey) {
+        <a
+          [routerLink]="item.link"
+          [fragment]="item.fragment"
+          [attr.aria-current]="item.current ? 'page' : null"
+          class="flex min-h-11 items-center rounded-lg px-3.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+          [class.bg-accent]="item.current"
+          [class.text-foreground]="item.current"
+          (click)="closeMenu()"
+          >{{ t(item.labelKey) }}</a
+        >
+      }
+      @if (secondaryAction(); as action) {
+        <a
+          [routerLink]="action.link"
+          [fragment]="action.fragment"
+          class="flex min-h-11 items-center rounded-lg px-3.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+          (click)="closeMenu()"
+          >{{ t(action.labelKey) }}</a
+        >
+      }
+      <a
+        [routerLink]="primaryAction().link"
+        [fragment]="primaryAction().fragment"
+        class="mt-1 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3.5 font-semibold text-primary-foreground hover:bg-primary/90"
+        (click)="closeMenu()"
+        >{{ t(primaryAction().labelKey) }}</a
+      >
+    </div>
+  }
+</ng-container>

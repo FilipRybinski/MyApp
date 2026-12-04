@@ -1,0 +1,23 @@
+{
+  "name": "auth-feature-auth",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/auth/feature-auth/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:feature", "scope:auth"],
+  "// targets": "to see all targets run: nx show project auth-feature-auth --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/auth/feature-auth/tsconfig.lib.json --noEmit",
+          "tsc -p libs/auth/feature-auth/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

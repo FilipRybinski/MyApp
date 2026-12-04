@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "homeLink": "FR-TECH: home page",
+    "tagline": "Simple tools for everyone",
+    "copyright": "© {{ year }} FR-TECH"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "footerLabel": "Footer",
+    "start": "Home",
+    "modules": "Modules",
+    "howItWorks": "How it works",
+    "cv": "CV and collaboration",
+    "login": "Sign in",
+    "register": "Sign up",
+    "contactMe": "Get in touch",
+    "contact": "Contact",
+    "offer": "Offer",
+    "about": "About"
+  },
+  "menu": {
+    "open": "Menu",
+    "openPanel": "Open menu",
+    "close": "Close menu"
+  },
+  "theme": {
+    "toggle": "Toggle light / dark mode",
+    "dark": "Dark mode"
+  },
+  "language": {
+    "switch": "Change language to Polish",
+    "short": "PL"
+  },
+  "titles": {
+    "home": "FR-TECH: free tools for everyone",
+    "cv": "CV and collaboration | FR-TECH",
+    "login": "Sign in | FR-TECH",
+    "register": "Sign up | FR-TECH",
+    "dashboard": "Dashboard | FR-TECH",
+    "projects": "Projects | FR-TECH",
+    "messages": "Messages | FR-TECH",
+    "calendar": "Calendar | FR-TECH",
+    "files": "Files | FR-TECH",
+    "settings": "Settings | FR-TECH"
+  },
+  "pwa": {
+    "updateReady": "A new version of FR-TECH is available.",
+    "reload": "Reload",
+    "unrecoverable": "The app needs to reload to keep working correctly."
+  }
+}

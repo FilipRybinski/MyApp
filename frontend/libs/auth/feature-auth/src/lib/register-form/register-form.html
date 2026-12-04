@@ -1,0 +1,167 @@
+<ng-container *transloco="let t">
+  <div class="flex flex-col gap-1.5">
+    <h2 class="m-0 text-[28px] font-bold tracking-[-0.03em]">
+      {{ t('auth.register.title') }}
+    </h2>
+    <p class="m-0 text-[15px] text-muted-foreground">
+      {{ t('auth.register.subtitle') }}
+    </p>
+  </div>
+
+  <form class="flex flex-col gap-4" [formRoot]="form">
+    @for (field of textFields; track field.name) {
+      <div class="flex flex-col gap-1.5">
+        <label [for]="'register-' + field.name" [class]="labelClass">{{
+          t(field.label)
+        }}</label>
+        <input
+          z-input
+          type="text"
+          [id]="'register-' + field.name"
+          [autocomplete]="field.autocomplete"
+          [formField]="form[field.name]"
+          [class]="fieldClass"
+          [attr.aria-invalid]="error(field.name) ? true : null"
+          [attr.aria-describedby]="describedBy(field.name)"
+        />
+        @if (error(field.name); as key) {
+          <span
+            [id]="'register-' + field.name + '-error'"
+            [class]="errorClass"
+            >{{ t(key) }}</span
+          >
+        }
+      </div>
+    }
+
+    <div class="flex flex-col gap-1.5">
+      <label for="register-email" [class]="labelClass">{{
+        t('auth.register.email')
+      }}</label>
+      <input
+        z-input
+        id="register-email"
+        type="email"
+        autocomplete="email"
+        [formField]="form.email"
+        [placeholder]="t('auth.register.emailPlaceholder')"
+        [class]="fieldClass"
+        [attr.aria-invalid]="error('email') ? true : null"
+        [attr.aria-describedby]="describedBy('email')"
+      />
+      @if (error('email'); as key) {
+        <span id="register-email-error" [class]="errorClass">{{ t(key) }}</span>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="register-password" [class]="labelClass">{{
+        t('auth.register.password')
+      }}</label>
+      <div class="relative">
+        <input
+          z-input
+          id="register-password"
+          autocomplete="new-password"
+          [formField]="form.password"
+          [type]="showPassword() ? 'text' : 'password'"
+          [class]="fieldClass + ' pe-13'"
+          [attr.aria-invalid]="error('password') ? true : null"
+          [attr.aria-describedby]="
+            describedBy('password', 'register-password-hint')
+          "
+        />
+        <button
+          type="button"
+          class="absolute end-0.5 top-px inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          [attr.aria-label]="
+            showPassword() ? t('auth.password.hide') : t('auth.password.show')
+          "
+          [attr.aria-pressed]="showPassword()"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <ng-icon
+            [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'"
+            size="18"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+      @if (error('password'); as key) {
+        <span id="register-password-error" [class]="errorClass">{{
+          t(key)
+        }}</span>
+      } @else {
+        <span
+          id="register-password-hint"
+          class="text-[13px] text-muted-foreground"
+          >{{ t('auth.register.passwordHint') }}</span
+        >
+      }
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="register-confirmPassword" [class]="labelClass">{{
+        t('auth.register.confirmPassword')
+      }}</label>
+      <input
+        z-input
+        id="register-confirmPassword"
+        autocomplete="new-password"
+        [formField]="form.confirmPassword"
+        [type]="showPassword() ? 'text' : 'password'"
+        [class]="fieldClass"
+        [attr.aria-invalid]="error('confirmPassword') ? true : null"
+        [attr.aria-describedby]="describedBy('confirmPassword')"
+      />
+      @if (error('confirmPassword'); as key) {
+        <span id="register-confirmPassword-error" [class]="errorClass">{{
+          t(key)
+        }}</span>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <!-- No terms / privacy pages yet: plain text until they exist. -->
+      <z-checkbox
+        [formField]="form.terms"
+        zId="register-terms"
+        [zInvalid]="!!error('terms')"
+        class="items-start text-sm leading-[1.45] text-muted-foreground"
+        >{{ t('auth.register.termsBefore') }}
+        <span class="font-semibold text-brand">{{
+          t('auth.register.terms')
+        }}</span>
+        {{ t('auth.register.termsBetween') }}
+        <span class="font-semibold text-brand">{{
+          t('auth.register.privacy')
+        }}</span>.</z-checkbox
+      >
+      @if (error('terms'); as key) {
+        <span id="register-terms-error" [class]="errorClass">{{ t(key) }}</span>
+      }
+    </div>
+
+    @if (serverError(); as key) {
+      <p role="alert" class="m-0 text-sm font-medium text-destructive">
+        {{ t(key) }}
+      </p>
+    }
+
+    <button
+      z-button
+      type="submit"
+      [zLoading]="form().submitting()"
+      [class]="submitClass"
+    >
+      {{ t('auth.register.submit') }}
+    </button>
+  </form>
+
+  <p class="m-0 text-center text-sm text-muted-foreground">
+    {{ t('auth.register.haveAccount') }}
+    <button type="button" [class]="linkClass" (click)="switchToLogin.emit()">
+      {{ t('auth.register.signIn') }}
+    </button>
+  </p>
+</ng-container>

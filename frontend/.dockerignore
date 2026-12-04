@@ -1,0 +1,37 @@
+# Installed / generated in the image
+node_modules
+dist
+tmp
+out-tsc
+coverage
+.angular
+.nx/cache
+.nx/workspace-data
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
+.vitest
+test-output
+apps/web-e2e/test-output
+playwright-report
+__screenshots__
+**/vitest.config.*.timestamp*
+
+# Local / editor / VCS
+.git
+.idea
+.vscode
+.claude/worktrees
+.claude/settings.local.json
+.claude/notes
+*.log
+.DS_Store
+Thumbs.db
+
+# Capacitor native projects
+apps/web/android
+apps/web/ios
+
+# Docker files themselves
+Dockerfile
+.dockerignore

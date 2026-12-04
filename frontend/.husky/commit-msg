@@ -1,0 +1,9 @@
+# Conventional Commits check (commitlint.config.mjs). Git runs hooks from the
+# repository root (Y:\MyApp); the message file path is relative to it.
+msg_file="$1"
+case "$msg_file" in
+  /* | [A-Za-z]:*) ;;
+  *) msg_file="$(pwd)/$msg_file" ;;
+esac
+cd frontend || exit 1
+npx --no -- commitlint --edit "$msg_file"

@@ -1,0 +1,24 @@
+/*
+ * 4. Shape: corner radius (Tailwind derives rounded-sm...rounded-4xl from
+ * --radius in tailwind/theme.css), shadows and motion.
+ */
+:root {
+  --radius: 0.625rem;
+
+  --shadow-color: oklch(0 0 0 / 8%);
+  --elevation-1: 0 1px 2px 0 var(--shadow-color);
+  --elevation-2:
+    0 2px 6px -1px var(--shadow-color), 0 1px 3px -1px var(--shadow-color);
+  --elevation-3:
+    0 10px 20px -5px var(--shadow-color), 0 4px 8px -4px var(--shadow-color);
+
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  /* Theme switch cross-fade (SPEC §2: ~150 ms), used in base.css. */
+  --duration-theme: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --shadow-color: oklch(0 0 0 / 40%);
+}

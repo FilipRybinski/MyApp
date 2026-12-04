@@ -1,0 +1,23 @@
+{
+  "name": "auth-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/auth/data-access/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:data-access", "scope:auth"],
+  "// targets": "to see all targets run: nx show project auth-data-access --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/auth/data-access/tsconfig.lib.json --noEmit",
+          "tsc -p libs/auth/data-access/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

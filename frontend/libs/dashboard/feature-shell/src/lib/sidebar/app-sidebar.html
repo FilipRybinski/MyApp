@@ -1,0 +1,61 @@
+<ng-container *transloco="let t">
+  <div
+    class="flex h-16 flex-none items-center border-b border-sidebar-border px-[18px]"
+  >
+    <a
+      routerLink="/"
+      class="flex items-center rounded-lg"
+      [attr.aria-label]="t('brand.homeLink')"
+    >
+      <app-logo [size]="32" />
+    </a>
+  </div>
+
+  <nav
+    [attr.aria-label]="t('dashboard.sidebar.navLabel')"
+    class="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4"
+  >
+    <p class="mx-2.5 mt-0 mb-2 text-xs font-medium text-muted-foreground">
+      {{ t('dashboard.sidebar.heading') }}
+    </p>
+    @for (module of modules; track module.slug) {
+      <a
+        [routerLink]="[appPath, module.slug]"
+        routerLinkActive="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground"
+        ariaCurrentWhenActive="page"
+        class="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground sm:min-h-10"
+        (click)="navigated.emit()"
+      >
+        <ng-icon [name]="module.icon" size="18" aria-hidden="true" />
+        {{ t(module.label) }}
+      </a>
+    }
+  </nav>
+
+  <div class="flex flex-col gap-1.5 border-t border-sidebar-border p-3">
+    <div class="flex items-center gap-1">
+      <app-theme-toggle variant="switch" class="flex-1 px-2.5" />
+      <app-language-toggle />
+    </div>
+    @if (user(); as u) {
+      <div class="flex items-center gap-2.5 px-2.5 py-2">
+        <z-avatar [zFallback]="initials()" [zAlt]="fullName()" />
+        <div class="flex min-w-0 flex-1 flex-col">
+          <span class="truncate font-semibold">{{ fullName() }}</span>
+          <span class="truncate text-xs text-muted-foreground">{{
+            u.email
+          }}</span>
+        </div>
+        <button
+          type="button"
+          class="inline-flex size-11 flex-none items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          [attr.aria-label]="t('dashboard.sidebar.logout')"
+          [title]="t('dashboard.sidebar.logout')"
+          (click)="logout()"
+        >
+          <ng-icon name="lucideLogOut" size="18" aria-hidden="true" />
+        </button>
+      </div>
+    }
+  </div>
+</ng-container>

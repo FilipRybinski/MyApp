@@ -1,0 +1,88 @@
+{
+  "profile": {
+    "photo": "[Your photo]",
+    "status": "Open to collaboration",
+    "fullName": "[First Last]",
+    "role": "[Your role, e.g. Desktop and web application developer]",
+    "about": "I build FR-TECH because I believe good tools should be available to everyone. After hours of programming for others, I build free apps for everyone. [Add 1–2 sentences about yourself.]",
+    "downloadCv": "Download CV (PDF)",
+    "propose": "Propose a collaboration",
+    "cvSoon": "The PDF CV will be available soon."
+  },
+  "experience": {
+    "title": "Experience",
+    "current": {
+      "when": "[2024 – present]",
+      "role": "Creator · FR-TECH",
+      "where": "Own project",
+      "description": "[What you did and what you achieved.]"
+    },
+    "previous1": {
+      "when": "[year – year]",
+      "role": "[Position]",
+      "where": "[Company · city]",
+      "description": "[What you did and what you achieved.]"
+    },
+    "previous2": {
+      "when": "[year – year]",
+      "role": "[Position]",
+      "where": "[Company · city]",
+      "description": "[What you did and what you achieved.]"
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "angular": "Angular",
+    "typescript": "TypeScript",
+    "tailwind": "Tailwind CSS",
+    "zard": "ZardUI",
+    "other1": "[Skill]",
+    "other2": "[Skill]",
+    "other3": "[Skill]"
+  },
+  "projects": {
+    "title": "Projects",
+    "frtech": {
+      "name": "FR-TECH",
+      "description": "Simple tools for everyone"
+    },
+    "other": {
+      "name": "[Project name]",
+      "description": "[Short project description]"
+    }
+  },
+  "cooperation": {
+    "title": "How we can work together",
+    "commission": {
+      "title": "Commissioned project",
+      "text": "An app or a website, from the idea to the release."
+    },
+    "openSource": {
+      "title": "Joint open source project",
+      "text": "Have an idea for a free tool? Let's build it together."
+    },
+    "consulting": {
+      "title": "Consulting",
+      "text": "Help with choosing technologies, code review, advice."
+    },
+    "other": {
+      "title": "Other"
+    }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "replyTime": "I usually reply within {{ days }} business days.",
+    "name": "First name",
+    "email": "E-mail",
+    "type": "Type of collaboration",
+    "message": "Message",
+    "submit": "Send message",
+    "thanks": "Thank you for your message! I'll get back to you soon.",
+    "errors": {
+      "name": "Enter your first name.",
+      "emailRequired": "Enter your e-mail address.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "message": "Write a message."
+    }
+  }
+}

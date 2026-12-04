@@ -1,0 +1,23 @@
+{
+  "name": "shared-util-config",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/util-config/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:util", "scope:shared"],
+  "// targets": "to see all targets run: nx show project shared-util-config --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/shared/util-config/tsconfig.lib.json --noEmit",
+          "tsc -p libs/shared/util-config/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

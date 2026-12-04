@@ -1,0 +1,50 @@
+/* 6. Element defaults. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/*
+ * Smooth theme change (SPEC §2): PreferencesStore swaps the theme inside a
+ * view transition, the old and new page snapshots cross-fade in ~150 ms.
+ * Not a color transition on every element: that repaints the whole page on
+ * each frame and stutters.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-theme);
+  animation-timing-function: var(--ease-standard);
+}
+
+/*
+ * Overlay backdrop of zard Sheet / Dialog: FR-TECH scrim token instead of the
+ * fixed bg-black/10. Unlayered on purpose, so it wins over the utility class.
+ */
+.cdk-overlay-backdrop.bg-black\/10 {
+  background-color: var(--scrim);
+}

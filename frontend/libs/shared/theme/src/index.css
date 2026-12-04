@@ -1,0 +1,38 @@
+/*
+ * MyApp design system: the single entry point for all global styles.
+ * The app imports this file from apps/<app>/src/styles.css.
+ *
+ * Layers (each layer only uses the one above it):
+ *   1. tokens/palette.css     raw brand colors from the design (primitives)
+ *   2. tokens/semantic.css    roles: background, primary, border... (light + dark)
+ *   3. tokens/typography.css  fonts and type scale
+ *   4. tokens/shape.css       radius, shadows, motion
+ *   5. tailwind/theme.css     maps tokens to Tailwind utilities (bg-primary, rounded-lg...)
+ *   6. base.css               element defaults
+ *
+ * A new design usually means changing only palette.css and semantic.css.
+ */
+@layer ng-icon, theme, base, components, utilities;
+
+@import 'tailwindcss' source(none);
+@plugin 'tailwindcss-animate';
+
+/* Class names to scan: every app and lib in the workspace. */
+@source '../../../../apps';
+@source '../../../../libs';
+
+/* Dark mode is the .dark class on <html> (set by PreferencesStore). */
+@custom-variant dark (&:is(.dark *));
+
+@import './tokens/palette.css';
+@import './tokens/semantic.css';
+@import './tokens/typography.css';
+@import './tokens/shape.css';
+@import './tailwind/theme.css';
+
+/* zard/ui: core utilities, variants and optional extras. */
+@import '../../ui/src/lib/core/css/zard.css';
+@import './typeset.css';
+@import './utilities.css';
+
+@import './base.css';

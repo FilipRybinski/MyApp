@@ -14,16 +14,29 @@ inputs:
   namespace:
     description: "Namespace for the image (e.g., GitHub repository owner)"
     required: true
+  context:
+    description: "Build context directory (default: repository root)"
+    required: false
+    default: "."
 
 runs:
   using: "composite"
   steps:
-    - name: Build Docker Image
-      run: |
-        docker build -f ${{ inputs.dockerfile }} . --tag ${{ inputs.registry }}/${{ inputs.namespace }}/${{ inputs.image_name }}
-      shell: bash
+    # Buildx: needed for the GitHub Actions layer cache.
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
 
-    - name: Push Docker Image
-      run: |
-        docker push ${{ inputs.registry }}/${{ inputs.namespace }}/${{ inputs.image_name }}
-      shell: bash
+    # Layers (also the intermediate stages: npm ci, Playwright, dotnet restore)
+    # are cached per image in the GitHub Actions cache, so unchanged
+    # dependencies are not installed again on every run.
+    - name: Build and Push Docker Image
+      uses: docker/build-push-action@v7
+      with:
+        # Explicit path context: keeps files changed by earlier steps
+        # (override-settings), which the default Git context would not.
+        context: ${{ inputs.context }}
+        file: ${{ inputs.dockerfile }}
+        push: true
+        tags: ${{ inputs.registry }}/${{ inputs.namespace }}/${{ inputs.image_name }}:latest
+        cache-from: type=gha,scope=${{ inputs.image_name }}
+        cache-to: type=gha,mode=max,scope=${{ inputs.image_name }}

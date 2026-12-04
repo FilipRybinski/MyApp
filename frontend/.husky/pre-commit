@@ -1,0 +1,4 @@
+# The git repository is the parent folder (Y:\MyApp); the frontend lives in
+# frontend/. Lint and format the staged frontend files only.
+cd frontend || exit 1
+npx lint-staged

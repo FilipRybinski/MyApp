@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>FR-TECH – CV i współpraca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--background:#FFFFFF;--foreground:#0A1628;--card:#FFFFFF;--soft:#F2F7FF;--border:#D6E4F7;--muted-foreground:#52607A;--accent:#DBEAFE;--primary:#2563EB;--brand:#2563EB;--mk1:#1D4ED8;--mk2:#60A5FA;--nav:rgba(255,255,255,.85);--shadow:0 1px 2px rgba(10,22,40,.06),0 8px 24px rgba(37,99,235,.08);--dots:#D6E4F7}
+.app.dark{--background:#0D1424;--foreground:#EAF0FA;--card:#141D31;--soft:#101828;--border:#26344F;--muted-foreground:#A0AECA;--accent:#1C2D50;--primary:#2557E0;--brand:#7AA2FF;--mk1:#2F64F0;--mk2:#7AA2FF;--nav:rgba(20,29,49,.85);--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);--dots:#1E2A44}
+.app *{transition:background-color .15s,color .15s,border-color .15s}
+.hero-bg{background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:22px 22px}
+.nl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--muted-foreground);font-weight:500}
+.nl:hover,.nl.on{background:var(--accent);color:var(--foreground)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px}
+.pri{background:var(--primary);color:#fff}
+.sec{border:1px solid var(--border);background:var(--card)}
+.tag{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--soft);font-size:13px;font-weight:600}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;letter-spacing:-0.02em}
+.fld{width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--background);color:var(--foreground);font:15px Inter,sans-serif}
+.lb{font-size:13px;font-weight:600}
+.om{display:none!important}
+@media (max-width:640px){.hm{display:none!important}.om{display:flex!important}.h1x{font-size:38px!important}.mt{margin-top:40px!important}.pad{padding-left:16px!important;padding-right:16px!important}.cardp{padding:22px!important}.h2{font-size:28px!important}}
+</style>
+</helmet>
+<div class="app {{mode}}" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+  <div class="hero-bg pad" style="padding: 16px 24px 64px; border-bottom: 1px solid var(--border)">
+    <header style="display: flex; justify-content: center">
+      <nav aria-label="Główna nawigacja" style="display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px 4px 4px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--nav); box-shadow: var(--shadow); backdrop-filter: blur(8px)">
+        <a href="Landing.dc.html" style="display: flex; align-items: center; gap: 8px; margin-right: 10px">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.02em">FR<span style="color: var(--brand)">-TECH</span></span>
+        </a>
+        <a href="Landing.dc.html" class="nl hm">Start</a>
+        <a href="Landing.dc.html" class="nl hm">Moduły</a>
+        <a href="About.dc.html" class="nl on hm">CV i współpraca</a>
+        <span class="hm" aria-hidden="true" style="width: 1px; height: 22px; background: var(--border); margin: 0 4px"></span>
+        <button aria-label="Przełącz tryb jasny / ciemny" onClick="{{toggle}}" class="ib">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </sc-if>
+        </button>
+        <a href="#kontakt" class="pri hm" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: 4px; border-radius: 8px; font-weight: 600">Napisz do mnie</a>
+        <button class="ib om" aria-label="Menu" onClick="{{toggleMenu}}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </nav>
+    </header>
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="om" style="flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow)">
+      <a href="Landing.dc.html" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Start</a>
+      <a href="Landing.dc.html#moduly" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Moduły</a>
+      <a href="About.dc.html" class="nl on" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">CV i współpraca</a>
+      <a href="#kontakt" class="pri" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; justify-content: center; font-weight: 600; margin-top: 4px">Napisz do mnie</a>
+      </div>
+    </sc-if>
+
+    <section class="mt" style="max-width: 1112px; margin: 72px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+      <span style="width: 168px; height: 168px; border-radius: 32px; background: var(--accent); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); font-size: 13px; flex: none">[Twoje zdjęcie]</span>
+      <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px">
+        <span class="tag" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22C55E"></span>Otwarty na współpracę</span>
+        <h1 class="h1x" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.04em">[Imię Nazwisko]</h1>
+        <p style="margin: 0; font-size: 20px; font-weight: 500; color: var(--brand)">[Twoja rola, np. Programista aplikacji desktopowych i webowych]</p>
+        <p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: var(--muted-foreground)">Tworzę FR-TECH, bo wierzę, że dobre narzędzia powinny być dostępne dla każdego. Po godzinach programowania dla innych buduję darmowe aplikacje dla każdego. [Dopisz 1–2 zdania o sobie.]</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+          <a href="#" class="btn pri">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+            Pobierz CV (PDF)
+          </a>
+          <a href="#kontakt" class="btn sec">Zaproponuj współpracę</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="pad" style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section class="card cardp" style="padding: 28px">
+        <h2 class="h2" style="margin-bottom: 20px">Doświadczenie</h2>
+        <sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+          <div style="display: flex; gap: 18px; padding-bottom: 22px">
+            <div style="display: flex; flex-direction: column; align-items: center">
+              <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 3px solid var(--accent); margin-top: 4px"></span>
+              <span style="flex: 1; width: 2px; background: var(--border); margin-top: 6px"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 13px; font-weight: 600; color: var(--brand)">{{j.when}}</span>
+              <h3 style="margin: 0; font-size: 17px; font-weight: 600">{{j.role}}</h3>
+              <span style="font-size: 14px; color: var(--muted-foreground)">{{j.where}}</span>
+              <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted-foreground)">[Czym się zajmowałeś i co udało się osiągnąć.]</p>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section class="card cardp" style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h2 class="h2">Umiejętności</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{skills}}" as="k" hint-placeholder-count="8">
+            <span class="tag">{{k.label}}</span>
+          </sc-for>
+        </div>
+        <h2 class="h2" style="margin-top: 10px">Projekty</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="Landing.dc.html" style="flex: 1 1 220px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--soft); display: flex; flex-direction: column; gap: 4px">
+            <span style="font-weight: 600; font-size: 15px">FR-TECH</span>
+            <span style="font-size: 14px; color: var(--muted-foreground)">Proste narzędzia dla każdego</span>
+          </a>
+          <a href="#" style="flex: 1 1 220px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--soft); display: flex; flex-direction: column; gap: 4px">
+            <span style="font-weight: 600; font-size: 15px">[Nazwa projektu]</span>
+            <span style="font-size: 14px; color: var(--muted-foreground)">[Krótki opis projektu]</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px">
+      <section class="card cardp" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Jak możemy współpracować</h2>
+        <sc-for list="{{coops}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; gap: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 12px">
+            <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center; flex: none">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.d}}"></path></svg>
+            </span>
+            <div>
+              <h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 600">{{c.title}}</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted-foreground)">{{c.text}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section id="kontakt" class="card cardp" style="padding: 28px">
+        <h2 class="h2" style="margin-bottom: 6px">Napisz do mnie</h2>
+        <p style="margin: 0 0 18px; font-size: 14px; color: var(--muted-foreground)">Odpowiadam zwykle w ciągu [X] dni roboczych.</p>
+        <form style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="n" class="lb">Imię</label><input id="n" class="fld" type="text"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="e" class="lb">E-mail</label><input id="e" class="fld" type="email"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="t" class="lb">Rodzaj współpracy</label>
+            <select id="t" class="fld"><option>Projekt na zlecenie</option><option>Wspólny projekt open source</option><option>Konsultacje</option><option>Inne</option></select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="m" class="lb">Wiadomość</label><textarea id="m" class="fld" rows="4" style="resize: vertical"></textarea></div>
+          <button type="button" class="btn pri" style="border: 0; cursor: pointer; font-family: Inter, sans-serif">Wyślij wiadomość</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <footer style="margin-top: auto; border-top: 1px solid var(--border); background: var(--soft)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; letter-spacing: -0.02em">FR<span style="color: var(--brand)">-TECH</span></span>
+      <span style="color: var(--muted-foreground); font-size: 13px">© 2026 FR-TECH · Proste narzędzia dla każdego</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDark":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? (this.props.startDark ?? true);
+    return {
+      mode: dark ? 'dark' : '',
+      isDark: dark,
+      isLight: !dark,
+      menuOpen: !!s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      toggle: () => this.setState({ dark: !dark }),
+      jobs: [
+        { when: '[2024 – obecnie]', role: 'Twórca · FR-TECH', where: 'Projekt własny' },
+        { when: '[rok – rok]', role: '[Stanowisko]', where: '[Firma · miasto]' },
+        { when: '[rok – rok]', role: '[Stanowisko]', where: '[Firma · miasto]' }
+      ],
+      skills: [{ label: 'Angular' }, { label: 'TypeScript' }, { label: 'Tailwind CSS' }, { label: 'ZardUI' }, { label: '[Umiejętność]' }, { label: '[Umiejętność]' }, { label: '[Umiejętność]' }],
+      coops: [
+        { title: 'Projekt na zlecenie', text: 'Aplikacja lub strona zrobiona od pomysłu do wdrożenia.', d: 'M4 7h16v13H4zM9 7V4h6v3' },
+        { title: 'Wspólny projekt open source', text: 'Masz pomysł na darmowe narzędzie? Zbudujmy je razem.', d: 'M16 18l6-6-6-6M8 6l-6 6 6 6' },
+        { title: 'Konsultacje', text: 'Pomoc w wyborze technologii, przegląd kodu, porady.', d: 'M4 5h16v11H8l-4 4z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

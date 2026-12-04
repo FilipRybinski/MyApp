@@ -1,0 +1,222 @@
+<ng-container *transloco="let t">
+  <div class="border-b border-border bg-dots px-4 pt-4 pb-[88px] sm:px-6">
+    <app-public-navbar
+      [links]="navLinks"
+      [secondaryAction]="login"
+      [primaryAction]="register"
+    />
+
+    <section
+      data-reveal
+      class="mx-auto mt-10 flex max-w-[860px] flex-col items-center gap-[22px] text-center sm:mt-[88px]"
+    >
+      <span
+        data-reveal-item
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-soft px-3.5 py-1.5 text-[13px] font-semibold"
+      >
+        <span class="size-2 rounded-full bg-brand" aria-hidden="true"></span>
+        {{ t('landing.hero.badge') }}
+      </span>
+      <h1
+        data-reveal-item
+        class="m-0 text-[38px] leading-[1.04] font-bold tracking-[-0.045em] sm:text-[64px]"
+      >
+        {{ t('landing.hero.titleLine1') }}<br />{{
+          t('landing.hero.titleLine2')
+        }}
+        <span class="text-brand">{{ t('landing.hero.titleAccent') }}</span>.
+      </h1>
+      <p
+        data-reveal-item
+        class="m-0 max-w-[640px] text-lg leading-relaxed text-muted-foreground"
+      >
+        {{ t('landing.hero.lead') }}
+      </p>
+      <div
+        data-reveal-item
+        class="mt-1.5 flex flex-wrap justify-center gap-2.5"
+      >
+        <a
+          z-button
+          [routerLink]="paths.register"
+          class="h-12 rounded-[10px] px-[22px] text-[15px] font-semibold"
+          >{{ t('landing.hero.ctaRegister') }}</a
+        >
+        <a
+          z-button
+          zType="outline"
+          routerLink="/"
+          fragment="idea"
+          class="h-12 rounded-[10px] bg-card px-[22px] text-[15px] font-semibold dark:bg-card"
+          >{{ t('landing.hero.ctaIdea') }}</a
+        >
+      </div>
+      <ul
+        data-reveal-item
+        class="mt-2.5 flex list-none flex-wrap justify-center gap-[22px] p-0 text-sm font-medium text-muted-foreground"
+      >
+        @for (perk of perks; track perk) {
+          <li class="inline-flex items-center gap-2">
+            <ng-icon
+              name="lucideCheck"
+              size="18"
+              strokeWidth="2"
+              class="text-brand"
+              aria-hidden="true"
+            />
+            {{ t(perk) }}
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section
+    id="modules"
+    data-reveal
+    class="mx-auto box-border w-full max-w-[1160px] scroll-mt-4 px-4 pt-[88px] pb-10 sm:px-6"
+  >
+    <div
+      class="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-[22px] text-center shadow-card sm:px-10 sm:py-12"
+    >
+      <span
+        class="flex size-14 items-center justify-center rounded-[14px] bg-accent text-brand"
+      >
+        <ng-icon name="lucideLayoutGrid" size="26" aria-hidden="true" />
+      </span>
+      <span
+        class="rounded-full border border-border bg-soft px-2.5 py-0.5 text-xs font-semibold text-brand"
+        >{{ t('landing.modules.badge') }}</span
+      >
+      <h2 class="m-0 text-[28px] font-bold tracking-[-0.03em] sm:text-4xl">
+        {{ t('landing.modules.title') }}
+      </h2>
+      <p
+        class="m-0 max-w-[560px] text-base leading-relaxed text-muted-foreground"
+      >
+        {{ t('landing.modules.text') }}
+      </p>
+      <div class="mt-2 flex flex-wrap justify-center gap-2.5">
+        <a
+          z-button
+          [routerLink]="paths.register"
+          class="h-12 rounded-[10px] px-[22px] text-[15px] font-semibold"
+          >{{ t('landing.hero.ctaRegister') }}</a
+        >
+        <a
+          z-button
+          zType="outline"
+          routerLink="/"
+          fragment="idea"
+          class="h-12 rounded-[10px] bg-card px-[22px] text-[15px] font-semibold dark:bg-card"
+          >{{ t('landing.hero.ctaIdea') }}</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="how-it-works"
+    data-reveal
+    class="mx-auto box-border flex w-full max-w-[1160px] scroll-mt-4 flex-col gap-8 px-4 py-14 sm:px-6"
+  >
+    <h2
+      data-reveal-item
+      class="m-0 text-center text-[28px] font-bold tracking-[-0.03em] sm:text-4xl"
+    >
+      {{ t('landing.how.title') }}
+    </h2>
+    <ol class="m-0 flex list-none flex-wrap gap-5 p-0">
+      @for (step of steps; track step.n) {
+        <li data-reveal-item class="flex flex-[1_1_260px] items-start gap-4">
+          <span
+            class="flex size-11 flex-none items-center justify-center rounded-full bg-primary font-heading text-lg font-bold text-primary-foreground"
+            aria-hidden="true"
+            >{{ step.n }}</span
+          >
+          <div>
+            <h3 class="mt-1.5 mb-1.5 text-lg font-semibold">
+              {{ t(step.title) }}
+            </h3>
+            <p class="m-0 text-[15px] leading-normal text-muted-foreground">
+              {{ t(step.text) }}
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section
+    data-reveal
+    class="mx-auto box-border flex w-full max-w-[1160px] flex-wrap gap-5 px-4 pt-10 pb-24 sm:px-6"
+  >
+    <div
+      id="idea"
+      data-reveal-item
+      class="flex flex-[1_1_420px] scroll-mt-4 flex-col gap-3.5 rounded-2xl border border-border bg-card p-[22px] shadow-card sm:p-8"
+    >
+      <span
+        class="flex size-12 items-center justify-center rounded-xl bg-accent text-brand"
+      >
+        <ng-icon name="lucideLightbulb" size="24" aria-hidden="true" />
+      </span>
+      <h2 class="m-0 text-[26px] font-bold tracking-[-0.02em]">
+        {{ t('landing.idea.title') }}
+      </h2>
+      <p class="m-0 text-[15px] leading-relaxed text-muted-foreground">
+        {{ t('landing.idea.text') }}
+      </p>
+      <form class="mt-1.5 flex flex-wrap gap-2" [formRoot]="ideaForm">
+        <label for="idea-input" class="sr-only">{{
+          t('landing.idea.label')
+        }}</label>
+        <input
+          z-input
+          id="idea-input"
+          type="text"
+          [placeholder]="t('landing.idea.placeholder')"
+          [formField]="ideaForm.idea"
+          class="h-12 flex-[1_1_240px] rounded-[10px] bg-background px-3.5 text-[15px] md:text-[15px] dark:bg-background"
+        />
+        <button
+          z-button
+          type="submit"
+          class="h-12 rounded-[10px] px-[22px] text-[15px] font-semibold"
+        >
+          {{ t('landing.idea.submit') }}
+        </button>
+      </form>
+    </div>
+
+    <a
+      [routerLink]="paths.cv"
+      data-reveal-item
+      class="flex flex-[1_1_360px] flex-col gap-3.5 rounded-2xl border border-primary bg-primary p-[22px] text-primary-foreground shadow-card outline-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring sm:p-8"
+    >
+      <span
+        class="flex size-12 items-center justify-center rounded-xl bg-primary-foreground/15"
+      >
+        <ng-icon name="lucideUsers" size="24" aria-hidden="true" />
+      </span>
+      <h2 class="m-0 text-[26px] font-bold tracking-[-0.02em]">
+        {{ t('landing.developer.title') }}
+      </h2>
+      <p class="m-0 text-[15px] leading-relaxed text-primary-foreground/90">
+        {{ t('landing.developer.text') }}
+      </p>
+      <span
+        class="mt-auto inline-flex items-center gap-2 text-[15px] font-semibold"
+        >{{ t('landing.developer.link') }}
+        <ng-icon
+          name="lucideArrowRight"
+          size="18"
+          strokeWidth="2"
+          aria-hidden="true"
+        />
+      </span>
+    </a>
+  </section>
+
+  <app-footer [links]="footerLinks" />
+</ng-container>

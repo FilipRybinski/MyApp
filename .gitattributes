@@ -1,0 +1,20 @@
+# Line endings: LF in the repository and in the working copy, on every OS.
+# Overrides core.autocrlf, so Git no longer warns "LF will be replaced by CRLF".
+* text=auto eol=lf
+
+# Windows-only files keep CRLF (Visual Studio, cmd, PowerShell)
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

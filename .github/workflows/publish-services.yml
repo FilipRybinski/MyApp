@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      # One failing image (e.g. frontend tests) must not cancel the others.
+      fail-fast: false
       matrix:
         include:
           - name: "gateway"
@@ -63,6 +65,13 @@ jobs:
             settingsPath: ""
             settings_secret: ""
 
+          # Frontend PWA (nginx). The image build runs all checks and e2e tests.
+          - name: "web"
+            dockerPath: "./frontend/Dockerfile"
+            context: "./frontend"
+            settingsPath: ""
+            settings_secret: ""
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -74,6 +83,7 @@ jobs:
           password: ${{ secrets.REGISTRY_TOKEN }}
 
       - name: Override settings
+        if: ${{ matrix.name != 'web' }}
         uses: ./.github/actions/override-settings
         with:
           shared_settings_path: "./microservices/Shared/Shared.Infrastructure/sharedSettings.json"
@@ -89,3 +99,4 @@ jobs:
           image_name: ${{ matrix.name }}
           registry: ${{ env.REGISTRY }}
           namespace: ${{ needs.initialize-environment.outputs.repo_name }}
+          context: ${{ matrix.context || '.' }}

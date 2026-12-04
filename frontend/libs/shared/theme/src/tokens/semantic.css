@@ -1,0 +1,125 @@
+/*
+ * 2. Semantic tokens: what a color is for.
+ * Values come from the FR-TECH design (.fr-tech-design/theme/fr-tech-theme.css
+ * and mockups/Palette.dc.html). zard/ui components use these names (shadcn
+ * convention), so keep the names and change only the values. Every
+ * *-foreground is the text color on top of its pair.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #0a1628;
+
+  --card: #ffffff;
+  --card-foreground: #0a1628;
+  --popover: #ffffff;
+  --popover-foreground: #0a1628;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f8ff;
+  --secondary-foreground: #0a1628;
+  --muted: #f3f8ff;
+  --muted-foreground: #52607a;
+  --accent: #dbeafe;
+  --accent-foreground: #0a1628;
+
+  /* Not in the mockups' palette; values from SPEC §4.4. */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: var(--palette-green-600);
+  --success-foreground: var(--palette-neutral-50);
+  --warning: var(--palette-amber-500);
+  --warning-foreground: var(--palette-neutral-950);
+  --info: var(--palette-sky-600);
+  --info-foreground: var(--palette-neutral-50);
+
+  --border: #d6e4f7;
+  --input: #d6e4f7;
+  --ring: #93c5fd;
+
+  --chart-1: #93c5fd;
+  --chart-2: #60a5fa;
+  --chart-3: #2563eb;
+  --chart-4: #1d4ed8;
+  --chart-5: #1e3a8a;
+
+  --sidebar: #eff6ff;
+  --sidebar-foreground: #0a1628;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dbeafe;
+  --sidebar-accent-foreground: #0a1628;
+  --sidebar-border: #d6e4f7;
+  --sidebar-ring: #93c5fd;
+
+  /* FR-TECH roles. */
+  --brand: #2563eb; /* brand color in text: "-TECH", links, icons */
+  --soft: #f2f7ff; /* soft section background: footer, auth panel, tab track */
+  --logo-1: #1d4ed8; /* logo tiles */
+  --logo-2: #60a5fa; /* logo accent tile and dot */
+  --nav: rgb(255 255 255 / 0.85); /* translucent pill navbar */
+  --dots: #d6e4f7; /* dot pattern of hero sections */
+  --scrim: rgb(10 22 40 / 0.35); /* overlay under the mobile menu */
+  --shadow-card:
+    0 1px 2px rgb(10 22 40 / 0.06), 0 8px 24px rgb(37 99 235 / 0.08);
+  --shadow-card-strong:
+    0 1px 2px rgb(10 22 40 / 0.06), 0 12px 32px rgb(37 99 235 / 0.1);
+}
+
+.dark {
+  --background: #0d1424;
+  --foreground: #eaf0fa;
+
+  --card: #141d31;
+  --card-foreground: #eaf0fa;
+  --popover: #141d31;
+  --popover-foreground: #eaf0fa;
+
+  --primary: #2557e0;
+  --primary-foreground: #ffffff;
+  --secondary: #18233a;
+  --secondary-foreground: #eaf0fa;
+  --muted: #18233a;
+  --muted-foreground: #a0aeca;
+  --accent: #1c2d50;
+  --accent-foreground: #eaf0fa;
+
+  --destructive: #f87171;
+  --destructive-foreground: #0d1424;
+  --success: var(--palette-green-500);
+  --success-foreground: var(--palette-neutral-950);
+  --warning: var(--palette-amber-500);
+  --warning-foreground: var(--palette-neutral-950);
+  --info: var(--palette-sky-500);
+  --info-foreground: var(--palette-neutral-950);
+
+  --border: #26344f;
+  --input: #26344f;
+  --ring: #3b6ff0;
+
+  --chart-1: #bfd3ff;
+  --chart-2: #7aa2ff;
+  --chart-3: #3b6ff0;
+  --chart-4: #2557e0;
+  --chart-5: #1c2d50;
+
+  --sidebar: #101828;
+  --sidebar-foreground: #eaf0fa;
+  --sidebar-primary: #2557e0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c2d50;
+  --sidebar-accent-foreground: #eaf0fa;
+  --sidebar-border: #26344f;
+  --sidebar-ring: #3b6ff0;
+
+  --brand: #7aa2ff;
+  --soft: #101828;
+  --logo-1: #2f64f0;
+  --logo-2: #7aa2ff;
+  --nav: rgb(20 29 49 / 0.85);
+  --dots: #1e2a44;
+  --scrim: rgb(0 0 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-card-strong:
+    0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.3);
+}

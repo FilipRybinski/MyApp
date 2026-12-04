@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>FR-TECH</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="FR-TECH: darmowe aplikacje webowe z prostymi narzędziami na co dzień."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- PWA: manifest, browser UI color (kept in sync by PreferencesStore), iOS. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0d1424" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="FR-TECH" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <!--
+      Sets the theme class before the first paint (no light-theme flash).
+      Same localStorage key as PreferencesStore. FR-TECH defaults to dark.
+      theme-color values are the --background tokens (light / dark).
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          var dark =
+            t === 'dark' ||
+            (t === 'system' &&
+              matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', dark ? '#0d1424' : '#ffffff');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Włącz JavaScript, aby korzystać z FR-TECH.</noscript>
+  </body>
+</html>

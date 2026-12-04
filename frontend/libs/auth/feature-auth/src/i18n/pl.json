@@ -1,0 +1,81 @@
+{
+  "page": {
+    "heading": "Logowanie",
+    "headingRegister": "Rejestracja",
+    "claim": "Darmowe narzędzia.",
+    "claimAccent": "Proste i dla każdego.",
+    "lead": "Jedno konto daje dostęp do wszystkich modułów FR-TECH — działają w przeglądarce, bez instalacji i bez opłat.",
+    "perks": {
+      "free": "Wszystkie moduły za darmo",
+      "browser": "Działa w przeglądarce, bez instalacji",
+      "voice": "Twój głos decyduje o kolejnych narzędziach"
+    },
+    "back": "Strona główna",
+    "tabsLabel": "Logowanie lub rejestracja",
+    "tabLogin": "Logowanie",
+    "tabRegister": "Rejestracja"
+  },
+  "login": {
+    "title": "Witaj ponownie",
+    "subtitle": "Zaloguj się, aby korzystać z modułów.",
+    "email": "E-mail",
+    "emailPlaceholder": "ty@przyklad.pl",
+    "password": "Hasło",
+    "forgot": "Nie pamiętasz hasła?",
+    "remember": "Zapamiętaj mnie",
+    "submit": "Zaloguj się",
+    "noAccount": "Nie masz konta?",
+    "createAccount": "Załóż darmowe konto"
+  },
+  "register": {
+    "title": "Załóż darmowe konto",
+    "subtitle": "Zajmie Ci to mniej niż minutę.",
+    "name": "Imię",
+    "surname": "Nazwisko",
+    "username": "Nazwa użytkownika",
+    "email": "E-mail",
+    "emailPlaceholder": "ty@przyklad.pl",
+    "password": "Hasło",
+    "passwordHint": "Minimum 8 znaków, w tym co najmniej jedna cyfra.",
+    "confirmPassword": "Powtórz hasło",
+    "termsBefore": "Akceptuję",
+    "terms": "regulamin",
+    "termsBetween": "i",
+    "privacy": "politykę prywatności",
+    "submit": "Załóż konto",
+    "haveAccount": "Masz już konto?",
+    "signIn": "Zaloguj się"
+  },
+  "password": {
+    "show": "Pokaż hasło",
+    "hide": "Ukryj hasło"
+  },
+  "errors": {
+    "nameRequired": "Podaj imię.",
+    "surnameRequired": "Podaj nazwisko.",
+    "usernameRequired": "Podaj nazwę użytkownika.",
+    "length": "Od 3 do 15 znaków.",
+    "emailRequired": "Podaj adres e-mail.",
+    "emailInvalid": "Podaj poprawny adres e-mail.",
+    "passwordRequired": "Podaj hasło.",
+    "passwordWeak": "Minimum 8 znaków, w tym co najmniej jedna cyfra.",
+    "confirmRequired": "Powtórz hasło.",
+    "mismatch": "Hasła nie są takie same.",
+    "terms": "Zaakceptuj regulamin i politykę prywatności.",
+    "emailTaken": "Ten e-mail jest już zajęty.",
+    "usernameTaken": "Ta nazwa użytkownika jest zajęta.",
+    "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+    "generic": "Coś poszło nie tak. Spróbuj ponownie później.",
+    "server": {
+      "email": "Podaj poprawny adres e-mail.",
+      "username": "Nazwa użytkownika musi mieć od 3 do 15 znaków.",
+      "name": "Imię musi mieć od 3 do 15 znaków.",
+      "surname": "Nazwisko musi mieć od 3 do 15 znaków.",
+      "password": "Hasło musi mieć co najmniej 8 znaków."
+    }
+  },
+  "toast": {
+    "soon": "Funkcja będzie dostępna wkrótce.",
+    "registered": "Konto zostało utworzone. Sprawdź skrzynkę e-mail."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "singleQuote": true,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./libs/shared/theme/src/index.css",
+  "tailwindFunctions": ["mergeClasses"],
+  "overrides": [{ "files": "*.html", "options": { "parser": "angular" } }]
+}

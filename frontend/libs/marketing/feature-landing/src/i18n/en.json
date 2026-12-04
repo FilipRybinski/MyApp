@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "badge": "Free web apps for everyone",
+    "titleLine1": "Useful tools",
+    "titleLine2": "don't have to",
+    "titleAccent": "cost a thing",
+    "lead": "FR-TECH is a set of free web apps with simple everyday tools. Pick a module and use it right away in your browser — nothing to install, nothing to pay. And if something is missing, tell us — it might become our next module.",
+    "ctaRegister": "Create a free account",
+    "ctaIdea": "Suggest a module",
+    "perks": {
+      "free": "Completely free",
+      "browser": "Runs in the browser",
+      "noInstall": "Nothing to install"
+    }
+  },
+  "modules": {
+    "badge": "Coming soon",
+    "title": "The first modules are on their way",
+    "text": "We are working on the first tools. Create a free account to get access from day one, or tell us where to start."
+  },
+  "how": {
+    "title": "How does it work?",
+    "step1": {
+      "title": "Pick a module",
+      "text": "Browse the list and find the tool that solves your problem."
+    },
+    "step2": {
+      "title": "Open it in the browser",
+      "text": "One click and it works — nothing to install, nothing to pay."
+    },
+    "step3": {
+      "title": "Use it and share your feedback",
+      "text": "Use it as much as you like, and help improve the next versions with your feedback."
+    }
+  },
+  "idea": {
+    "title": "Have an idea for a tool?",
+    "text": "The best tools come from everyday problems. Tell us what you need — the most requested ideas make it onto the list of upcoming free modules.",
+    "label": "Your module idea",
+    "placeholder": "E.g. a household budget calculator",
+    "submit": "Send idea",
+    "empty": "Type your module idea.",
+    "thanks": "Thanks for your idea!"
+  },
+  "developer": {
+    "title": "Looking for a developer?",
+    "text": "FR-TECH is built by a person, not a corporation. See my CV, projects and ways to work together — I'm also happy to help with your idea.",
+    "link": "CV and collaboration"
+  }
+}

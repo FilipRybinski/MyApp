@@ -1,0 +1,43 @@
+{
+  "sidebar": {
+    "label": "Menu boczne",
+    "navLabel": "Moduły",
+    "heading": "Nawigacja",
+    "logout": "Wyloguj się"
+  },
+  "modules": {
+    "dashboard": {
+      "label": "Pulpit",
+      "description": "Przegląd najważniejszych informacji w jednym miejscu."
+    },
+    "projects": {
+      "label": "Projekty",
+      "description": "Wszystkie Twoje projekty i ich postępy."
+    },
+    "messages": {
+      "label": "Wiadomości",
+      "description": "Rozmowy i powiadomienia."
+    },
+    "calendar": {
+      "label": "Kalendarz",
+      "description": "Nadchodzące wydarzenia i terminy."
+    },
+    "files": {
+      "label": "Pliki",
+      "description": "Dokumenty i materiały w jednym miejscu."
+    },
+    "settings": {
+      "label": "Ustawienia",
+      "description": "Konfiguracja konta i preferencji."
+    }
+  },
+  "page": {
+    "export": "Eksportuj",
+    "addNew": "Dodaj nowy",
+    "section": "Sekcja {{ n }}",
+    "cardDescription": "[Opis karty]",
+    "content": "Zawartość",
+    "tableDescription": "[Opis tabeli]",
+    "status": "[Status]"
+  }
+}

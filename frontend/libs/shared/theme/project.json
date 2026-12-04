@@ -1,0 +1,8 @@
+{
+  "name": "shared-theme",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/theme/src",
+  "tags": ["type:theme", "scope:shared"],
+  "targets": {}
+}

@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "homeLink": "FR-TECH: strona główna",
+    "tagline": "Proste narzędzia dla każdego",
+    "copyright": "© {{ year }} FR-TECH"
+  },
+  "nav": {
+    "label": "Główna nawigacja",
+    "footerLabel": "Stopka",
+    "start": "Start",
+    "modules": "Moduły",
+    "howItWorks": "Jak to działa",
+    "cv": "CV i współpraca",
+    "login": "Zaloguj się",
+    "register": "Załóż konto",
+    "contactMe": "Napisz do mnie",
+    "contact": "Kontakt",
+    "offer": "Oferta",
+    "about": "O nas"
+  },
+  "menu": {
+    "open": "Menu",
+    "openPanel": "Otwórz menu",
+    "close": "Zamknij menu"
+  },
+  "theme": {
+    "toggle": "Przełącz tryb jasny / ciemny",
+    "dark": "Tryb ciemny"
+  },
+  "language": {
+    "switch": "Zmień język na angielski",
+    "short": "EN"
+  },
+  "titles": {
+    "home": "FR-TECH: darmowe narzędzia dla każdego",
+    "cv": "CV i współpraca | FR-TECH",
+    "login": "Logowanie | FR-TECH",
+    "register": "Rejestracja | FR-TECH",
+    "dashboard": "Pulpit | FR-TECH",
+    "projects": "Projekty | FR-TECH",
+    "messages": "Wiadomości | FR-TECH",
+    "calendar": "Kalendarz | FR-TECH",
+    "files": "Pliki | FR-TECH",
+    "settings": "Ustawienia | FR-TECH"
+  },
+  "pwa": {
+    "updateReady": "Dostępna jest nowa wersja FR-TECH.",
+    "reload": "Odśwież",
+    "unrecoverable": "Aplikacja wymaga ponownego załadowania, aby działać poprawnie."
+  }
+}

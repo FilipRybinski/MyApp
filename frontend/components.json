@@ -1,0 +1,21 @@
+{
+  "$schema": "https://zardui.com/schema.json",
+  "style": "css",
+  "icons": "lucide",
+  "rtl": false,
+  "projectType": "nx-library",
+  "appConfigFile": "",
+  "packageManager": "npm",
+  "tailwind": {
+    "css": "libs/shared/theme/src/index.css",
+    "baseColor": "neutral"
+  },
+  "baseUrl": "libs/shared/ui/src/lib",
+  "aliases": {
+    "components": "@zard/components",
+    "utils": "@zard/utils",
+    "core": "@zard/core",
+    "services": "@zard/services",
+    "blocks": "@zard/blocks"
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * 3. Typography. FR-TECH: Inter for text, Space Grotesk for headings and the
+ * logo. Both are loaded from Google Fonts in apps/web/src/index.html.
+ */
+:root {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+  --font-heading:
+    'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

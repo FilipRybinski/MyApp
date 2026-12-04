@@ -1,0 +1,43 @@
+{
+  "sidebar": {
+    "label": "Side menu",
+    "navLabel": "Modules",
+    "heading": "Navigation",
+    "logout": "Sign out"
+  },
+  "modules": {
+    "dashboard": {
+      "label": "Dashboard",
+      "description": "An overview of the most important information in one place."
+    },
+    "projects": {
+      "label": "Projects",
+      "description": "All your projects and their progress."
+    },
+    "messages": {
+      "label": "Messages",
+      "description": "Conversations and notifications."
+    },
+    "calendar": {
+      "label": "Calendar",
+      "description": "Upcoming events and deadlines."
+    },
+    "files": {
+      "label": "Files",
+      "description": "Documents and materials in one place."
+    },
+    "settings": {
+      "label": "Settings",
+      "description": "Account and preference settings."
+    }
+  },
+  "page": {
+    "export": "Export",
+    "addNew": "Add new",
+    "section": "Section {{ n }}",
+    "cardDescription": "[Card description]",
+    "content": "Content",
+    "tableDescription": "[Table description]",
+    "status": "[Status]"
+  }
+}

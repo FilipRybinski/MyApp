@@ -1,0 +1,22 @@
+{
+  "enabledMcpjsonServers": ["angular-cli", "nx-mcp", "zard-ui"],
+  "permissions": {
+    "allow": [
+      "Bash(npx nx:*)",
+      "Bash(npm exec nx:*)",
+      "Bash(npm run:*)",
+      "Bash(npm ls:*)",
+      "Bash(npm view:*)",
+      "Bash(npx zard-cli:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(npx prettier:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx ngc:*)",
+      "mcp__angular-cli",
+      "mcp__nx-mcp",
+      "mcp__zard-ui__list-components",
+      "mcp__zard-ui__get-component-docs",
+      "mcp__zard-ui__get-dependencies"
+    ]
+  }
+}

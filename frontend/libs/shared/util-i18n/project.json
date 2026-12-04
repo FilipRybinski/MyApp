@@ -1,0 +1,23 @@
+{
+  "name": "shared-util-i18n",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/util-i18n/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:util", "scope:shared"],
+  "// targets": "to see all targets run: nx show project shared-util-i18n --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/shared/util-i18n/tsconfig.lib.json --noEmit",
+          "tsc -p libs/shared/util-i18n/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

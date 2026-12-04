@@ -1,0 +1,88 @@
+{
+  "profile": {
+    "photo": "[Twoje zdjęcie]",
+    "status": "Otwarty na współpracę",
+    "fullName": "[Imię Nazwisko]",
+    "role": "[Twoja rola, np. Programista aplikacji desktopowych i webowych]",
+    "about": "Tworzę FR-TECH, bo wierzę, że dobre narzędzia powinny być dostępne dla każdego. Po godzinach programowania dla innych buduję darmowe aplikacje dla każdego. [Dopisz 1–2 zdania o sobie.]",
+    "downloadCv": "Pobierz CV (PDF)",
+    "propose": "Zaproponuj współpracę",
+    "cvSoon": "CV w PDF będzie dostępne wkrótce."
+  },
+  "experience": {
+    "title": "Doświadczenie",
+    "current": {
+      "when": "[2024 – obecnie]",
+      "role": "Twórca · FR-TECH",
+      "where": "Projekt własny",
+      "description": "[Czym się zajmowałeś i co udało się osiągnąć.]"
+    },
+    "previous1": {
+      "when": "[rok – rok]",
+      "role": "[Stanowisko]",
+      "where": "[Firma · miasto]",
+      "description": "[Czym się zajmowałeś i co udało się osiągnąć.]"
+    },
+    "previous2": {
+      "when": "[rok – rok]",
+      "role": "[Stanowisko]",
+      "where": "[Firma · miasto]",
+      "description": "[Czym się zajmowałeś i co udało się osiągnąć.]"
+    }
+  },
+  "skills": {
+    "title": "Umiejętności",
+    "angular": "Angular",
+    "typescript": "TypeScript",
+    "tailwind": "Tailwind CSS",
+    "zard": "ZardUI",
+    "other1": "[Umiejętność]",
+    "other2": "[Umiejętność]",
+    "other3": "[Umiejętność]"
+  },
+  "projects": {
+    "title": "Projekty",
+    "frtech": {
+      "name": "FR-TECH",
+      "description": "Proste narzędzia dla każdego"
+    },
+    "other": {
+      "name": "[Nazwa projektu]",
+      "description": "[Krótki opis projektu]"
+    }
+  },
+  "cooperation": {
+    "title": "Jak możemy współpracować",
+    "commission": {
+      "title": "Projekt na zlecenie",
+      "text": "Aplikacja lub strona zrobiona od pomysłu do wdrożenia."
+    },
+    "openSource": {
+      "title": "Wspólny projekt open source",
+      "text": "Masz pomysł na darmowe narzędzie? Zbudujmy je razem."
+    },
+    "consulting": {
+      "title": "Konsultacje",
+      "text": "Pomoc w wyborze technologii, przegląd kodu, porady."
+    },
+    "other": {
+      "title": "Inne"
+    }
+  },
+  "contact": {
+    "title": "Napisz do mnie",
+    "replyTime": "Odpowiadam zwykle w ciągu {{ days }} dni roboczych.",
+    "name": "Imię",
+    "email": "E-mail",
+    "type": "Rodzaj współpracy",
+    "message": "Wiadomość",
+    "submit": "Wyślij wiadomość",
+    "thanks": "Dziękuję za wiadomość! Odezwę się wkrótce.",
+    "errors": {
+      "name": "Podaj imię.",
+      "emailRequired": "Podaj adres e-mail.",
+      "emailInvalid": "Podaj poprawny adres e-mail.",
+      "message": "Napisz wiadomość."
+    }
+  }
+}

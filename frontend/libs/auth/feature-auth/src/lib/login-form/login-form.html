@@ -1,0 +1,108 @@
+<ng-container *transloco="let t">
+  <div class="flex flex-col gap-1.5">
+    <h2 class="m-0 text-[28px] font-bold tracking-[-0.03em]">
+      {{ t('auth.login.title') }}
+    </h2>
+    <p class="m-0 text-[15px] text-muted-foreground">
+      {{ t('auth.login.subtitle') }}
+    </p>
+  </div>
+
+  <form class="flex flex-col gap-4" [formRoot]="form">
+    <div class="flex flex-col gap-1.5">
+      <label for="login-email" [class]="labelClass">{{
+        t('auth.login.email')
+      }}</label>
+      <input
+        z-input
+        id="login-email"
+        type="email"
+        autocomplete="email"
+        [formField]="form.email"
+        [placeholder]="t('auth.login.emailPlaceholder')"
+        [class]="fieldClass"
+        [attr.aria-invalid]="error('email') ? true : null"
+        [attr.aria-describedby]="error('email') ? 'login-email-error' : null"
+      />
+      @if (error('email'); as key) {
+        <span id="login-email-error" [class]="errorClass">{{ t(key) }}</span>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-baseline justify-between">
+        <label for="login-password" [class]="labelClass">{{
+          t('auth.login.password')
+        }}</label>
+        <button
+          type="button"
+          class="text-[13px]"
+          [class]="linkClass"
+          (click)="forgotPassword()"
+        >
+          {{ t('auth.login.forgot') }}
+        </button>
+      </div>
+      <div class="relative">
+        <input
+          z-input
+          id="login-password"
+          autocomplete="current-password"
+          [formField]="form.password"
+          [type]="showPassword() ? 'text' : 'password'"
+          [class]="fieldClass + ' pe-13'"
+          [attr.aria-invalid]="error('password') ? true : null"
+          [attr.aria-describedby]="
+            error('password') ? 'login-password-error' : null
+          "
+        />
+        <button
+          type="button"
+          class="absolute end-0.5 top-px inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          [attr.aria-label]="
+            showPassword() ? t('auth.password.hide') : t('auth.password.show')
+          "
+          [attr.aria-pressed]="showPassword()"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <ng-icon
+            [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'"
+            size="18"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+      @if (error('password'); as key) {
+        <span id="login-password-error" [class]="errorClass">{{ t(key) }}</span>
+      }
+    </div>
+
+    <z-checkbox
+      [formField]="form.remember"
+      class="min-h-6 text-sm text-muted-foreground"
+      >{{ t('auth.login.remember') }}</z-checkbox
+    >
+
+    @if (serverError(); as key) {
+      <p role="alert" class="m-0 text-sm font-medium text-destructive">
+        {{ t(key) }}
+      </p>
+    }
+
+    <button
+      z-button
+      type="submit"
+      [zLoading]="form().submitting()"
+      [class]="submitClass"
+    >
+      {{ t('auth.login.submit') }}
+    </button>
+  </form>
+
+  <p class="m-0 text-center text-sm text-muted-foreground">
+    {{ t('auth.login.noAccount') }}
+    <button type="button" [class]="linkClass" (click)="switchToRegister.emit()">
+      {{ t('auth.login.createAccount') }}
+    </button>
+  </p>
+</ng-container>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wersja mobilna – menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--background:#FFFFFF;--foreground:#0A1628;--card:#FFFFFF;--sidebar:#EFF6FF;--border:#D6E4F7;--muted:#F3F8FF;--muted-foreground:#52607A;--accent:#DBEAFE;--primary:#2563EB;--brand:#2563EB;--mk1:#1D4ED8;--mk2:#60A5FA;--nav:rgba(255,255,255,.9);--shadow:0 1px 2px rgba(10,22,40,.06),0 8px 24px rgba(37,99,235,.08);--scrim:rgba(10,22,40,.35)}
+.app.dark{--background:#0D1424;--foreground:#EAF0FA;--card:#141D31;--sidebar:#101828;--border:#26344F;--muted:#18233A;--muted-foreground:#A0AECA;--accent:#1C2D50;--primary:#2557E0;--brand:#7AA2FF;--mk1:#2F64F0;--mk2:#7AA2FF;--nav:rgba(20,29,49,.9);--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);--scrim:rgba(0,0,0,.55)}
+.app *{transition:background-color .15s,color .15s,border-color .15s}
+.z-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--foreground);cursor:pointer;padding:0;flex:none}
+.z-nav{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;color:var(--muted-foreground);font-weight:500;font-size:14px;white-space:nowrap}
+.z-nav.on{background:var(--accent);color:var(--foreground)}
+.z-menu{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.z-menu.on{background:var(--primary);color:#fff}
+.z-switch{position:relative;width:40px;height:22px;border-radius:999px;background:var(--border);flex:none}
+.z-switch i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.app.dark .z-switch{background:var(--primary)}.app.dark .z-switch i{transform:translateX(18px)}
+.sk{height:9px;border-radius:5px;background:var(--border)}
+</style>
+</helmet>
+<div class="app {{mode}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+  <div style="height: 100%; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--sidebar)">
+      <button class="z-icon" aria-label="Otwórz menu" onClick="{{openMenu}}">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+        <span style="font-family: \'Space Grotesk\', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">FR<span style="color: var(--brand)">-TECH</span></span>
+      </div>
+      <button class="z-icon" aria-label="Przełącz tryb jasny / ciemny" onClick="{{toggle}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </sc-if>
+      </button>
+    </header>
+
+    <div style="display: flex; justify-content: center; padding: 14px 16px 0">
+      <nav aria-label="Główna nawigacja" style="display: flex; gap: 2px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--nav); box-shadow: var(--shadow); max-width: 100%; overflow-x: auto">
+        <sc-for list="{{navItems}}" as="n" hint-placeholder-count="4">
+          <a href="#" class="z-nav {{n.cls}}" onClick="{{n.pick}}">{{n.label}}</a>
+        </sc-for>
+      </nav>
+    </div>
+
+    <main style="display: flex; flex-direction: column; gap: 16px; padding: 20px 16px 32px">
+      <div>
+        <h1 style="margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">{{tabTitle}}</h1>
+        <p style="margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.45">{{tabDesc}}</p>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; min-height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: 500 14px Inter, sans-serif">Eksportuj</button>
+        <button style="flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font: 500 14px Inter, sans-serif">+ Dodaj nowy</button>
+      </div>
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+        <article style="padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">{{c.title}}</h2>
+          <p style="margin: 0; font-size: 13px; color: var(--muted-foreground)">[Opis karty]</p>
+          <div class="sk" style="width: 85%"></div>
+          <div class="sk" style="width: 55%"></div>
+        </article>
+      </sc-for>
+      <section style="border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow)">
+        <h2 style="margin: 0; padding: 16px 16px 10px; font-size: 16px; font-weight: 600">Zawartość</h2>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border)">
+            <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); flex: none"></span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px">
+              <div class="sk" style="width: {{r.w1}}"></div>
+              <div class="sk" style="width: {{r.w2}}; opacity: .6"></div>
+            </div>
+            <span style="padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--muted); font-size: 12px; font-weight: 600">[Status]</span>
+          </div>
+        </sc-for>
+      </section>
+    </main>
+  </div>
+
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeMenu}}" aria-hidden="true" style="position: absolute; inset: 0; background: var(--scrim)"></div>
+    <aside aria-label="Menu boczne" style="position: absolute; top: 0; left: 0; bottom: 0; width: 300px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--sidebar); border-right: 1px solid var(--border); box-shadow: 8px 0 30px rgba(0,0,0,.25)">
+      <div style="display: flex; align-items: center; gap: 10px; height: 68px; padding: 0 12px 0 18px; border-bottom: 1px solid var(--border)">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+        <span style="font-family: \'Space Grotesk\', Inter, sans-serif; flex: 1; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">FR<span style="color: var(--brand)">-TECH</span></span>
+        <button class="z-icon" aria-label="Zamknij menu" onClick="{{closeMenu}}" style="border: 0; background: transparent">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px">
+        <p style="margin: 0 12px 8px; font-size: 12px; font-weight: 500; color: var(--muted-foreground)">Nawigacja</p>
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+          <button class="z-menu {{t.cls}}" onClick="{{t.pick}}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+            {{t.label}}
+          </button>
+        </sc-for>
+      </div>
+      <div style="padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px">
+        <button role="switch" aria-checked="{{isDark}}" onClick="{{toggle}}" class="z-menu" style="justify-content: space-between">
+          <span>Tryb ciemny</span>
+          <span class="z-switch"><i></i></span>
+        </button>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px">
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); flex: none"></span>
+          <div style="display: flex; flex-direction: column; min-width: 0">
+            <span style="font-weight: 600">[Imię Nazwisko]</span>
+            <span style="font-size: 12px; color: var(--muted-foreground)">[email@domena.pl]</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDark":{"editor":"boolean","default":true},"startMenuOpen":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? (this.props.startDark ?? true);
+    const menuOpen = s.menu ?? (this.props.startMenuOpen ?? true);
+    const tab = s.tab || 'pulpit';
+    const nav = s.nav || 'start';
+    const T = [
+      { key: 'pulpit', label: 'Pulpit', d: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', desc: 'Przegląd najważniejszych informacji w jednym miejscu.' },
+      { key: 'projekty', label: 'Projekty', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', desc: 'Wszystkie Twoje projekty i ich postępy.' },
+      { key: 'wiadomosci', label: 'Wiadomości', d: 'M4 5h16v11H8l-4 4z', desc: 'Rozmowy i powiadomienia.' },
+      { key: 'kalendarz', label: 'Kalendarz', d: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', desc: 'Nadchodzące wydarzenia i terminy.' },
+      { key: 'pliki', label: 'Pliki', d: 'M6 3h8l4 4v14H6zM14 3v4h4', desc: 'Dokumenty i materiały w jednym miejscu.' },
+      { key: 'ustawienia', label: 'Ustawienia', d: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4', desc: 'Konfiguracja konta i preferencji.' }
+    ];
+    const N = [{ key: 'start', label: 'Start' }, { key: 'oferta', label: 'Oferta' }, { key: 'o-nas', label: 'O nas' }, { key: 'kontakt', label: 'Kontakt' }];
+    const cur = T.find((t) => t.key === tab) || T[0];
+    return {
+      mode: dark ? 'dark' : '',
+      isDark: dark,
+      isLight: !dark,
+      menuOpen,
+      toggle: () => this.setState({ dark: !dark }),
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
+      navItems: N.map((n) => ({ ...n, cls: n.key === nav ? 'on' : '', pick: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ nav: n.key }); } })),
+      tabs: T.map((t) => ({ ...t, cls: t.key === tab ? 'on' : '', pick: () => this.setState({ tab: t.key, menu: false }) })),
+      tabTitle: cur.label,
+      tabDesc: cur.desc,
+      cards: [{ title: 'Sekcja 1' }, { title: 'Sekcja 2' }],
+      rows: [{ w1: '60%', w2: '35%' }, { w1: '72%', w2: '45%' }, { w1: '50%', w2: '30%' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

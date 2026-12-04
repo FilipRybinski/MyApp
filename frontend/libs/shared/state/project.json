@@ -1,0 +1,23 @@
+{
+  "name": "shared-state",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/state/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:state", "scope:shared"],
+  "// targets": "to see all targets run: nx show project shared-state --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/shared/state/tsconfig.lib.json --noEmit",
+          "tsc -p libs/shared/state/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}
