@@ -1,3 +1,4 @@
+using MailKit;
 using MimeKit;
 using QueueMailer.Infrastructure.Mailbox.MailboxConnection;
 
@@ -10,7 +11,7 @@ internal sealed class MailboxPublisher(IMailboxConnector mailboxConnector) : IMa
         var mailbox = await mailboxConnector.GetSmtpClient();
         try
         {
-            await mailbox.SendAsync(message);
+            await mailbox.SendAsync(new SendRequest(message));
         }
         catch
         {
