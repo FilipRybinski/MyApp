@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>FR-TECH – ładowanie aplikacji</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+.app{--background:#FFFFFF;--foreground:#0A1628;--muted-foreground:#52607A;--border:#D6E4F7;--accent:#DBEAFE;--primary:#2563EB;--brand:#2563EB;--mk1:#1D4ED8;--mk2:#60A5FA;--destructive:#DC2626;--dots:#D6E4F7}
+.app.dark{--background:#0D1424;--foreground:#EAF0FA;--muted-foreground:#A0AECA;--border:#26344F;--accent:#1C2D50;--primary:#2557E0;--brand:#7AA2FF;--mk1:#2F64F0;--mk2:#7AA2FF;--destructive:#F87171;--dots:#1E2A44}
+.hero-bg{background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:22px 22px}
+@keyframes fxtile{0%,100%{opacity:1}40%{opacity:.25}}
+@keyframes fxbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.tile{animation:fxtile 1.4s ease-in-out infinite}
+.bar{animation:fxbar 1.3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tile,.bar{animation:none}.bar{transform:none;width:100%!important;opacity:.6}}
+</style>
+</helmet>
+<div class="app hero-bg {{mode}}" style="position: relative; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px 24px; background-color: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif">
+
+  <div role="status" aria-live="polite" style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+    <svg aria-hidden="true" width="88" height="88" viewBox="0 0 40 40">
+      <rect class="tile" x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1); animation-delay: 0s; {{animStyle}}"></rect>
+      <rect class="tile" x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1); animation-delay: .12s; {{animStyle}}"></rect>
+      <rect class="tile" x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1); animation-delay: .24s; {{animStyle}}"></rect>
+      <rect class="tile" x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1); animation-delay: .36s; {{animStyle}}"></rect>
+      <rect class="tile" x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2); animation-delay: .48s; {{animStyle}}"></rect>
+      <rect class="tile" x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1); animation-delay: .6s; {{animStyle}}"></rect>
+      <circle class="tile" cx="34" cy="34" r="5" style="fill: var(--mk2); animation-delay: .72s; {{animStyle}}"></circle>
+    </svg>
+    <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; line-height: 1">FR<span style="color: var(--brand)">-TECH</span></span>
+
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 6px">
+        <div aria-hidden="true" style="width: 168px; height: 4px; border-radius: 999px; background: var(--border); overflow: hidden">
+          <div class="bar" style="width: 40%; height: 100%; border-radius: 999px; background: var(--primary)"></div>
+        </div>
+        <span style="font-size: 14px; color: var(--muted-foreground)">{{status}}</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{error}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 340px; margin-top: 6px">
+        <span style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: var(--destructive)">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+          Nie udało się połączyć
+        </span>
+        <span style="font-size: 14px; line-height: 1.55; color: var(--muted-foreground)">Sprawdź połączenie z internetem. Jeśli problem się powtarza, spróbuj ponownie za chwilę.</span>
+        <button type="button" onClick="{{retry}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font: 600 15px Inter, sans-serif; cursor: pointer">Spróbuj ponownie</button>
+      </div>
+    </sc-if>
+  </div>
+
+  <span style="position: absolute; bottom: 24px; font-size: 12px; color: var(--muted-foreground)">Proste narzędzia dla każdego</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDark":{"editor":"boolean","default":true},"startState":{"editor":"enum","options":["loading","error"],"default":"loading"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ step: ((this.state && this.state.step) || 0) + 1 }), 1400);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state || {};
+    const dark = this.props.startDark ?? true;
+    const st = s.st ?? (this.props.startState ?? 'loading');
+    const STATUS = ['Wczytywanie aplikacji…', 'Pobieranie Twoich ustawień…', 'Sprawdzanie powiadomień…', 'Prawie gotowe…'];
+    return {
+      mode: dark ? 'dark' : '',
+      loading: st === 'loading',
+      error: st === 'error',
+      animStyle: st === 'error' ? 'animation: none' : '',
+      status: STATUS[(s.step || 0) % STATUS.length],
+      retry: () => this.setState({ st: 'loading', step: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

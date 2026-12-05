@@ -6,6 +6,8 @@ import {
   withProps,
 } from '@ngrx/signals';
 import { injectDispatch } from '@ngrx/signals/events';
+import { featureFlagsQueryKey } from '@myapp/shared/data-access-feature-flags';
+import { PreferencesStore } from '@myapp/shared/state';
 import { injectQuery, QueryClient } from '@tanstack/angular-query';
 
 import { AuthApi } from './auth-api';
@@ -14,6 +16,7 @@ import { authQueryKeys, sessionQueryOptions } from './auth-queries';
 import type {
   AuthStatus,
   Identity,
+  ResetPasswordRequest,
   SignInRequest,
   SignUpRequest,
 } from './models';
@@ -33,6 +36,7 @@ export const AuthStore = signalStore(
       _api: api,
       _queryClient: inject(QueryClient),
       _dispatch: injectDispatch(authEvents),
+      _preferences: inject(PreferencesStore),
       _session: injectQuery(() => sessionQueryOptions(api)),
     };
   }),
@@ -49,7 +53,7 @@ export const AuthStore = signalStore(
       isAuthenticated: computed(() => user() !== null),
     };
   }),
-  withMethods(({ _api, _queryClient, _dispatch }) => {
+  withMethods(({ _api, _queryClient, _dispatch, _preferences }) => {
     const setSession = (identity: Identity | null) =>
       _queryClient.setQueryData(authQueryKeys.session(), identity);
 
@@ -74,9 +78,37 @@ export const AuthStore = signalStore(
         return identity;
       },
 
-      /** Creates the account; the user still has to sign in afterwards. */
+      /**
+       * Creates the account; the user still has to sign in afterwards. The
+       * e-mails come in the language picked in the top bar.
+       */
       register(request: SignUpRequest): Promise<Identity> {
-        return _api.signUp(request);
+        return _api.signUp({ language: _preferences.language(), ...request });
+      },
+
+      /** Turns off notification e-mails (link from the e-mail); the masked address. */
+      unsubscribe(token: string): Promise<string> {
+        return _api.unsubscribe(token);
+      },
+
+      /** Confirms the e-mail address (link from the e-mail). Does not sign in. */
+      confirmEmail(token: string): Promise<void> {
+        return _api.confirmEmail(token);
+      },
+
+      /** Sends a new confirmation link; always succeeds for any address. */
+      resendConfirmationEmail(email: string): Promise<void> {
+        return _api.resendConfirmationEmail(email);
+      },
+
+      /** Sends a password reset link; always succeeds for any address. */
+      forgotPassword(email: string): Promise<void> {
+        return _api.forgotPassword(email);
+      },
+
+      /** Sets a new password from the e-mail link. Does not sign in. */
+      resetPassword(request: ResetPasswordRequest): Promise<void> {
+        return _api.resetPassword(request);
       },
 
       /**
@@ -89,8 +121,11 @@ export const AuthStore = signalStore(
         } catch {
           // The cookie may already be gone; the user is signed out locally anyway.
         } finally {
+          // Global data (session, feature flags) stays cached.
+          const global = [authQueryKeys.all()[0], featureFlagsQueryKey()[0]];
           _queryClient.removeQueries({
-            predicate: (query) => query.queryKey[0] !== 'auth',
+            predicate: (query) =>
+              !global.some((key) => key === query.queryKey[0]),
           });
           setSession(null);
           _dispatch.signedOut();

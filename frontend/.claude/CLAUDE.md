@@ -33,7 +33,9 @@ apps/web            app shell (routes, config, layout)
 apps/web-e2e        Playwright e2e
 libs/shared/ui      zard/ui components (@zard/*) + public API (@myapp/shared/ui)
 libs/shared/theme   design tokens and all global CSS (entry: src/index.css)
-libs/shared/state   global client state (NgRx SignalStore + events), tag type:state
+libs/shared/state   global client state (NgRx SignalStore + events: preferences, snackbar), tag type:state
+libs/notifications  notification bell (data-access + feature-bell), plugged into top bars via HEADER_ACTIONS
+libs/shared/data-access-feature-flags  backend feature flags, loaded at start (FeatureFlags; featureGuard in auth/data-access)
 ```
 
 New code goes into libraries split by domain and type (feature / ui / data-access / util); the app stays thin. Module boundaries are enforced by ESLint tags.
@@ -53,6 +55,7 @@ Start every frontend task with the `frontend` skill: it gives the work order and
 | `gsap`                                                      | animations, scroll reveal, links to page sections     |
 | `performance`                                               | lag, FPS drops, slow start/navigation, bundle size    |
 | `deprecations`                                              | deprecation audit, "deprecated" warnings, upgrades    |
+| `design-sync`                                               | `.fr-tech-design/` changed: implement the diff        |
 | `nx-generate`, `nx-run-tasks`, `nx-workspace`, `nx-plugins` | Nx generators, tasks, workspace questions             |
 
 MCP servers (`.mcp.json`): `angular-cli` (Angular docs and best practices), `nx-mcp` (workspace graph, Nx docs), `zard-ui` (component list, docs, install).
@@ -64,8 +67,14 @@ MCP servers (`.mcp.json`): `angular-cli` (Angular docs and best practices), `nx-
 
 - Colors only through theme tokens; no hex values or Tailwind palette colors in components.
 - Do not edit vendored zard/ui code in `libs/shared/ui/src/lib/{components,core,services,utils}`; wrap it instead.
+- Every route declares access with a guard on itself or a parent: `publicGuard`, `guestGuard`, `authGuard` or `featureGuard(flag)` (`@myapp/auth/data-access`); `app.routes.spec.ts` checks it. Flags live only in the backend FeatureFlags service.
 - Every new feature comes with tests; `npm run check` must pass before work is reported as done.
 - UI texts are Polish unless stated otherwise.
+- Backend errors go to the snackbar through `apiErrorInterceptor`; a request whose 4xx the UI shows itself passes `errorToast('unexpected')`, a background request `errorToast('none')` (`@myapp/shared/util-config`).
+
+## Working with the backend agent
+
+`../.claude/handoff/HANDOFF.md` (`Y:\MyApp\.claude\handoff\HANDOFF.md`) is the shared board of the backend and frontend sessions: function status per side, **API contract changes**, shared decisions, notes for the designer. The backend implements first and writes the contract there; Zod schemas follow that entry and the C# records it names, not SPEC tables. Read it before work driven by a mockup or the API, update the F column after.
 
 ## Design
 

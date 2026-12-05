@@ -51,6 +51,7 @@
   --color-logo-2: var(--logo-2);
   --color-nav: var(--nav);
   --color-scrim: var(--scrim);
+  --color-accent-soft: var(--accent-soft);
 
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
@@ -70,6 +71,7 @@
   --shadow-elevation-3: var(--elevation-3);
   --shadow-card: var(--shadow-card);
   --shadow-card-strong: var(--shadow-card-strong);
+  --shadow-dropdown: var(--shadow-dropdown);
 }
 
 /* Dot pattern of hero sections and the auth panel: class bg-dots. */

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
@@ -18,7 +18,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\RequestClient\RequestClient\RequestClient.csproj" />
+      <ProjectReference Include="..\..\InternalClient\InternalClient\InternalClient.csproj" />
       <ProjectReference Include="..\Shared.Application\Shared.Application.csproj" />
       <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
     </ItemGroup>
@@ -30,5 +30,9 @@
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
       <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MyApp.Shared.Tests.Unit" />
+  </ItemGroup>
 
 </Project>

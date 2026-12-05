@@ -1,0 +1,47 @@
+<app-auth-layout *transloco="let t">
+  @switch (state()) {
+    @case ('ask') {
+      <app-screen-heading
+        icon="lucideBellOff"
+        [title]="t('auth.unsubscribe.heading')"
+        [lead]="t('auth.unsubscribe.lead')"
+      />
+      <button
+        z-button
+        type="button"
+        [zLoading]="sending()"
+        [class]="submitClass"
+        (click)="unsubscribe()"
+      >
+        {{ t('auth.unsubscribe.submit') }}
+      </button>
+      <a z-button zType="outline" [routerLink]="homePath" class="h-11 w-full">{{
+        t('auth.layout.footerHome')
+      }}</a>
+    }
+    @default {
+      <div role="status" class="contents">
+        @if (state() === 'done') {
+          <app-screen-heading
+            icon="lucideCheck"
+            tone="primary"
+            [title]="t('auth.unsubscribe.doneTitle')"
+            [lead]="t('auth.unsubscribe.doneText', { email: maskedEmail() })"
+          />
+        } @else {
+          <app-screen-heading
+            icon="lucideClock"
+            [title]="t('auth.unsubscribe.invalidTitle')"
+            [lead]="t('auth.unsubscribe.invalidText')"
+          />
+        }
+      </div>
+      <a z-button [routerLink]="preferencesPath" [class]="submitClass">{{
+        t('auth.unsubscribe.preferences')
+      }}</a>
+      <a z-button zType="outline" [routerLink]="homePath" class="h-11 w-full">{{
+        t('auth.layout.footerHome')
+      }}</a>
+    }
+  }
+</app-auth-layout>

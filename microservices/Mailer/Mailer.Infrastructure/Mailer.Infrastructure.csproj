@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <InternalsVisibleTo Include="MyApp.Mailer.Tests.Unit" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
+      <ProjectReference Include="..\Mailer.Application\Mailer.Application.csproj" />
+      <ProjectReference Include="..\Mailer.Contracts\Mailer.Contracts.csproj" />
+      <ProjectReference Include="..\Mailer.Core\Mailer.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Handlebars.Net" Version="2.5.0" />
+        <PackageReference Include="MailKit" Version="5.0.0"/>
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="8.5.12" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <!-- Copies of frontend/.fr-tech-design/emails (the design is the source of truth). -->
+      <EmbeddedResource Include="Mailbox\Templates\*.html;Mailbox\Templates\*.txt" LogicalName="Mailer.Templates.%(Filename)%(Extension)" />
+      <!-- English translations of the same templates (keep them in step with the Polish ones). -->
+      <EmbeddedResource Include="Mailbox\Templates\en\*.html;Mailbox\Templates\en\*.txt" LogicalName="Mailer.Templates.en.%(Filename)%(Extension)" />
+    </ItemGroup>
+
+</Project>

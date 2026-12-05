@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CannotMessageYourself" xml:space="preserve">
+    <value>You cannot send a message to yourself.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="Email_Reply" xml:space="preserve">
+    <value>Reply</value>
+    <comment>E-mail button for a user message.</comment>
+  </data>
+  <data name="Email_ViewNotification" xml:space="preserve">
+    <value>View notification</value>
+    <comment>E-mail button.</comment>
+  </data>
+  <data name="Field_ExpiresAt" xml:space="preserve">
+    <value>Expiry date</value>
+  </data>
+  <data name="Field_Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Field_Ids" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Field_Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Field_RecipientId" xml:space="preserve">
+    <value>Recipient</value>
+  </data>
+  <data name="Field_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Field_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="InvalidAnnouncementType" xml:space="preserve">
+    <value>Choose the type: update or admin.</value>
+    <comment>Validation, code INVALID_TYPE.</comment>
+  </data>
+  <data name="InvalidCursor" xml:space="preserve">
+    <value>The page cursor is invalid. Reload the list.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="InvalidFilter" xml:space="preserve">
+    <value>Unknown filter "{0}". Use all, updates or messages.</value>
+    <comment>Exception key. {0} = value sent.</comment>
+  </data>
+  <data name="InvalidLink" xml:space="preserve">
+    <value>Enter an app path starting with "/" or an https address.</value>
+    <comment>Validation, code INVALID_LINK.</comment>
+  </data>
+  <data name="Label_Admin" xml:space="preserve">
+    <value>Administrator</value>
+    <comment>Label of type admin.</comment>
+  </data>
+  <data name="Label_Update" xml:space="preserve">
+    <value>Update</value>
+    <comment>Label of type update.</comment>
+  </data>
+  <data name="Label_User" xml:space="preserve">
+    <value>Message</value>
+    <comment>Label of type user.</comment>
+  </data>
+  <data name="MessageTitle" xml:space="preserve">
+    <value>{0} sent you a message</value>
+    <comment>Title of a user message. {0} = "Anna K.".</comment>
+  </data>
+  <data name="MustBeFuture" xml:space="preserve">
+    <value>The date must be in the future.</value>
+    <comment>Validation, code MUST_BE_FUTURE.</comment>
+  </data>
+  <data name="NotificationNotFound" xml:space="preserve">
+    <value>The notification does not exist or has been removed.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="RecipientNotFound" xml:space="preserve">
+    <value>The recipient does not exist.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="TooManyIds" xml:space="preserve">
+    <value>You can restore at most {0} notifications at once.</value>
+    <comment>Validation, code TOO_MANY_ITEMS. {0} = limit.</comment>
+  </data>
+  <data name="TooManyMessages" xml:space="preserve">
+    <value>You are sending messages too often. Try again in {0} min.</value>
+    <comment>Exception key. {0} = minutes.</comment>
+  </data>
+</root>

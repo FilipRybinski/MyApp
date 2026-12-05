@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
@@ -8,6 +8,19 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Shared\Shared.Application\Shared.Application.csproj" />
+      <ProjectReference Include="..\..\Mailer\Mailer.Contracts\Mailer.Contracts.csproj" />
+      <ProjectReference Include="..\Notification.Contracts\Notification.Contracts.csproj" />
+      <ProjectReference Include="..\Notification.Core\Notification.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="FluentValidation" Version="12.2.0" />
+      <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <InternalsVisibleTo Include="MyApp.Notification.Tests.Unit" />
     </ItemGroup>
 
 </Project>

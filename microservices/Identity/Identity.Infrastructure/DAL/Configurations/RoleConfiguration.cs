@@ -8,6 +8,7 @@ internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
 {
     public void Configure(EntityTypeBuilder<Role> builder)
     {
-        builder.HasMany(u => u.Identities).WithOne(u => u.Role);
+        // The default role is looked up by name on every sign-up.
+        builder.HasIndex(r => r.Name).IsUnique();
     }
 }

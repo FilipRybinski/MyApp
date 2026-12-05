@@ -1,11 +1,16 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Logo } from '@myapp/shared/ui';
 import type { CommonKey } from '@myapp/shared/util-i18n';
 import type { NavLink } from '@myapp/shared/util-models';
 
-/** Page footer on the soft background: logo with tagline, links, copyright. */
+import { VISITOR, visibleLinks } from '../session/visitor';
+
+/**
+ * Page footer on the soft background: logo with tagline, links, copyright.
+ * With the panel on, links to the landing page are hidden (it redirects to the dashboard).
+ */
 @Component({
   selector: 'app-footer',
   imports: [RouterLink, TranslocoDirective, Logo],
@@ -21,12 +26,12 @@ import type { NavLink } from '@myapp/shared/util-models';
           t('brand.tagline')
         }}</span>
       </span>
-      @if (links().length) {
+      @if (visibleLinks().length) {
         <nav
           [attr.aria-label]="t('nav.footerLabel')"
           class="flex flex-wrap gap-1"
         >
-          @for (item of links(); track item.labelKey) {
+          @for (item of visibleLinks(); track item.labelKey) {
             <a
               [routerLink]="item.link"
               [fragment]="item.fragment"
@@ -44,5 +49,9 @@ import type { NavLink } from '@myapp/shared/util-models';
 })
 export class Footer {
   readonly links = input<readonly NavLink<CommonKey>[]>([]);
+  private readonly visitor = inject(VISITOR);
+  protected readonly visibleLinks = computed(() =>
+    visibleLinks(this.links(), this.visitor()),
+  );
   protected readonly year: number = new Date().getFullYear();
 }

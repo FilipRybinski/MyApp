@@ -1,5 +1,5 @@
 /* FR-TECH – motyw dla ZardUI / Tailwind CSS v4
-   Wygenerowane z makiet (04.12.2026). Nazwy zmiennych w konwencji shadcn/ui, z której korzysta ZardUI.
+   Wygenerowane z makiet (05.12.2026). Nazwy zmiennych w konwencji shadcn/ui, z której korzysta ZardUI.
    Tryb ciemny: klasa .dark na <html>. */
 
 :root {
@@ -16,6 +16,9 @@
   --muted-foreground: #52607A;
   --accent: #DBEAFE;
   --accent-foreground: #0A1628;
+  --destructive: #DC2626;
+  --success: #15803D;
+  --warning: #B45309;
   --border: #D6E4F7;
   --input: #D6E4F7;
   --ring: #93C5FD;
@@ -51,6 +54,9 @@
   --muted-foreground: #A0AECA;
   --accent: #1C2D50;
   --accent-foreground: #EAF0FA;
+  --destructive: #F87171;
+  --success: #4ADE80;
+  --warning: #FBBF24;
   --border: #26344F;
   --input: #26344F;
   --ring: #3B6FF0;

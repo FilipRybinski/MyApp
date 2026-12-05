@@ -9,27 +9,29 @@ namespace Identity.Infrastructure.DAL.Initializer;
 
 internal sealed class DatabaseInitializer(IServiceProvider serviceProvider) : IHostedService
 {
-    public Task StartAsync(CancellationToken cancellationToken)
+    private static readonly string[] Roles =
+    [
+        UserRoleDictionary.User,
+        UserRoleDictionary.Moderator,
+        UserRoleDictionary.Administrator
+    ];
+
+    public async Task StartAsync(CancellationToken cancellationToken)
     {
-        using (var scope = serviceProvider.CreateScope())
+        await using var scope = serviceProvider.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        await dbContext.Database.MigrateAsync(cancellationToken);
+
+        var existing = await dbContext.Roles.Select(r => r.Name).ToListAsync(cancellationToken);
+        var missing = Roles.Except(existing).Select(name => new Role(name)).ToList();
+        if (missing.Count == 0)
         {
-            var dbContext = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
-            dbContext.Database.Migrate();
-            if (dbContext.Roles.Any()) return Task.CompletedTask;
-            dbContext.Roles.AddRange(new List<Role>()
-            {
-                new Role(UserRoleDictionary.User),
-                new Role(UserRoleDictionary.Moderator),
-                new Role(UserRoleDictionary.Administrator)
-            });
-            dbContext.SaveChanges();
+            return;
         }
 
-        return Task.CompletedTask;
+        dbContext.Roles.AddRange(missing);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public Task StopAsync(CancellationToken cancellationToken)
-    {
-        throw new NotImplementedException();
-    }
+    public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 }

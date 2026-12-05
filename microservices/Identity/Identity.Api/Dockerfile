@@ -10,6 +10,9 @@ WORKDIR /src
 
 COPY ["microservices/Identity", "microservices/Identity"]
 COPY ["microservices/Shared", "microservices/Shared"]
+COPY ["microservices/InternalClient", "microservices/InternalClient"]
+COPY ["microservices/Mailer/Mailer.Contracts", "microservices/Mailer/Mailer.Contracts"]
+COPY ["microservices/ActionTokens/ActionTokens.Contracts", "microservices/ActionTokens/ActionTokens.Contracts"]
 
 COPY ["microservices-tests/MyApp.Identity.Tests.Unit", "microservices-tests/MyApp.Identity.Tests.Unit"]
 

@@ -1,9 +1,11 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { CommonKey } from '@myapp/shared/util-i18n';
 import { provideI18nTesting } from '@myapp/shared/util-i18n/testing';
 import type { NavLink } from '@myapp/shared/util-models';
 
+import { VISITOR } from '../session/visitor';
 import { PublicNavbar } from './public-navbar';
 
 const links: NavLink<CommonKey>[] = [
@@ -11,9 +13,16 @@ const links: NavLink<CommonKey>[] = [
   { labelKey: 'nav.cv', link: '/cv' },
 ];
 
-async function setup() {
+async function setup(signedIn = false) {
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), provideI18nTesting()],
+    providers: [
+      provideRouter([]),
+      provideI18nTesting(),
+      {
+        provide: VISITOR,
+        useValue: signal({ signedIn, hasPanel: signedIn }),
+      },
+    ],
   });
   const fixture = TestBed.createComponent(PublicNavbar);
   fixture.componentRef.setInput('links', links);
@@ -61,5 +70,16 @@ describe('PublicNavbar', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await fixture.whenStable();
     expect(button?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('swaps guest options for the dashboard when signed in', async () => {
+    const { el } = await setup(true);
+    expect(el.textContent).not.toContain('Zaloguj się');
+    expect(el.textContent).not.toContain('Załóż konto');
+    // The landing page redirects a signed-in user, so its links are hidden.
+    expect(el.querySelector('nav a[href="/"]:not([aria-label])')).toBeNull();
+    expect(el.textContent).toContain('CV i współpraca');
+    const dashboard = el.querySelector('a[href="/app/dashboard"]');
+    expect(dashboard?.textContent?.trim()).toBe('Pulpit');
   });
 });

@@ -10,6 +10,7 @@ export * from './lib/utils';
 export * from './lib/brand';
 export * from './lib/theme';
 export * from './lib/i18n';
+export * from './lib/snackbar';
 // Animation helpers are in @myapp/shared/ui/motion (src/motion.ts): kept out
 // of this barrel, which the app loads at start, so GSAP stays in lazy chunks.
 export { provideGsap } from './lib/motion/gsap-config';

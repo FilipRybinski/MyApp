@@ -17,15 +17,26 @@
     "ExpireTime": 1
   },
   "RabbitMqConfiguration": {
-    "Host": "192.168.1.221"
+    "Host": "localhost"
   },
   "RoutesConfiguration": {
-    "QueueMailerRoutes": {
-      "SendConfirmationEmail": "http://localhost:5169/QueueMailer/SendConfirmationEmail",
-      "SendResetPasswordEmail": "http://localhost:5169/QueueMailer/SendResetPasswordEmail"
+    "ActionTokensRoutes": {
+      "Issue": "http://localhost:5228/ActionTokens/Issue",
+      "Consume": "http://localhost:5228/ActionTokens/Consume",
+      "Check": "http://localhost:5228/ActionTokens/Check",
+      "Revoke": "http://localhost:5228/ActionTokens/Revoke"
+    },
+    "MailerRoutes": {
+      "SendConfirmationEmail": "http://localhost:5169/Mailer/SendConfirmationEmail",
+      "SendResetPasswordEmail": "http://localhost:5169/Mailer/SendResetPasswordEmail",
+      "SendNotificationEmail": "http://localhost:5169/Mailer/SendNotificationEmail"
     },
     "NotificationRoutes": {
       
+    },
+    "IdentityRoutes": {
+      "GetUser": "http://localhost:5165/Identity/internal/users/{0}",
+      "CreateUnsubscribeLink": "http://localhost:5165/Identity/internal/users/{0}/unsubscribe-link"
     }
   }
 }

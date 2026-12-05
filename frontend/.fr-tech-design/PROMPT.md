@@ -4,7 +4,7 @@ Wklej poniższy tekst w Claude Code (uruchomionym w katalogu głównym projektu 
 
 ---
 
-W folderze `fr-tech-design/` jest projekt graficzny aplikacji FR-TECH. Przeczytaj najpierw `fr-tech-design/SPEC.md`,
+W folderze `.fr-tech-design/` jest projekt graficzny aplikacji FR-TECH. Przeczytaj najpierw `.fr-tech-design/SPEC.md` i `.fr-tech-design/CHANGELOG.md`,
 potem przejrzyj `theme/fr-tech-theme.css`, `assets/` i makiety w `mockups/` (to źródła makiet z własną składnią
 szablonów – traktuj je wyłącznie jako referencję wyglądu i treści).
 

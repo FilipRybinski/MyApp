@@ -1,0 +1,15 @@
+{{notification_label}}: {{notification_title}}
+
+Hi {{name}},
+
+{{notification_text}}
+
+{{#if message}}{{sender_name}} ({{sent_at}}):
+"{{message}}"
+
+{{/if}}{{cta_label}}: {{cta_url}}
+
+--
+E-mail notifications are turned on in FR-TECH.
+{{#if unsubscribe_url}}Manage e-mail notifications: {{unsubscribe_url}}
+{{/if}}© {{year}} FR-TECH · {{app_url}}

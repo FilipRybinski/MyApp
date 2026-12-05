@@ -21,7 +21,7 @@ internal sealed class Authenticator(IOptions<ExternalAuthorizationConfiguration>
 
     public JwtDto CreateToken(Guid id, string roleName)
     {
-        var now = DateTime.Now;
+        var now = DateTime.UtcNow;
         var expires = now.Add(_expiry);
         var claims = new List<Claim>
         {

@@ -1,0 +1,48 @@
+<ng-container *transloco="let t">
+  @if (!sent()) {
+    <form class="flex flex-col gap-4" [formRoot]="form">
+      <div class="flex flex-col gap-1.5">
+        <label [for]="inputId" [class]="labelClass">{{
+          t('auth.login.email')
+        }}</label>
+        <input
+          z-input
+          type="email"
+          autocomplete="email"
+          [id]="inputId"
+          [formField]="form.email"
+          [placeholder]="t('auth.login.emailPlaceholder')"
+          [class]="fieldClass"
+          [attr.aria-invalid]="error() ? true : null"
+          [attr.aria-describedby]="inputId + (error() ? '-error' : '-hint')"
+        />
+        @if (error(); as key) {
+          <span [id]="inputId + '-error'" [class]="errorClass">{{
+            t(key)
+          }}</span>
+        } @else {
+          <span
+            [id]="inputId + '-hint'"
+            class="text-[13px] text-muted-foreground"
+            >{{ t(hint()) }}</span
+          >
+        }
+      </div>
+      <button
+        z-button
+        type="submit"
+        [zLoading]="form().submitting()"
+        [class]="submitClass"
+      >
+        {{ t(submitLabel()) }}
+      </button>
+    </form>
+  } @else {
+    <app-inbox-status
+      [text]="sentMessage()"
+      [cooldown]="cooldown"
+      [sending]="sending()"
+      (resend)="send()"
+    />
+  }
+</ng-container>

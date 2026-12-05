@@ -15,8 +15,8 @@
     "register": "Sign up",
     "contactMe": "Get in touch",
     "contact": "Contact",
-    "offer": "Offer",
-    "about": "About"
+    "about": "About",
+    "dashboard": "Dashboard"
   },
   "menu": {
     "open": "Menu",
@@ -28,8 +28,9 @@
     "dark": "Dark mode"
   },
   "language": {
-    "switch": "Change language to Polish",
-    "short": "PL"
+    "switch": "Language: English. Switch to Polish",
+    "short": "EN",
+    "menuLabel": "Language"
   },
   "titles": {
     "home": "FR-TECH: free tools for everyone",
@@ -41,11 +42,107 @@
     "messages": "Messages | FR-TECH",
     "calendar": "Calendar | FR-TECH",
     "files": "Files | FR-TECH",
-    "settings": "Settings | FR-TECH"
+    "settings": "Settings | FR-TECH",
+    "forgotPassword": "Forgot your password? | FR-TECH",
+    "confirmEmail": "E-mail confirmation | FR-TECH",
+    "resetPassword": "New password | FR-TECH",
+    "preferences": "Preferences | FR-TECH",
+    "unsubscribe": "E-mail notifications | FR-TECH"
   },
   "pwa": {
     "updateReady": "A new version of FR-TECH is available.",
     "reload": "Reload",
     "unrecoverable": "The app needs to reload to keep working correctly."
+  },
+  "apiErrors": {
+    "offline": {
+      "title": "No internet connection",
+      "text": "Check your connection and try again."
+    },
+    "network": {
+      "title": "The server is not responding",
+      "text": "Please try again in a moment."
+    },
+    "server": {
+      "title": "Something went wrong",
+      "text": "The server is not responding. Please try again in a moment."
+    },
+    "tooManyRequests": {
+      "title": "Too many attempts",
+      "text": "Try again in {{seconds}} s."
+    },
+    "tooManyRequestsLater": {
+      "title": "Too many attempts",
+      "text": "Try again in a moment."
+    },
+    "unauthorized": {
+      "title": "Your session has expired",
+      "text": "Please sign in again."
+    },
+    "forbidden": {
+      "title": "Not allowed",
+      "text": "You cannot do this."
+    },
+    "notFound": {
+      "title": "Not found",
+      "text": "It may have been removed already."
+    },
+    "validation": {
+      "title": "Check your data",
+      "text": "Check what you entered and try again."
+    },
+    "generic": {
+      "title": "The operation failed",
+      "text": "Please try again."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread": "Notifications, new: {{count}}",
+    "filterLabel": "Notification filter",
+    "filters": {
+      "all": "All",
+      "updates": "Updates",
+      "messages": "Messages"
+    },
+    "types": {
+      "update": "Update",
+      "admin": "Administrator",
+      "user": "Message"
+    },
+    "unread": "Unread",
+    "remove": "Delete: {{title}}",
+    "emptyAll": "You have no notifications.",
+    "emptyFilter": "No notifications in this category.",
+    "loading": "Loading notifications…",
+    "markAllRead": "Mark all as read",
+    "removeAll": "Delete all",
+    "confirmRemoveAll": "Delete all notifications?",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "removed": {
+      "one": "1 notification deleted.",
+      "few": "{{count}} notifications deleted.",
+      "many": "{{count}} notifications deleted."
+    },
+    "undo": "Undo",
+    "guestLogin": "Sign in",
+    "guestHint": " to also get messages from the administrator and other users.",
+    "seeAll": "See all notifications"
+  },
+  "snackbar": {
+    "region": "Action notifications",
+    "close": "Close notification"
+  },
+  "preferencesSave": {
+    "saved": {
+      "title": "Changes saved",
+      "text": "Your preferences have been updated."
+    },
+    "failed": {
+      "title": "Could not save",
+      "text": "The server is not responding. Please try again in a moment."
+    }
   }
 }

@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend" type="CompoundRunConfigurationType">
+    <toRun name="Backend: ActionTokens" type="LaunchSettings" />
+    <toRun name="Backend: Mailer" type="LaunchSettings" />
+    <toRun name="Backend: Identity" type="LaunchSettings" />
+    <toRun name="Backend: Notification" type="LaunchSettings" />
+    <toRun name="Backend: FeatureFlags" type="LaunchSettings" />
+    <toRun name="Backend: Gateway" type="LaunchSettings" />
+    <method v="2" />
+  </configuration>
+</component>

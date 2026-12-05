@@ -35,7 +35,6 @@ describe('RegisterForm', () => {
     const fillValid = () => {
       fill('name', 'Ala');
       fill('surname', 'Kowalska');
-      fill('username', 'alak');
       fill('email', 'ala@example.pl');
       fill('password', 'haslo1234');
       fill('confirmPassword', 'haslo1234');
@@ -52,11 +51,11 @@ describe('RegisterForm', () => {
 
   it('validates lengths, password strength, matching and consent', async () => {
     const { fill, submit, errorOf } = await render();
-    fill('name', 'Al');
+    fill('name', 'x'.repeat(51));
     fill('password', 'krotkie');
     fill('confirmPassword', 'inne');
     await submit();
-    expect(errorOf('name')).toBe('Od 3 do 15 znaków.');
+    expect(errorOf('name')).toBe('Maksymalnie 50 znaków.');
     expect(errorOf('surname')).toBe('Podaj nazwisko.');
     expect(errorOf('password')).toBe(
       'Minimum 8 znaków, w tym co najmniej jedna cyfra.',
@@ -76,9 +75,9 @@ describe('RegisterForm', () => {
     expect(store.register).toHaveBeenCalledWith({
       name: 'Ala',
       surname: 'Kowalska',
-      username: 'alak',
       email: 'ala@example.pl',
       password: 'haslo1234',
+      acceptTerms: true,
     });
     expect(registered).toHaveBeenCalledWith('ala@example.pl');
   });
@@ -88,9 +87,10 @@ describe('RegisterForm', () => {
       new HttpErrorResponse({
         status: 400,
         error: {
+          code: 'VALIDATION_FAILED',
           errors: {
-            Email: ['This email is already in use'],
-            Username: ['This username is already in use'],
+            email: [{ code: 'EMAIL_TAKEN', message: 'Zajęty.' }],
+            password: [{ code: 'PASSWORD_NEEDS_DIGIT', message: 'Cyfra.' }],
           },
         },
       }),
@@ -99,13 +99,26 @@ describe('RegisterForm', () => {
     fillValid();
     await submit();
     expect(errorOf('email')).toBe('Ten e-mail jest już zajęty.');
-    expect(errorOf('username')).toBe('Ta nazwa użytkownika jest zajęta.');
+    expect(errorOf('password')).toBe(
+      'Hasło musi mieć co najmniej 8 znaków i cyfrę.',
+    );
     expect(el.querySelector('[role="alert"]')).toBeNull();
     expect(registered).not.toHaveBeenCalled();
   });
 
-  it('shows a general message when the server fails', async () => {
+  it('leaves server errors to the global snackbar', async () => {
     store.register.mockRejectedValue(new HttpErrorResponse({ status: 500 }));
+    const { el, fillValid, submit, registered } = await render();
+    fillValid();
+    await submit();
+    expect(el.querySelector('[role="alert"]')).toBeNull();
+    expect(registered).not.toHaveBeenCalled();
+  });
+
+  it('shows a general message for an unknown form error', async () => {
+    store.register.mockRejectedValue(
+      new HttpErrorResponse({ status: 400, error: { code: 'Other' } }),
+    );
     const { el, fillValid, submit } = await render();
     fillValid();
     await submit();

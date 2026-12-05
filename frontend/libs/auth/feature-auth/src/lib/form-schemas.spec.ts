@@ -7,7 +7,6 @@ import {
 const valid: RegisterModel = {
   name: 'Ala',
   surname: 'Kowalska',
-  username: 'alak',
   email: 'ala@example.pl',
   password: 'haslo1234',
   confirmPassword: 'haslo1234',
@@ -40,11 +39,14 @@ describe('form schemas', () => {
   });
 
   it('applies the backend limits and the password hint', () => {
+    expect(registerSchema.safeParse({ ...valid, name: 'A' }).success).toBe(
+      true,
+    );
     expect(
-      messages(registerSchema.safeParse({ ...valid, username: 'ab' })),
-    ).toEqual(['auth.errors.length']);
+      messages(registerSchema.safeParse({ ...valid, surname: '   ' })),
+    ).toEqual(['auth.errors.surnameRequired']);
     expect(
-      messages(registerSchema.safeParse({ ...valid, name: 'x'.repeat(16) })),
+      messages(registerSchema.safeParse({ ...valid, name: 'x'.repeat(51) })),
     ).toEqual(['auth.errors.length']);
     expect(
       messages(registerSchema.safeParse({ ...valid, password: 'bezcyfry!' })),

@@ -11,4 +11,16 @@
       <ProjectReference Include="..\..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\IdentityMessages.resx">
+        <Generator>PublicResXFileCodeGenerator</Generator>
+        <LastGenOutput>IdentityMessages.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <Compile Update="Resources\IdentityMessages.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>IdentityMessages.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
 </Project>

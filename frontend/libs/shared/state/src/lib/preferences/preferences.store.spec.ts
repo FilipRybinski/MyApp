@@ -122,4 +122,31 @@ describe('PreferencesStore', () => {
     TestBed.tick();
     expect(document.documentElement.lang).toBe('pl');
   });
+
+  it('follows the device in the system theme; the toggle picks a fixed one', () => {
+    localStorage.setItem('theme', 'system');
+    const { store, dispatch } = setup();
+    expect(store.theme()).toBe('system');
+    dispatch.systemThemeChanged(true);
+    TestBed.tick();
+    expect(store.resolvedTheme()).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    dispatch.systemThemeChanged(false);
+    TestBed.tick();
+    expect(store.isDark()).toBe(false);
+
+    dispatch.themeToggled();
+    TestBed.tick();
+    expect(store.theme()).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
+  });
+
+  it('remembers the e-mail notifications switch', () => {
+    const { store, dispatch } = setup();
+    expect(store.emailNotifications()).toBe(true);
+    dispatch.emailNotificationsChanged(false);
+    TestBed.tick();
+    expect(store.emailNotifications()).toBe(false);
+    expect(localStorage.getItem('emailNotifications')).toBe('false');
+  });
 });

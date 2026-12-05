@@ -11,7 +11,6 @@ import { AppSidebar } from './app-sidebar';
 const user: Identity = {
   id: '1',
   email: 'ala@example.pl',
-  username: 'alak',
   name: 'Ala',
   surname: 'Kowalska',
 };

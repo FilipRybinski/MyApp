@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="EmailNotConfirmed" xml:space="preserve">
+    <value>Confirm your e-mail address before signing in. Check your inbox.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="EmailTaken" xml:space="preserve">
+    <value>This e-mail address is already in use.</value>
+    <comment>Validation, code EMAIL_TAKEN.</comment>
+  </data>
+  <data name="Field_AcceptTerms" xml:space="preserve">
+    <value>Consent</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Field_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_Surname" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Field_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Field_Token" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="InvalidAccountLink" xml:space="preserve">
+    <value>The link is invalid or has expired.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Invalid e-mail or password.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="InvalidLanguage" xml:space="preserve">
+    <value>Choose one of the languages: {0}.</value>
+    <comment>Validation, code INVALID_LANGUAGE. {0} = list.</comment>
+  </data>
+  <data name="InvalidTheme" xml:space="preserve">
+    <value>Choose one of the themes: {0}.</value>
+    <comment>Validation, code INVALID_THEME. {0} = list.</comment>
+  </data>
+  <data name="PasswordNeedsDigit" xml:space="preserve">
+    <value>The password must contain at least one digit.</value>
+    <comment>Validation, code PASSWORD_NEEDS_DIGIT.</comment>
+  </data>
+  <data name="TermsNotAccepted" xml:space="preserve">
+    <value>Accept the terms of service and the privacy policy.</value>
+    <comment>Validation, code TERMS_NOT_ACCEPTED.</comment>
+  </data>
+  <data name="Unauthenticated" xml:space="preserve">
+    <value>You are not signed in.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="UserAlreadyExists" xml:space="preserve">
+    <value>This e-mail address is already in use.</value>
+    <comment>Exception key.</comment>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>The user does not exist.</value>
+    <comment>Exception key.</comment>
+  </data>
+</root>

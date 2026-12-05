@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { AuthStore } from '@myapp/auth/data-access';
 import { provideI18nTesting } from '@myapp/shared/util-i18n/testing';
 
@@ -7,12 +8,14 @@ import authPl from '../../i18n/pl.json';
 import { LoginForm } from './login-form';
 
 describe('LoginForm', () => {
-  const store = { login: vi.fn() };
+  const store = { login: vi.fn(), resendConfirmationEmail: vi.fn() };
 
   beforeEach(() => {
     store.login.mockReset();
+    store.resendConfirmationEmail.mockReset();
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         provideI18nTesting({ auth: authPl }),
         { provide: AuthStore, useValue: store },
       ],
@@ -95,5 +98,54 @@ describe('LoginForm', () => {
       'text',
     );
     expect(toggle?.getAttribute('aria-label')).toBe('Ukryj hasło');
+  });
+
+  it('offers a new confirmation link for an unconfirmed e-mail', async () => {
+    store.login.mockRejectedValue(
+      new HttpErrorResponse({
+        status: 403,
+        error: { code: 'EmailNotConfirmed', reason: 'x' },
+      }),
+    );
+    store.resendConfirmationEmail.mockResolvedValue(undefined);
+    const { fixture, el, fill, submit } = await render();
+    fill('login-email', 'ala@example.pl');
+    fill('login-password', 'haslo1234');
+    await submit();
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain(
+      'Potwierdź adres e-mail, aby się zalogować.',
+    );
+
+    [...el.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => b.textContent?.trim() === 'Wyślij link ponownie')
+      ?.click();
+    await fixture.whenStable();
+    expect(store.resendConfirmationEmail).toHaveBeenCalledWith(
+      'ala@example.pl',
+    );
+    expect(el.querySelector('[role="status"]')?.textContent).toContain(
+      'Sprawdź skrzynkę',
+    );
+  });
+
+  it('opens "forgot password" with the typed e-mail in the navigation state', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    const { el, fill } = await render();
+    fill('login-email', 'ala@example.pl ');
+    [...el.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => b.textContent?.trim() === 'Nie pamiętasz hasła?')
+      ?.click();
+    expect(navigate).toHaveBeenCalledWith(['/forgot-password'], {
+      state: { email: 'ala@example.pl' },
+    });
+  });
+
+  it('leaves server errors to the global snackbar', async () => {
+    store.login.mockRejectedValue(new HttpErrorResponse({ status: 503 }));
+    const { el, fill, submit } = await render();
+    fill('login-email', 'ala@example.pl');
+    fill('login-password', 'haslo1234');
+    await submit();
+    expect(el.querySelector('[role="alert"]')).toBeNull();
   });
 });

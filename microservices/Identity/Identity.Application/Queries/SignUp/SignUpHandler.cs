@@ -1,13 +1,13 @@
-using AutoMapper;
+using Identity.Application.Mapping;
+using Identity.Application.Messages;
 using Identity.Application.Security;
+using Identity.Application.Services;
+using Identity.Core.Configuration;
 using Identity.Core.DTO;
 using Identity.Core.Entities;
+using Identity.Core.Preferences;
 using Identity.Core.Repositories;
-using Microsoft.Extensions.Logging;
-using QueueMailer.Application.Commands.SendConfirmationEmail;
-using RequestClient.DTO;
-using RequestClient.Handler;
-using Shared.Application.Routes;
+using Microsoft.Extensions.Options;
 using Shared.Core.Abstractions;
 
 namespace Identity.Application.Queries.SignUp;
@@ -16,36 +16,36 @@ public sealed class SignUpHandler(
     IUserIdentityRepository userIdentityRepository,
     IRoleRepository userRoleRepository,
     IPasswordManager passwordManager,
-    IMapper mapper,
-    IRequestHandler requestHandler,
-    IRoutes routes,
-    ILogger<SignUpHandler> logger
-    )
+    IMessagePublisher publisher,
+    IRequestLanguage requestLanguage,
+    TimeProvider timeProvider,
+    IOptions<TermsConfiguration> terms)
     : IQueryHandler<SignUp, IdentityDto>
 {
     public async Task<IdentityDto> HandleAsync(SignUp query, CancellationToken cancellationToken)
     {
-        var securedPassword = passwordManager.Secure(query.Password);
-        var defaultUserRole = await userRoleRepository.GetDefaultRoleAsync();
+        var defaultUserRole = await userRoleRepository.GetDefaultRoleAsync(cancellationToken);
+
+        // AcceptTerms is checked by the validator; the version is the server's, not the client's.
         var user = new _Identity(
             query.Email,
-            query.Username,
-            securedPassword,
+            passwordManager.Secure(query.Password),
             query.Name,
             query.Surname,
-            defaultUserRole.Id);
-        
-        var response =  await requestHandler.SendRequestAsync<ConfirmationEmail, RequestClientResponseNoContent>(
-            routes.RoutesConfiguration.QueueMailerRoutes.SendConfirmationEmail,
-            HttpMethod.Post,
-            cancellationToken,
-            new ConfirmationEmail(user.Id, user.Email)
-        );
+            defaultUserRole.Id,
+            terms.Value.CurrentVersion);
 
-        response.HttpResponse.EnsureSuccessStatusCode();
-        
-        var result = await userIdentityRepository.AddUserIdentityAsync(user);
-        return mapper.Map<IdentityDto>(result);
-     
+        // Saved together with the user (one INSERT transaction), so an account never exists without preferences.
+        UserLanguage? language = PreferenceValues.TryParseLanguage(query.Language, out var chosen) ? chosen : requestLanguage.Get();
+        user.SetPreferences(UserPreferences.CreateDefault(user.Id, language, timeProvider.GetUtcNow().UtcDateTime));
+
+        // The confirmation e-mail is queued in the same transaction as the account (outbox): either both are saved
+        // or neither, and sign-up does not wait for ActionTokens or Mailer. A duplicate e-mail is rejected by the
+        // unique index before anything is queued.
+        await publisher.PublishAsync(
+            new SendAccountEmail(Guid.CreateVersion7(), user.Id, AccountEmailKind.Confirmation), cancellationToken);
+        await userIdentityRepository.AddAsync(user, cancellationToken);
+
+        return user.ToDto();
     }
 }

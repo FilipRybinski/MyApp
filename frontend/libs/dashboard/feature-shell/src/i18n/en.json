@@ -39,5 +39,39 @@
     "content": "Content",
     "tableDescription": "[Table description]",
     "status": "[Status]"
+  },
+  "gear": {
+    "label": "Account settings",
+    "preferences": "Preferences",
+    "preferencesHint": "Theme, language and more"
+  },
+  "preferences": {
+    "breadcrumb": "Account / Preferences",
+    "title": "Preferences",
+    "lead": "Adjust the look and language of the app. Changes are saved automatically – a notification in the corner of the screen confirms them.",
+    "theme": {
+      "heading": "Appearance",
+      "hint": "You can also change the theme with the sun / moon button in the top bar.",
+      "light": "Light",
+      "lightHint": "White and light blue",
+      "dark": "Dark",
+      "darkHint": "Navy and dark blue",
+      "system": "System",
+      "systemHint": "As in your device settings"
+    },
+    "language": {
+      "heading": "Language",
+      "hint": "Interface language. You can also switch it with the “PL / EN” button in the top bar.",
+      "pl": "Polish",
+      "plNative": "Polski",
+      "en": "English",
+      "enNative": "English"
+    },
+    "notifications": {
+      "heading": "Notifications",
+      "email": "E-mail notifications",
+      "emailHint": "Messages from the administrator and other users also sent to your e-mail address."
+    },
+    "more": "More options will appear here soon."
   }
 }

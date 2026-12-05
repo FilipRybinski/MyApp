@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="EmailNotConfirmed" xml:space="preserve">
+    <value>Potwierdź adres e-mail, zanim się zalogujesz. Sprawdź skrzynkę.</value>
+  </data>
+  <data name="EmailTaken" xml:space="preserve">
+    <value>Ten adres e-mail jest już zajęty.</value>
+  </data>
+  <data name="Field_AcceptTerms" xml:space="preserve">
+    <value>Zgoda</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Field_Language" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Imię</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Hasło</value>
+  </data>
+  <data name="Field_Surname" xml:space="preserve">
+    <value>Nazwisko</value>
+  </data>
+  <data name="Field_Theme" xml:space="preserve">
+    <value>Motyw</value>
+  </data>
+  <data name="Field_Token" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="InvalidAccountLink" xml:space="preserve">
+    <value>Link jest nieprawidłowy lub wygasł.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Nieprawidłowy e-mail lub hasło.</value>
+  </data>
+  <data name="InvalidLanguage" xml:space="preserve">
+    <value>Wybierz jeden z języków: {0}.</value>
+  </data>
+  <data name="InvalidTheme" xml:space="preserve">
+    <value>Wybierz jeden z motywów: {0}.</value>
+  </data>
+  <data name="PasswordNeedsDigit" xml:space="preserve">
+    <value>Hasło musi zawierać co najmniej jedną cyfrę.</value>
+  </data>
+  <data name="TermsNotAccepted" xml:space="preserve">
+    <value>Zaakceptuj regulamin i politykę prywatności.</value>
+  </data>
+  <data name="Unauthenticated" xml:space="preserve">
+    <value>Nie jesteś zalogowany.</value>
+  </data>
+  <data name="UserAlreadyExists" xml:space="preserve">
+    <value>Ten adres e-mail jest już zajęty.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Użytkownik nie istnieje.</value>
+  </data>
+</root>

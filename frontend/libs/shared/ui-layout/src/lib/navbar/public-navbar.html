@@ -1,5 +1,7 @@
 <ng-container *transloco="let t">
-  <header class="flex justify-center">
+  <!-- 3 columns: empty | navbar | header actions (bell), SPEC § 4.6. -->
+  <header class="flex items-start gap-2.5 sm:gap-3">
+    <div class="hidden flex-1 sm:block"></div>
     <nav
       [attr.aria-label]="t('nav.label')"
       class="flex flex-wrap items-center justify-center gap-1 rounded-xl border border-border bg-nav py-1 ps-3 pe-1 shadow-card backdrop-blur-md"
@@ -12,7 +14,7 @@
         <app-logo [size]="26" />
       </a>
 
-      @for (item of links(); track item.labelKey) {
+      @for (item of visibleLinks(); track item.labelKey) {
         <a
           [routerLink]="item.link"
           [fragment]="item.fragment"
@@ -28,10 +30,10 @@
         aria-hidden="true"
         class="mx-1 hidden h-[22px] w-px bg-border sm:block"
       ></span>
-      <app-language-toggle />
+      <app-language-toggle class="hidden sm:block" />
       <app-theme-toggle />
 
-      @if (secondaryAction(); as action) {
+      @if (secondary(); as action) {
         <a
           [routerLink]="action.link"
           [fragment]="action.fragment"
@@ -39,12 +41,14 @@
           >{{ t(action.labelKey) }}</a
         >
       }
-      <a
-        [routerLink]="primaryAction().link"
-        [fragment]="primaryAction().fragment"
-        class="ms-1 hidden min-h-10 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 sm:inline-flex"
-        >{{ t(primaryAction().labelKey) }}</a
-      >
+      @if (primary(); as action) {
+        <a
+          [routerLink]="action.link"
+          [fragment]="action.fragment"
+          class="ms-1 hidden min-h-10 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 sm:inline-flex"
+          >{{ t(action.labelKey) }}</a
+        >
+      }
 
       <button
         type="button"
@@ -61,6 +65,9 @@
         />
       </button>
     </nav>
+    <div class="flex flex-1 justify-end">
+      <app-header-actions />
+    </div>
   </header>
 
   @if (menuOpen()) {
@@ -68,7 +75,7 @@
       [id]="menuId"
       class="mt-2.5 flex flex-col gap-0.5 rounded-xl border border-border bg-card p-2 shadow-card sm:hidden"
     >
-      @for (item of links(); track item.labelKey) {
+      @for (item of visibleLinks(); track item.labelKey) {
         <a
           [routerLink]="item.link"
           [fragment]="item.fragment"
@@ -80,7 +87,8 @@
           >{{ t(item.labelKey) }}</a
         >
       }
-      @if (secondaryAction(); as action) {
+      <app-language-toggle variant="row" />
+      @if (secondary(); as action) {
         <a
           [routerLink]="action.link"
           [fragment]="action.fragment"
@@ -89,13 +97,15 @@
           >{{ t(action.labelKey) }}</a
         >
       }
-      <a
-        [routerLink]="primaryAction().link"
-        [fragment]="primaryAction().fragment"
-        class="mt-1 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3.5 font-semibold text-primary-foreground hover:bg-primary/90"
-        (click)="closeMenu()"
-        >{{ t(primaryAction().labelKey) }}</a
-      >
+      @if (primary(); as action) {
+        <a
+          [routerLink]="action.link"
+          [fragment]="action.fragment"
+          class="mt-1 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3.5 font-semibold text-primary-foreground hover:bg-primary/90"
+          (click)="closeMenu()"
+          >{{ t(action.labelKey) }}</a
+        >
+      }
     </div>
   }
 </ng-container>

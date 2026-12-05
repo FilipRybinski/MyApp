@@ -1,5 +1,11 @@
+using Identity.Core.Resources;
+using Shared.Infrastructure.Localization;
 using Identity.Infrastructure.Authorization;
+using Identity.Infrastructure.Clients;
+using Identity.Application.Services;
 using Identity.Infrastructure.DAL;
+using Identity.Infrastructure.Http;
+using Identity.Infrastructure.Messaging;
 using Identity.Infrastructure.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,7 +21,11 @@ public static class Extensions
         services.AddSecurity();
         services.AddAuth();
         services.AddHttpContextAccessor();
+        services.AddScoped<IRequestLanguage, RequestLanguage>();
+        services.AddClients(configuration);
+        services.AddMessaging(configuration);
         services.AddSharedInfrastructure(configuration);
+        services.AddMessages(IdentityMessages.ResourceManager);
         
         return services;
     }

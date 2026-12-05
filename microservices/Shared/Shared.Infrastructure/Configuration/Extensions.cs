@@ -16,6 +16,10 @@ public static class Extensions
         };
 
         builder.AddJsonFile(Path.Combine(AppContext.BaseDirectory,settings), true, true);
+
+        // The shared file is added after the defaults; environment variables are added again so they still
+        // win over it (e.g. RabbitMqConfiguration__Host in Docker or a local test), as in plain ASP.NET Core.
+        builder.AddEnvironmentVariables();
         
         return builder;
     }

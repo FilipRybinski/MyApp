@@ -1,0 +1,12 @@
+Confirm your e-mail address
+
+Hi {{name}},
+
+thank you for creating an FR-TECH account. Open the link below to confirm the address {{email}}:
+
+{{confirm_url}}
+
+The link is valid for {{expires_in}}. If you did not create this account, ignore this message.
+
+--
+© {{year}} FR-TECH · {{app_url}}

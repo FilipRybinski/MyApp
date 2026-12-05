@@ -25,14 +25,15 @@
     "remember": "Remember me",
     "submit": "Sign in",
     "noAccount": "No account yet?",
-    "createAccount": "Create a free account"
+    "createAccount": "Create a free account",
+    "emailNotConfirmed": "Confirm your e-mail address to sign in.",
+    "resend": "Send the link again"
   },
   "register": {
     "title": "Create a free account",
     "subtitle": "It takes less than a minute.",
     "name": "First name",
     "surname": "Last name",
-    "username": "Username",
     "email": "E-mail",
     "emailPlaceholder": "you@example.com",
     "password": "Password",
@@ -53,8 +54,7 @@
   "errors": {
     "nameRequired": "Enter your first name.",
     "surnameRequired": "Enter your last name.",
-    "usernameRequired": "Enter a username.",
-    "length": "3 to 15 characters.",
+    "length": "At most 50 characters.",
     "emailRequired": "Enter your e-mail address.",
     "emailInvalid": "Enter a valid e-mail address.",
     "passwordRequired": "Enter your password.",
@@ -63,19 +63,92 @@
     "mismatch": "The passwords do not match.",
     "terms": "Accept the terms of service and the privacy policy.",
     "emailTaken": "This e-mail is already in use.",
-    "usernameTaken": "This username is already taken.",
     "invalidCredentials": "Incorrect e-mail or password.",
     "generic": "Something went wrong. Please try again later.",
     "server": {
       "email": "Enter a valid e-mail address.",
-      "username": "The username must be 3 to 15 characters long.",
-      "name": "The first name must be 3 to 15 characters long.",
-      "surname": "The last name must be 3 to 15 characters long.",
-      "password": "The password must be at least 8 characters long."
+      "name": "The first name must be 1 to 50 characters long.",
+      "surname": "The last name must be 1 to 50 characters long.",
+      "password": "The password must be at least 8 characters long and contain a digit."
     }
   },
-  "toast": {
-    "soon": "This feature is coming soon.",
-    "registered": "Your account has been created. Check your inbox."
+  "layout": {
+    "footerBack": "Back to sign in",
+    "footerHome": "Home page"
+  },
+  "inbox": {
+    "title": "Check your inbox",
+    "registered": "We sent a link to {{email}}. The link is valid for 24 hours.",
+    "resentConfirm": "If the account is waiting for confirmation, we sent a new link. It is valid for 24 hours.",
+    "spam": "No message? Check your spam folder or",
+    "resend": "send it again",
+    "resendIn": "send again in",
+    "resendButton": "Send again"
+  },
+  "forgot": {
+    "heading": "Forgot your password?",
+    "lead": "Enter your account's e-mail address – we will send you a link to set a new password. The link is valid for 60 minutes and works only once.",
+    "hint": "If you came from the sign-in page, the address is already filled in.",
+    "submit": "Send link",
+    "sent": "If an account with this address exists, we sent a link to set a new password. It is valid for 60 minutes."
+  },
+  "expired": {
+    "submit": "Send a new link",
+    "confirm": {
+      "heading": "The confirmation link has expired",
+      "lead": "The e-mail confirmation link is valid for 24 hours and works only once. This one has expired or was already used – we will send you a new one.",
+      "hint": "Enter the address you signed up with.",
+      "sent": "If the account is waiting for confirmation, we sent a new link. It is valid for 24 hours."
+    },
+    "reset": {
+      "heading": "The password reset link has expired",
+      "lead": "For security, the password change link is valid for 60 minutes and works only once. This one has expired or was already used.",
+      "hint": "Enter your account's e-mail address.",
+      "sent": "If an account with this address exists, we sent a new password change link. It is valid for 60 minutes."
+    }
+  },
+  "reset": {
+    "heading": "Set a new password",
+    "lead": "Enter a new password for your FR-TECH account.",
+    "password": "New password",
+    "confirmPassword": "Repeat the new password",
+    "rulesLabel": "Password requirements",
+    "rules": {
+      "length": "At least 8 characters",
+      "digit": "At least one digit"
+    },
+    "ruleMet": "met",
+    "ruleNotMet": "not met",
+    "submit": "Save new password",
+    "doneTitle": "Your password has been changed",
+    "doneText": "You can now sign in with your new password.",
+    "login": "Sign in"
+  },
+  "confirm": {
+    "loadingTitle": "Confirming your address…",
+    "loadingText": "This will only take a moment.",
+    "title": "E-mail address confirmed",
+    "text": "Thank you! Your account is active. Sign in to use all FR-TECH modules – for free.",
+    "next": "What's next?",
+    "steps": {
+      "one": "Open the dashboard and pick your first module.",
+      "two": "Choose light or dark mode – we will remember it.",
+      "three": "Have an idea for a tool? Suggest it from the home page."
+    },
+    "login": "Sign in",
+    "goToApp": "Go to the app",
+    "errorTitle": "We could not confirm your address",
+    "errorText": "Something went wrong. Please try again in a moment.",
+    "retry": "Try again"
+  },
+  "unsubscribe": {
+    "heading": "Turn off e-mail notifications?",
+    "lead": "We will stop sending e-mails about new notifications. Notifications in the app stay as they are.",
+    "submit": "Turn off e-mail notifications",
+    "doneTitle": "E-mail notifications turned off",
+    "doneText": "We will no longer send notification e-mails to {{email}}. You can turn them back on in your preferences.",
+    "invalidTitle": "This link is no longer valid",
+    "invalidText": "You can also turn off e-mail notifications in your account preferences.",
+    "preferences": "Go to preferences"
   }
 }

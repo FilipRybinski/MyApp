@@ -1,3 +1,4 @@
+using Identity.Application.Services;
 using Identity.Core.Repositories;
 using Identity.Infrastructure.DAL.Context;
 using Identity.Infrastructure.DAL.Initializer;
@@ -16,6 +17,8 @@ internal static class Extensions
         services.AddHostedService<DatabaseInitializer>();
         services.AddScoped<IUserIdentityRepository, PostgresUserIdentityRepository>();
         services.AddScoped<IRoleRepository, PostgresRoleRepository>();
+        services.AddScoped<IUserPreferencesRepository, PostgresUserPreferencesRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
         return services;
     }
 }

@@ -55,13 +55,18 @@ test('registration shows backend errors under the fields', async ({ page }) => {
   await mockIdentity(page, {
     signUp: {
       status: 400,
-      body: { errors: { Email: ['This email is already in use'] } },
+      body: {
+        code: 'VALIDATION_FAILED',
+        reason: 'Popraw zaznaczone pola.',
+        errors: {
+          email: [{ code: 'EMAIL_TAKEN', message: 'Ten e-mail jest zajęty.' }],
+        },
+      },
     },
   });
   await page.goto('/register');
   await page.getByLabel('Imię').fill('Ala');
   await page.getByLabel('Nazwisko').fill('Kowalska');
-  await page.getByLabel('Nazwa użytkownika').fill('alak');
   await page.getByLabel('E-mail').fill(TEST_USER.email);
   await page.getByLabel('Hasło', { exact: true }).fill(TEST_PASSWORD);
   await page.getByLabel('Powtórz hasło').fill(TEST_PASSWORD);
@@ -72,22 +77,19 @@ test('registration shows backend errors under the fields', async ({ page }) => {
   );
 });
 
-test('successful registration switches to login with the e-mail', async ({
-  page,
-}) => {
+test('successful registration asks to check the inbox', async ({ page }) => {
   await mockIdentity(page);
   await page.goto('/register');
   await page.getByLabel('Imię').fill('Ala');
   await page.getByLabel('Nazwisko').fill('Kowalska');
-  await page.getByLabel('Nazwa użytkownika').fill('alak');
   await page.getByLabel('E-mail').fill(TEST_USER.email);
   await page.getByLabel('Hasło', { exact: true }).fill(TEST_PASSWORD);
   await page.getByLabel('Powtórz hasło').fill(TEST_PASSWORD);
   await page.getByText('Akceptuję').click();
   await page.getByRole('button', { name: 'Załóż konto' }).click();
+  await expect(page.getByRole('status')).toContainText(
+    `Wysłaliśmy link na ${TEST_USER.email}.`,
+  );
+  await page.getByRole('button', { name: 'Wróć do logowania' }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByLabel('E-mail')).toHaveValue(TEST_USER.email);
-  await expect(
-    page.getByText('Konto zostało utworzone. Sprawdź skrzynkę e-mail.'),
-  ).toBeVisible();
 });

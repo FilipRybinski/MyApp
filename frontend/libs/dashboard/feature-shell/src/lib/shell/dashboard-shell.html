@@ -26,11 +26,13 @@
       >
         <app-logo [size]="28" />
       </a>
-      <app-theme-toggle class="rounded-[10px] border border-border bg-card" />
+      <app-header-actions />
+      <app-gear-menu />
     </header>
 
     <div class="flex flex-1 flex-col gap-7 px-4 pt-4 pb-10 sm:px-8">
-      <div class="flex justify-center">
+      <div class="flex items-center justify-center">
+        <div class="hidden flex-1 sm:block"></div>
         <nav
           [attr.aria-label]="t('nav.label')"
           class="flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-border bg-nav p-1 shadow-card backdrop-blur-md"
@@ -43,12 +45,11 @@
               >{{ t(item.labelKey) }}</a
             >
           }
-          <span
-            aria-hidden="true"
-            class="mx-1 hidden h-[22px] w-px bg-border sm:block"
-          ></span>
-          <app-theme-toggle class="hidden sm:block" />
         </nav>
+        <div class="hidden flex-1 items-center justify-end gap-2.5 sm:flex">
+          <app-header-actions />
+          <app-gear-menu />
+        </div>
       </div>
 
       <main class="mx-auto flex w-full max-w-[1200px] flex-col gap-5">

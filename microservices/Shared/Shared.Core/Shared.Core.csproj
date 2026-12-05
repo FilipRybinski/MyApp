@@ -6,4 +6,17 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <!-- Typed accessors (SharedMessages.InvalidValue) are generated at build time; no Designer.cs in the repo. -->
+      <EmbeddedResource Update="Resources\SharedMessages.resx">
+        <Generator>PublicResXFileCodeGenerator</Generator>
+        <LastGenOutput>SharedMessages.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <Compile Update="Resources\SharedMessages.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>SharedMessages.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
 </Project>

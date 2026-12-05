@@ -18,8 +18,10 @@ describe('LanguageToggle', () => {
     await fixture.whenStable();
     const button: HTMLButtonElement =
       fixture.nativeElement.querySelector('button');
-    expect(button.textContent?.trim()).toBe('EN');
-    expect(button.getAttribute('aria-label')).toBe('Zmień język na angielski');
+    expect(button.textContent?.trim()).toBe('PL');
+    expect(button.getAttribute('aria-label')).toBe(
+      'Język: polski. Zmień na angielski',
+    );
 
     button.click();
     await fixture.whenStable();

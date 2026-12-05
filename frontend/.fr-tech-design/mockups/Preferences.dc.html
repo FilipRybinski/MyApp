@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>FR-TECH – preferencje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--background:#FFFFFF;--foreground:#0A1628;--card:#FFFFFF;--sidebar:#EFF6FF;--border:#D6E4F7;--muted:#F3F8FF;--muted-foreground:#52607A;--accent:#DBEAFE;--primary:#2563EB;--brand:#2563EB;--mk1:#1D4ED8;--mk2:#60A5FA;--success:#15803D;--warning:#B45309;--destructive:#DC2626;--ring:#93C5FD;--nav:rgba(255,255,255,.85);--shadow:0 1px 2px rgba(10,22,40,.06),0 8px 24px rgba(37,99,235,.08)}
+.app.dark{--background:#0D1424;--foreground:#EAF0FA;--card:#141D31;--sidebar:#101828;--border:#26344F;--muted:#18233A;--muted-foreground:#A0AECA;--accent:#1C2D50;--primary:#2557E0;--brand:#7AA2FF;--mk1:#2F64F0;--mk2:#7AA2FF;--success:#4ADE80;--warning:#FBBF24;--destructive:#F87171;--ring:#3B6FF0;--nav:rgba(20,29,49,.85);--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25)}
+.app *{transition:background-color .15s,color .15s,border-color .15s}
+.z-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.z-btn-ghost:hover,.z-btn-ghost.on{background:var(--accent);color:var(--foreground)}
+.z-menu{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.z-menu:hover{background:var(--accent);color:var(--foreground)}
+.z-menu.on{background:var(--primary);color:#fff}
+.z-switch{position:relative;width:40px;height:22px;border-radius:999px;background:var(--border);flex:none}
+.z-switch i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.app.dark .z-switch{background:var(--primary)}.app.dark .z-switch i{transform:translateX(18px)}
+.sk{height:9px;border-radius:5px;background:var(--border)}
+.fx-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--foreground);cursor:pointer;padding:0;z-index:1;flex:none}
+.fx-bell:hover{background:var(--accent)}
+.fx-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--primary);color:#fff;font:700 11px/16px Inter,sans-serif;border:2px solid var(--background);display:flex;align-items:center;justify-content:center}
+.fx-drop{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,calc(100vw - 32px));z-index:1;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground);box-shadow:0 16px 40px rgba(10,22,40,.22);overflow:hidden;text-align:left;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.fx-tab{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:600 13px Inter,sans-serif;cursor:pointer}
+.fx-tab.on{background:var(--accent);color:var(--foreground)}
+.fx-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--border);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.fx-row:hover{background:var(--accent)}.fx-row.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.fx-lnk{color:var(--brand);font-weight:600}
+.fx-item{display:flex;align-items:stretch;border-top:1px solid var(--border)}.fx-item.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}.fx-item:hover{background:var(--accent)}
+.fx-item .fx-row{border-top:0;background:transparent;flex:1;min-width:0}
+.fx-del{flex:none;width:40px;border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:14px}.fx-del:hover{color:var(--foreground)}
+.fx-act{border:0;background:none;padding:6px 0;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--brand)}.fx-act.mut{color:var(--muted-foreground)}.fx-act:disabled{opacity:.45;cursor:default}
+.fx-btn{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font:600 13px Inter,sans-serif;cursor:pointer}.fx-btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.fx-mi{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border-top:1px solid var(--border);color:var(--foreground);text-decoration:none;font-size:14px}.fx-mi:hover{background:var(--accent)}
+.pf-card{padding:24px;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.pf-card h2{margin:0;font-size:18px;font-weight:600}.pf-sub{margin:-8px 0 0;font-size:14px;line-height:1.5;color:var(--muted-foreground)}
+.pf-opt{flex:1 1 150px;display:flex;flex-direction:column;gap:10px;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--background);color:var(--foreground);cursor:pointer;text-align:left;font:inherit}
+.pf-opt.on,.pf-row.on{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.pf-prev{height:64px;border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px;box-sizing:border-box}.pf-prev span{height:8px;border-radius:4px}
+.pf-optrow{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px}.pf-desc{font-size:13px;color:var(--muted-foreground);line-height:1.45}
+.pf-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);box-sizing:border-box;flex:none}.on .pf-radio{border:5px solid var(--primary)}
+.pf-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--background);color:var(--foreground);cursor:pointer;font:inherit;text-align:left}
+.pf-code{width:36px;height:28px;border-radius:6px;background:var(--accent);color:var(--brand);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.pf-sw{position:relative;width:44px;height:26px;border-radius:999px;background:var(--border);flex:none}.pf-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}.pf-sw.on{background:var(--primary)}.pf-sw.on i{transform:translateX(18px)}
+.pf-saved{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--accent);color:var(--foreground);font-size:13px;font-weight:600}
+.sn-wrap{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 24px));pointer-events:none}
+.sn{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:12px;padding:14px 12px 14px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--foreground);box-shadow:0 16px 40px rgba(10,22,40,.22);font-family:Inter,system-ui,sans-serif;font-size:14px;animation:snin .22s ease-out}
+.sn-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.sn.success .sn-ic{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.sn.error .sn-ic{background:color-mix(in srgb,var(--destructive) 16%,transparent);color:var(--destructive)}
+.sn.info .sn-ic{background:var(--accent);color:var(--brand)}.sn.warning .sn-ic{background:color-mix(in srgb,var(--warning) 18%,transparent);color:var(--warning)}
+.sn-x{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}.sn-x:hover{background:var(--accent);color:var(--foreground)}
+.sn-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;animation:snbar linear forwards}.sn.success .sn-bar{background:var(--success)}.sn.info .sn-bar{background:var(--brand)}.sn.warning .sn-bar{background:var(--warning)}.sn.error .sn-bar{display:none}
+@keyframes snin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes snbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (max-width:640px){.sn-wrap{left:12px;right:12px;bottom:16px;width:auto}}
+@media (prefers-reduced-motion:reduce){.sn{animation:none}.sn-bar{animation:none;display:none}}
+</style>
+</helmet>
+<div class="app {{mode}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+  <aside aria-label="Menu boczne" style="flex: 1 1 240px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--sidebar); border-right: 1px solid var(--border)">
+    <div style="display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 18px; border-bottom: 1px solid var(--border)">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+      <span style="font-family: \'Space Grotesk\', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">FR<span style="color: var(--brand)">-TECH</span></span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px">
+      <p style="margin: 0 10px 8px; font-size: 12px; font-weight: 500; color: var(--muted-foreground)">Nawigacja</p>
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+        <button class="z-menu {{t.cls}}" onClick="{{t.pick}}">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+          {{t.label}}
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px">
+      <button role="switch" aria-checked="{{isDark}}" onClick="{{toggle}}" class="z-menu" style="justify-content: space-between">
+        <span>Tryb ciemny</span>
+        <span class="z-switch"><i></i></span>
+      </button>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); flex: none"></span>
+        <div style="display: flex; flex-direction: column; min-width: 0">
+          <span style="font-weight: 600">[Imię Nazwisko]</span>
+          <span style="font-size: 12px; color: var(--muted-foreground)">[email@domena.pl]</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 16px 32px 40px; display: flex; flex-direction: column; gap: 28px">
+
+    <header style="display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"></div>
+      <nav aria-label="Główna nawigacja" style="display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--nav); box-shadow: var(--shadow); backdrop-filter: blur(8px)">
+        <sc-for list="{{navItems}}" as="n" hint-placeholder-count="4">
+          <a href="#" class="z-btn-ghost {{n.cls}}" onClick="{{n.pick}}">{{n.label}}</a>
+        </sc-for>
+        <span aria-hidden="true" style="width: 1px; height: 22px; background: var(--border); margin: 0 4px"></span>
+        <button aria-label="{{langAria}}" onClick="{{toggleLang}}" class="z-btn-ghost" style="width: 44px; min-height: 44px; padding: 0; font-weight: 700; font-size: 13px">{{langLabel}}</button>
+        <button aria-label="Przełącz tryb jasny / ciemny" onClick="{{toggle}}" class="z-btn-ghost" style="width: 44px; min-height: 44px; padding: 0">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </sc-if>
+        </button>
+      </nav>
+      <div style="flex: 1; display: flex; justify-content: flex-end; gap: 10px">
+      <div style="position: relative; z-index: 45; display: inline-flex">
+        <button class="fx-bell" aria-label="{{unreadLabel}}" aria-haspopup="true" aria-expanded="{{notifOpen}}" onClick="{{toggleNotif}}">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="fx-badge">{{unreadCount}}</span></sc-if>
+        </button>
+        <sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" onClick="{{closeNotif}}" style="position: fixed; inset: 0; z-index: 0"></div>
+          <div class="fx-drop" role="dialog" aria-label="Powiadomienia">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 10px">
+              <span style="font-weight: 700; font-size: 16px">Powiadomienia</span>
+            </div>
+            <div role="tablist" aria-label="Filtr powiadomień" style="display: flex; gap: 4px; padding: 0 12px 10px">
+              <sc-for list="{{nTabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" class="fx-tab {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+            </div>
+            <div style="max-height: 360px; overflow-y: auto">
+              <sc-for list="{{notifs}}" as="n" hint-placeholder-count="3">
+                <div class="fx-item {{n.cls}}">
+                  <button type="button" class="fx-row" onClick="{{n.open}}">
+                    <sc-if value="{{n.isUser}}" hint-placeholder-val="{{ false }}"><span style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none">{{n.initials}}</span></sc-if>
+                    <sc-if value="{{n.notUser}}" hint-placeholder-val="{{ true }}"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.d}}"></path></svg></span></sc-if>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="display: flex; gap: 6px; align-items: center; font-size: 12px"><span style="font-weight: 600; color: var(--brand)">{{n.label}}</span><span style="color: var(--muted-foreground)">· {{n.time}}</span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Nieprzeczytane" style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-left: 2px"></span></sc-if></span>
+                      <span style="font-weight: 600; font-size: 14px">{{n.title}}</span>
+                      <span style="font-size: 13px; line-height: 1.45; color: var(--muted-foreground)">{{n.text}}</span>
+                    </span>
+                  </button>
+                  <button type="button" class="fx-del" aria-label="Usuń: {{n.title}}" onClick="{{n.remove}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                </div>
+              </sc-for>
+              <sc-if value="{{notifEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 28px 16px; text-align: center; color: var(--muted-foreground); font-size: 14px; border-top: 1px solid var(--border)">{{emptyText}}</p></sc-if>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 6px 16px; border-top: 1px solid var(--border); background: var(--background)">
+              <sc-if value="{{footNormal}}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="fx-act" onClick="{{markAllRead}}" disabled="{{noUnread}}">Oznacz wszystkie jako przeczytane</button>
+                <button type="button" class="fx-act mut" onClick="{{askDeleteAll}}" disabled="{{noItems}}">Usuń wszystkie</button>
+              </sc-if>
+              <sc-if value="{{footConfirm}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; font-weight: 600">Usunąć wszystkie powiadomienia?</span>
+                <span style="display: flex; gap: 6px"><button type="button" class="fx-btn" onClick="{{cancelDeleteAll}}">Anuluj</button><button type="button" class="fx-btn pri" onClick="{{deleteAll}}">Usuń</button></span>
+              </sc-if>
+              <sc-if value="{{footUndo}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; color: var(--muted-foreground)">{{undoText}}</span>
+                <button type="button" class="fx-act" onClick="{{undoDelete}}">Cofnij</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.45; color: var(--muted-foreground)"><a href="Login.dc.html" class="fx-lnk">Zaloguj się</a>, aby otrzymywać też wiadomości od administratora i innych użytkowników.</div>
+            </sc-if>
+            <sc-if value="{{loggedInN}}" hint-placeholder-val="{{ false }}">
+              <a href="#" class="fx-lnk" style="display: block; padding: 12px 16px; border-top: 1px solid var(--border); text-align: center; font-size: 14px">Zobacz wszystkie powiadomienia</a>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="position: relative; z-index: 46; display: inline-flex">
+        <button class="fx-bell" aria-label="Ustawienia konta" aria-haspopup="menu" aria-expanded="{{gearOpen}}" onClick="{{toggleGear}}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        <sc-if value="{{gearOpen}}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" onClick="{{closeGear}}" style="position: fixed; inset: 0; z-index: 0"></div>
+          <div class="fx-drop" role="menu" aria-label="Ustawienia konta" style="width: min(270px, calc(100vw - 32px))">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); flex: none"></span>
+              <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px">[Imię Nazwisko]</span><span style="font-size: 12px; color: var(--muted-foreground)">[email@domena.pl]</span></span>
+            </div>
+            <a role="menuitem" href="Preferences.dc.html" class="fx-mi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"></path></svg><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Preferencje</span><span style="font-size: 12px; color: var(--muted-foreground)">Motyw, język i więcej</span></span></a>
+          </div>
+        </sc-if>
+      </div>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-direction: column; gap: 20px; max-width: 880px; width: 100%; margin: 0 auto">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+        <div style="min-width: 0">
+          <p style="margin: 0 0 6px; font-size: 13px; color: var(--muted-foreground)">Konto / Preferencje</p>
+          <h1 style="margin: 0 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Preferencje</h1>
+          <p style="margin: 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.5">Dostosuj wygląd i język aplikacji. Zmiany zapisują się automatycznie – potwierdzi je powiadomienie w rogu ekranu.</p>
+        </div>
+      </div>
+
+      <section class="pf-card" aria-labelledby="pf-look">
+        <h2 id="pf-look">Wygląd</h2>
+        <p class="pf-sub">Motyw zmienisz też przyciskiem słońca / księżyca w górnym pasku.</p>
+        <div role="radiogroup" aria-labelledby="pf-look" style="display: flex; flex-wrap: wrap; gap: 12px">
+          <sc-for list="{{themeOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{o.sel}}" class="pf-opt {{o.cls}}" onClick="{{o.pick}}">
+              <span class="pf-prev" style="background: {{o.bg}}"><span style="width: 70%; background: {{o.fg}}"></span><span style="width: 40%; background: {{o.acc}}"></span></span>
+              <span class="pf-optrow"><span>{{o.label}}</span><span class="pf-radio"></span></span>
+              <span class="pf-desc">{{o.desc}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="pf-card" aria-labelledby="pf-lang">
+        <h2 id="pf-lang">Język</h2>
+        <p class="pf-sub">Język interfejsu. Przełączysz go też przyciskiem „PL / EN” w górnym pasku.</p>
+        <div role="radiogroup" aria-labelledby="pf-lang" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{langOpts}}" as="o" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{o.sel}}" class="pf-row {{o.cls}}" onClick="{{o.pick}}">
+              <span class="pf-code">{{o.code}}</span>
+              <span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{o.label}}</span><span class="pf-desc">{{o.native}}</span></span>
+              <span class="pf-radio"></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="pf-card" aria-labelledby="pf-notif">
+        <h2 id="pf-notif">Powiadomienia</h2>
+        <button type="button" role="switch" aria-checked="{{emailOn}}" onClick="{{toggleEmail}}" class="pf-row">
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">Powiadomienia e-mail</span><span class="pf-desc">Wiadomości od administratora i innych użytkowników także na Twój adres e-mail.</span></span>
+          <span class="pf-sw {{emailCls}}"><i></i></span>
+        </button>
+      </section>
+
+      <p style="margin: 0; font-size: 13px; color: var(--muted-foreground); text-align: center">Kolejne opcje pojawią się tutaj wkrótce.</p>
+    </main>
+  </div>
+
+  <div class="sn-wrap" aria-label="Powiadomienia o akcjach">
+    <sc-for list="{{toasts}}" as="tt" hint-placeholder-count="0">
+      <div class="sn {{tt.kind}}" role="{{tt.role}}" aria-live="{{tt.live}}">
+        <span class="sn-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tt.d}}"></path></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 1px">
+          <span style="font-weight: 600">{{tt.title}}</span>
+          <span style="font-size: 13px; line-height: 1.45; color: var(--muted-foreground)">{{tt.text}}</span>
+        </span>
+        <button type="button" class="sn-x" aria-label="Zamknij powiadomienie" onClick="{{tt.close}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <span class="sn-bar" style="animation-duration: {{tt.dur}}"></span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startToasts":{"editor":"boolean","default":false},"startGearOpen":{"editor":"boolean","default":false},"startNotifOpen":{"editor":"boolean","default":false},"startDark":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  prefsPage(s, tMode) {
+    const lang = s.lang || 'pl';
+    const emailOn = s.emailOn ?? true;
+    const T = [
+      { k: 'light', label: 'Jasny', desc: 'Biel i jasny niebieski', bg: '#FFFFFF', fg: '#D6E4F7', acc: '#2563EB' },
+      { k: 'dark', label: 'Ciemny', desc: 'Granat i ciemny niebieski', bg: '#0D1424', fg: '#26344F', acc: '#2557E0' },
+      { k: 'system', label: 'Systemowy', desc: 'Jak w ustawieniach urządzenia', bg: 'linear-gradient(135deg, #FFFFFF 50%, #0D1424 50%)', fg: '#7AA2FF', acc: '#2563EB' }
+    ];
+    const L = [{ k: 'pl', code: 'PL', label: 'Polski', native: 'Polski' }, { k: 'en', code: 'EN', label: 'Angielski', native: 'English' }];
+    return {
+      themeOpts: T.map((o) => ({ ...o, sel: tMode === o.k, cls: tMode === o.k ? 'on' : '', pick: () => (this.setState({ themeMode: o.k, saved: true }), this._push && this._push('success')) })),
+      langOpts: L.map((o) => ({ ...o, sel: lang === o.k, cls: lang === o.k ? 'on' : '', pick: () => (this.setState({ lang: o.k, saved: true }), this._push && this._push('success')) })),
+      emailOn,
+      emailCls: emailOn ? 'on' : '',
+      toggleEmail: () => (this.setState({ emailOn: !emailOn, saved: true }), this._push && this._push('success')),
+      savedShown: !!s.saved
+    };
+  }
+  snackVals(s) {
+    const ICON = {"success": "M5 12l5 5L20 7", "error": "M12 8v5M12 16.5v.5M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z", "info": "M12 16v-5M12 7.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "warning": "M12 9v4M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"};
+    const LIB = {
+      success: { title: 'Zapisano zmiany', text: 'Twoje preferencje zostały zaktualizowane.' },
+      error: { title: 'Nie udało się zapisać', text: 'Serwer nie odpowiada. Spróbuj ponownie za chwilę.' },
+      info: { title: 'Link został wysłany', text: 'Sprawdź skrzynkę – link jest ważny przez 60 minut.' },
+      warning: { title: 'Brak połączenia z internetem', text: 'Zmiany zapiszemy, gdy połączenie wróci.' }
+    };
+    const seed = (this.props.startToasts ?? false) ? [{ id: 1, k: 'success' }, { id: 2, k: 'info' }, { id: 3, k: 'warning' }, { id: 4, k: 'error' }] : [];
+    const list = s.toasts ?? seed;
+    const push = (k) => { const id = Date.now() + Math.random(); const next = [...(this.state.toasts ?? seed), { id, k }].slice(-4); this.setState({ toasts: next });
+      const t = LIB[k]; const kind = t.kind || k; if (kind !== 'error') setTimeout(() => this.setState({ toasts: (this.state.toasts || []).filter((x) => x.id !== id) }), kind === 'warning' ? 8000 : 5000); };
+    const close = (id) => this.setState({ toasts: (this.state.toasts ?? seed).filter((x) => x.id !== id) });
+    this._push = push;
+    return {
+      toasts: list.map((x) => { const t = LIB[x.k]; const kind = t.kind || x.k; return { kind, title: t.title, text: t.text, d: ICON[kind], role: kind === 'error' ? 'alert' : 'status', live: kind === 'error' ? 'assertive' : 'polite',
+        close: () => close(x.id), dur: kind === 'warning' ? '8s' : '5s' }; }),
+      showSuccess: () => push('success'), showError: () => push('error'), showInfo: () => push('info'), showWarning: () => push('warning')
+    };
+  }
+  prefVals(s) {
+    const lang = s.lang || 'pl';
+    const gOpen = s.gOpen ?? (this.props.startGearOpen ?? false);
+    return {
+      langLabel: lang === 'pl' ? 'PL' : 'EN',
+      langName: lang === 'pl' ? 'polski' : 'English',
+      langAria: lang === 'pl' ? 'Język: polski. Zmień na angielski' : 'Language: English. Switch to Polish',
+      toggleLang: () => this.setState({ lang: lang === 'pl' ? 'en' : 'pl', saved: true }),
+      gearOpen: gOpen,
+      toggleGear: () => this.setState({ gOpen: !gOpen, nOpen: false }),
+      closeGear: () => this.setState({ gOpen: false })
+    };
+  }
+  notifVals(s, loggedIn) {
+    const all = [
+      { id: 'u1', type: 'user', auth: true, initials: 'AK', title: 'Anna K. wysłała Ci wiadomość', text: 'Hej! Masz chwilę, żeby rzucić okiem na mój pomysł na moduł?', time: '5 min temu' },
+      { id: 'a2', type: 'admin', auth: true, title: 'Wiadomość od administratora', text: 'Dziękujemy za zgłoszenie pomysłu! Dodaliśmy go do listy kolejnych modułów.', time: '1 godz. temu' },
+      { id: 'n1', type: 'update', title: 'Nowość: tryb ciemny', text: 'Przełączaj motyw jednym kliknięciem — wybór zostanie zapamiętany.', time: '2 godz. temu' },
+      { id: 'a1', type: 'admin', title: 'Planowana przerwa techniczna', text: 'Wkrótce krótka przerwa na aktualizację. Termin podamy z wyprzedzeniem.', time: 'wczoraj' },
+      { id: 'n2', type: 'update', read: true, title: 'Witamy w FR-TECH', text: 'Pierwsze moduły są w drodze. Podpowiedz nam, od czego zacząć.', time: '3 dni temu' }
+    ].filter((n) => loggedIn || !n.auth);
+    const read = s.nRead || {};
+    const del = s.nDel || {};
+    const f = s.nFilter || 'all';
+    const isRead = (n) => !!(n.read || read[n.id] || s.nAllRead);
+    const live = all.filter((n) => !del[n.id]);
+    const list = live.filter((n) => f === 'all' || (f === 'updates' ? n.type === 'update' : n.type !== 'update'));
+    const unread = live.filter((n) => !isRead(n)).length;
+    const open = s.nOpen ?? (this.props.startNotifOpen ?? false);
+    const confirm = !!s.nConfirm;
+    const undo = !confirm && s.nUndo && s.nUndo.length ? s.nUndo : null;
+    const removeIds = (ids) => { const d = { ...del }; ids.forEach((i) => { d[i] = true; }); this.setState({ nDel: d, nConfirm: false, nUndo: ids }); };
+    const ICON = { update: 'M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z', admin: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12' };
+    const LABEL = { update: 'Aktualizacja', admin: 'Administrator', user: 'Wiadomość' };
+    const plural = (k) => (k === 1 ? 'powiadomienie' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? 'powiadomienia' : 'powiadomień'));
+    return {
+      notifOpen: open,
+      toggleNotif: () => this.setState({ nOpen: !open, gOpen: false }),
+      closeNotif: () => this.setState({ nOpen: false, nConfirm: false }),
+      unreadCount: unread,
+      hasUnread: unread > 0,
+      noUnread: unread === 0,
+      noItems: live.length === 0,
+      unreadLabel: unread ? 'Powiadomienia, nowe: ' + unread : 'Powiadomienia',
+      markAllRead: () => this.setState({ nAllRead: true, nUndo: null }),
+      nTabs: [['all', 'Wszystkie'], ['updates', 'Aktualizacje'], ['messages', 'Wiadomości']].map(([k, l]) => ({ label: l, sel: f === k, cls: f === k ? 'on' : '', pick: () => this.setState({ nFilter: k }) })),
+      notifs: list.map((n) => ({ ...n, isUser: n.type === 'user', notUser: n.type !== 'user', d: ICON[n.type] || '', label: LABEL[n.type], unread: !isRead(n), cls: isRead(n) ? '' : 'un', 
+        open: () => this.setState({ nRead: { ...read, [n.id]: true }, nUndo: null }),
+        remove: () => removeIds([n.id]) })),
+      notifEmpty: list.length === 0,
+      emptyText: live.length === 0 ? 'Nie masz żadnych powiadomień.' : 'Brak powiadomień w tej kategorii.',
+      askDeleteAll: () => this.setState({ nConfirm: true, nUndo: null }),
+      cancelDeleteAll: () => this.setState({ nConfirm: false }),
+      deleteAll: () => removeIds(live.map((n) => n.id)),
+      undoText: undo ? 'Usunięto ' + undo.length + ' ' + plural(undo.length) + '.' : '',
+      undoDelete: () => { const d = { ...del }; (s.nUndo || []).forEach((i) => { delete d[i]; }); this.setState({ nDel: d, nUndo: null }); },
+      footNormal: !confirm && !undo,
+      footConfirm: confirm,
+      footUndo: !!undo,
+      loggedOut: !loggedIn,
+      loggedInN: loggedIn
+    };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const tMode = s.themeMode ?? (s.dark === undefined ? ((this.props.startDark ?? true) ? 'dark' : 'light') : (s.dark ? 'dark' : 'light'));
+    const sysDark = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : true;
+    const dark = tMode === 'system' ? sysDark : tMode === 'dark';
+    const tab = s.tab || 'none';
+    const nav = s.nav || 'start';
+    const T = [
+      { key: 'pulpit', label: 'Pulpit', d: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', desc: 'Przegląd najważniejszych informacji w jednym miejscu.' },
+      { key: 'projekty', label: 'Projekty', d: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', desc: 'Wszystkie Twoje projekty i ich postępy.' },
+      { key: 'wiadomosci', label: 'Wiadomości', d: 'M4 5h16v11H8l-4 4z', desc: 'Rozmowy i powiadomienia.' },
+      { key: 'kalendarz', label: 'Kalendarz', d: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', desc: 'Nadchodzące wydarzenia i terminy.' },
+      { key: 'pliki', label: 'Pliki', d: 'M6 3h8l4 4v14H6zM14 3v4h4', desc: 'Dokumenty i materiały w jednym miejscu.' },
+      { key: 'ustawienia', label: 'Ustawienia', d: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4', desc: 'Konfiguracja konta i preferencji.' }
+    ];
+    const N = [{ key: 'start', label: 'Start' }, { key: 'oferta', label: 'Oferta' }, { key: 'o-nas', label: 'O nas' }, { key: 'kontakt', label: 'Kontakt' }];
+    const cur = T.find((t) => t.key === tab) || T[0];
+    return {
+      ...this.notifVals(s, true),
+      ...this.prefVals(s),
+      ...this.snackVals(s),
+      ...this.prefsPage(s, tMode),
+      mode: dark ? 'dark' : '',
+      isDark: dark,
+      isLight: !dark,
+      toggle: () => this.setState({ themeMode: dark ? 'light' : 'dark', saved: true }),
+      navItems: N.map((n) => ({ ...n, cls: n.key === nav ? 'on' : '', pick: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ nav: n.key }); } })),
+      tabs: T.map((t) => ({ ...t, cls: t.key === tab ? 'on' : '', pick: () => this.setState({ tab: t.key }) })),
+      tabTitle: cur.label,
+      tabDesc: cur.desc,
+      cards: [{ title: 'Sekcja 1' }, { title: 'Sekcja 2' }, { title: 'Sekcja 3' }],
+      rows: [{ w1: '55%', w2: '35%' }, { w1: '70%', w2: '45%' }, { w1: '48%', w2: '30%' }, { w1: '62%', w2: '40%' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

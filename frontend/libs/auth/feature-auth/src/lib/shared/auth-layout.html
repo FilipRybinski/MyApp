@@ -1,0 +1,76 @@
+<ng-container *transloco="let t">
+  <aside
+    class="hidden flex-[1_1_460px] flex-col justify-between gap-12 border-e border-border bg-soft bg-dots px-12 py-10 sm:flex"
+  >
+    <a
+      routerLink="/"
+      class="self-start rounded-lg"
+      [attr.aria-label]="t('brand.homeLink')"
+    >
+      <app-logo [size]="32" />
+    </a>
+    <div class="flex max-w-[480px] flex-col gap-5">
+      <p
+        class="m-0 font-heading text-5xl leading-[1.06] font-bold tracking-[-0.04em]"
+      >
+        {{ t('auth.page.claim') }}<br /><span class="text-brand">{{
+          t('auth.page.claimAccent')
+        }}</span>
+      </p>
+      <p class="m-0 text-[17px] leading-relaxed text-muted-foreground">
+        {{ t('auth.page.lead') }}
+      </p>
+      <ul class="mt-1 flex list-none flex-col gap-3 p-0">
+        @for (perk of perks; track perk) {
+          <li class="flex items-center gap-3 text-[15px] font-medium">
+            <span
+              class="flex size-7 flex-none items-center justify-center rounded-lg bg-accent text-brand"
+            >
+              <ng-icon
+                name="lucideCheck"
+                size="16"
+                strokeWidth="2.4"
+                aria-hidden="true"
+              />
+            </span>
+            {{ t(perk) }}
+          </li>
+        }
+      </ul>
+    </div>
+    <span class="text-[13px] text-muted-foreground">{{
+      t('brand.copyright', { year })
+    }}</span>
+  </aside>
+
+  <main class="flex flex-[1_1_460px] flex-col px-4 pt-8 pb-12 sm:px-10">
+    <ng-content select="[authHeading]" />
+    <div class="flex items-center justify-end gap-2">
+      <a
+        routerLink="/"
+        class="me-auto flex items-center rounded-lg sm:hidden"
+        [attr.aria-label]="t('brand.homeLink')"
+      >
+        <app-logo [size]="28" />
+      </a>
+      <a
+        routerLink="/"
+        class="hidden min-h-11 items-center gap-1.5 rounded-[10px] px-3.5 font-medium text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex"
+      >
+        <ng-icon name="lucideArrowLeft" size="16" aria-hidden="true" />
+        {{ t('auth.page.back') }}
+      </a>
+      <app-language-toggle />
+      <app-theme-toggle class="rounded-[10px] border border-border bg-card" />
+      <app-header-actions />
+    </div>
+
+    <div class="flex flex-1 items-center justify-center pt-6">
+      <section
+        class="flex w-full max-w-[420px] flex-col gap-[22px] rounded-[18px] border border-border bg-card p-[22px] shadow-card-strong sm:p-8"
+      >
+        <ng-content />
+      </section>
+    </div>
+  </main>
+</ng-container>

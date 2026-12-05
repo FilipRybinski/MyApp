@@ -8,7 +8,6 @@ import {
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthStore } from '@myapp/auth/data-access';
 import { provideI18nTesting } from '@myapp/shared/util-i18n/testing';
-import { ZardSonnerService } from '@zard/components/sonner';
 
 import authPl from '../../i18n/pl.json';
 import { authMatcher } from '../auth.routes';
@@ -24,8 +23,6 @@ function routeElement(harness: RouterTestingHarness): HTMLElement {
 }
 
 describe('AuthPage', () => {
-  const toast = { show: vi.fn(), success: vi.fn() };
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
@@ -34,8 +31,14 @@ describe('AuthPage', () => {
           withComponentInputBinding(),
         ),
         provideI18nTesting({ auth: authPl }),
-        { provide: AuthStore, useValue: { login: vi.fn(), register: vi.fn() } },
-        { provide: ZardSonnerService, useValue: toast },
+        {
+          provide: AuthStore,
+          useValue: {
+            login: vi.fn(),
+            register: vi.fn(async () => ({})),
+            resendConfirmationEmail: vi.fn(async () => undefined),
+          },
+        },
       ],
     });
   });
@@ -63,6 +66,51 @@ describe('AuthPage', () => {
       '/register?returnUrl=%2Fapp%2Ffiles',
     );
     expect(selected(el)).toBe('Rejestracja');
+  });
+});
+
+describe('AuthPage after registration', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(
+          [{ matcher: authMatcher, component: AuthPage }],
+          withComponentInputBinding(),
+        ),
+        provideI18nTesting({ auth: authPl }),
+        {
+          provide: AuthStore,
+          useValue: { register: vi.fn(async () => ({})) },
+        },
+      ],
+    });
+  });
+
+  it('shows "Sprawdź skrzynkę" instead of signing in', async () => {
+    const harness = await RouterTestingHarness.create('/register');
+    const el = routeElement(harness);
+    const fill = (id: string, value: string) => {
+      const input = el.querySelector<HTMLInputElement>(`#register-${id}`);
+      if (input) {
+        input.value = value;
+        input.dispatchEvent(new Event('input'));
+      }
+    };
+    fill('name', 'Ala');
+    fill('surname', 'Kowalska');
+    fill('email', 'ala@example.pl');
+    fill('password', 'haslo1234');
+    fill('confirmPassword', 'haslo1234');
+    el.querySelector<HTMLInputElement>('#register-terms')?.click();
+    el.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await harness.fixture.whenStable();
+
+    const status = el.querySelector('[role="status"]');
+    expect(status?.textContent).toContain(
+      'Wysłaliśmy link na ala@example.pl. Link jest ważny 24 godziny.',
+    );
+    expect(el.textContent).toContain('wyślij ponownie za');
+    expect(el.querySelector('[role="tablist"]')).toBeNull();
   });
 });
 

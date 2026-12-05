@@ -33,7 +33,7 @@ import {
 import { registerSchema, type RegisterModel } from '../form-schemas';
 
 type RegisterField = keyof RegisterModel;
-type NameField = 'name' | 'surname' | 'username';
+type NameField = 'name' | 'surname';
 
 interface TextFieldConfig {
   name: NameField;
@@ -43,16 +43,15 @@ interface TextFieldConfig {
 
 const SERVER_ERROR_KEYS: Readonly<Record<AuthField, AuthKey>> = {
   email: 'auth.errors.server.email',
-  username: 'auth.errors.server.username',
   name: 'auth.errors.server.name',
   surname: 'auth.errors.server.surname',
   password: 'auth.errors.server.password',
+  acceptTerms: 'auth.errors.terms',
 };
 
 const EMPTY_MODEL: RegisterModel = {
   name: '',
   surname: '',
-  username: '',
   email: '',
   password: '',
   confirmPassword: '',
@@ -64,8 +63,6 @@ function serverErrorKey(field: AuthField, code: AuthFieldErrorCode): AuthKey {
   switch (code) {
     case 'emailTaken':
       return 'auth.errors.emailTaken';
-    case 'usernameTaken':
-      return 'auth.errors.usernameTaken';
     case 'invalid':
       return SERVER_ERROR_KEYS[field];
   }
@@ -128,11 +125,6 @@ export class RegisterForm {
       label: 'auth.register.surname',
       autocomplete: 'family-name',
     },
-    {
-      name: 'username',
-      label: 'auth.register.username',
-      autocomplete: 'username',
-    },
   ];
 
   /** Translation key of the field's error, or null when none is shown. */
@@ -148,20 +140,21 @@ export class RegisterForm {
   /** Submit action: errors of single fields go back to the form. */
   private async signUp(): Promise<ValidationError.WithOptionalFieldTree[]> {
     this.serverError.set(null);
-    const { name, surname, username, email, password } = this.model();
+    const { name, surname, email, password, terms } = this.model();
     try {
       await this.store.register({
         name: name.trim(),
         surname: surname.trim(),
-        username: username.trim(),
         email: email.trim(),
         password,
+        acceptTerms: terms,
       });
       this.registered.emit(email.trim());
       return [];
     } catch (error) {
       const { code, fields } = toAuthError(error);
-      if (code !== null) {
+      // `unexpected` (network / server) is already in the global snackbar.
+      if (code !== null && code !== 'unexpected') {
         this.serverError.set(
           code === 'invalidCredentials'
             ? 'auth.errors.invalidCredentials'
@@ -174,7 +167,8 @@ export class RegisterForm {
           ? [
               {
                 kind: 'server',
-                fieldTree: this.form[field],
+                fieldTree:
+                  field === 'acceptTerms' ? this.form.terms : this.form[field],
                 message: serverErrorKey(field, fieldCode),
               },
             ]

@@ -1,0 +1,44 @@
+<section
+  *transloco="let t"
+  class="pointer-events-none fixed inset-x-3 bottom-4 z-[60] flex flex-col gap-2.5 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-[380px]"
+  [attr.aria-label]="t('snackbar.region')"
+>
+  @for (message of store.messages(); track message.id) {
+    <div
+      class="snackbar pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-xl border border-border bg-card py-3.5 ps-3.5 pe-3 text-sm text-card-foreground shadow-dropdown"
+      [attr.role]="message.variant === 'error' ? 'alert' : 'status'"
+      [attr.aria-live]="message.variant === 'error' ? 'assertive' : 'polite'"
+    >
+      <span
+        class="flex size-8 flex-none items-center justify-center rounded-[9px]"
+        [class]="iconClasses[message.variant]"
+      >
+        <ng-icon [name]="icons[message.variant]" size="18" aria-hidden="true" />
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-px">
+        <span class="font-semibold">{{ message.title }}</span>
+        @if (message.text) {
+          <span class="text-[13px] leading-[1.45] text-muted-foreground">{{
+            message.text
+          }}</span>
+        }
+      </span>
+      <button
+        type="button"
+        class="flex size-8 flex-none items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        [attr.aria-label]="t('snackbar.close')"
+        (click)="store.dismiss(message.id)"
+      >
+        <ng-icon name="lucideX" size="16" aria-hidden="true" />
+      </button>
+      @if (message.duration !== null) {
+        <span
+          aria-hidden="true"
+          class="snackbar-bar absolute start-0 bottom-0 h-[3px] w-full"
+          [class]="barClasses[message.variant]"
+          [style.animation-duration.ms]="message.duration"
+        ></span>
+      }
+    </div>
+  }
+</section>

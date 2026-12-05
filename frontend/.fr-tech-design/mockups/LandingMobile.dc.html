@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>FR-TECH – strona startowa, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--background:#FFFFFF;--foreground:#0A1628;--card:#FFFFFF;--soft:#F2F7FF;--border:#D6E4F7;--muted-foreground:#52607A;--accent:#DBEAFE;--primary:#2563EB;--brand:#2563EB;--mk1:#1D4ED8;--mk2:#60A5FA;--nav:rgba(255,255,255,.85);--shadow:0 1px 2px rgba(10,22,40,.06),0 8px 24px rgba(37,99,235,.08);--dots:#D6E4F7}
+.app.dark{--background:#0D1424;--foreground:#EAF0FA;--card:#141D31;--soft:#101828;--border:#26344F;--muted-foreground:#A0AECA;--accent:#1C2D50;--primary:#2557E0;--brand:#7AA2FF;--mk1:#2F64F0;--mk2:#7AA2FF;--nav:rgba(20,29,49,.85);--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);--dots:#1E2A44}
+.app *{transition:background-color .15s,color .15s,border-color .15s}
+.hero-bg{background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:22px 22px}
+.nl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--muted-foreground);font-weight:500}
+.nl:hover,.nl.on{background:var(--accent);color:var(--foreground)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);cursor:pointer}
+.ib:hover{background:var(--accent);color:var(--foreground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px}
+.pri{background:var(--primary);color:#fff}
+.sec{border:1px solid var(--border);background:var(--card)}
+.h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;font-weight:700;letter-spacing:-0.03em}
+.tag{padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--soft);font-size:12px;font-weight:600}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.om{display:none!important}
+@media (max-width:640px){.hm{display:none!important}.om{display:flex!important}.h1x{font-size:38px!important}.mt{margin-top:40px!important}.pad{padding-left:16px!important;padding-right:16px!important}.cardp{padding:22px!important}.h2{font-size:28px!important}}
+.fx-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--foreground);cursor:pointer;padding:0;z-index:1;flex:none}
+.fx-bell:hover{background:var(--accent)}
+.fx-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--primary);color:#fff;font:700 11px/16px Inter,sans-serif;border:2px solid var(--background);display:flex;align-items:center;justify-content:center}
+.fx-drop{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,calc(100vw - 32px));z-index:1;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground);box-shadow:0 16px 40px rgba(10,22,40,.22);overflow:hidden;text-align:left;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.fx-tab{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:600 13px Inter,sans-serif;cursor:pointer}
+.fx-tab.on{background:var(--accent);color:var(--foreground)}
+.fx-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--border);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.fx-row:hover{background:var(--accent)}.fx-row.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.fx-lnk{color:var(--brand);font-weight:600}
+.fx-item{display:flex;align-items:stretch;border-top:1px solid var(--border)}.fx-item.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}.fx-item:hover{background:var(--accent)}
+.fx-item .fx-row{border-top:0;background:transparent;flex:1;min-width:0}
+.fx-del{flex:none;width:40px;border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:14px}.fx-del:hover{color:var(--foreground)}
+.fx-act{border:0;background:none;padding:6px 0;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--brand)}.fx-act.mut{color:var(--muted-foreground)}.fx-act:disabled{opacity:.45;cursor:default}
+.fx-btn{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font:600 13px Inter,sans-serif;cursor:pointer}.fx-btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+</style>
+</helmet>
+<div class="app {{mode}}" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+  <div class="hero-bg pad" style="padding: 16px 24px 88px; border-bottom: 1px solid var(--border)">
+    <header style="display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"></div>
+      <nav aria-label="Główna nawigacja" style="display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px 4px 4px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--nav); box-shadow: var(--shadow); backdrop-filter: blur(8px)">
+        <a href="LandingMobile.dc.html" style="display: flex; align-items: center; gap: 8px; margin-right: 10px">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+          <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.02em">FR<span style="color: var(--brand)">-TECH</span></span>
+        </a>
+        <a href="LandingMobile.dc.html" class="nl on hm">Start</a>
+        <a href="#moduly" class="nl hm">Moduły</a>
+        <a href="#jak" class="nl hm">Jak to działa</a>
+        <a href="AboutMobile.dc.html" class="nl hm">CV i współpraca</a>
+        <span class="hm" aria-hidden="true" style="width: 1px; height: 22px; background: var(--border); margin: 0 4px"></span>
+        <button aria-label="{{langAria}}" onClick="{{toggleLang}}" class="ib hm" style="font: 700 13px Inter, sans-serif">{{langLabel}}</button>
+        <button aria-label="Przełącz tryb jasny / ciemny" onClick="{{toggle}}" class="ib">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </sc-if>
+        </button>
+        <a href="LoginMobile.dc.html" class="nl hm">Zaloguj się</a>
+        <a href="RegisterMobile.dc.html" class="pri hm" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: 4px; border-radius: 8px; font-weight: 600">Załóż konto</a>
+        <button class="ib om" aria-label="Menu" onClick="{{toggleMenu}}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </nav>
+      <div style="flex: 1; display: flex; justify-content: flex-end">
+      <div style="position: relative; z-index: 45; display: inline-flex">
+        <button class="fx-bell" aria-label="{{unreadLabel}}" aria-haspopup="true" aria-expanded="{{notifOpen}}" onClick="{{toggleNotif}}">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="fx-badge">{{unreadCount}}</span></sc-if>
+        </button>
+        <sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" onClick="{{closeNotif}}" style="position: fixed; inset: 0; z-index: 0"></div>
+          <div class="fx-drop" role="dialog" aria-label="Powiadomienia">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 10px">
+              <span style="font-weight: 700; font-size: 16px">Powiadomienia</span>
+            </div>
+            <div role="tablist" aria-label="Filtr powiadomień" style="display: flex; gap: 4px; padding: 0 12px 10px">
+              <sc-for list="{{nTabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" class="fx-tab {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+            </div>
+            <div style="max-height: 360px; overflow-y: auto">
+              <sc-for list="{{notifs}}" as="n" hint-placeholder-count="3">
+                <div class="fx-item {{n.cls}}">
+                  <button type="button" class="fx-row" onClick="{{n.open}}">
+                    <sc-if value="{{n.isUser}}" hint-placeholder-val="{{ false }}"><span style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none">{{n.initials}}</span></sc-if>
+                    <sc-if value="{{n.notUser}}" hint-placeholder-val="{{ true }}"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.d}}"></path></svg></span></sc-if>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="display: flex; gap: 6px; align-items: center; font-size: 12px"><span style="font-weight: 600; color: var(--brand)">{{n.label}}</span><span style="color: var(--muted-foreground)">· {{n.time}}</span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Nieprzeczytane" style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-left: 2px"></span></sc-if></span>
+                      <span style="font-weight: 600; font-size: 14px">{{n.title}}</span>
+                      <span style="font-size: 13px; line-height: 1.45; color: var(--muted-foreground)">{{n.text}}</span>
+                    </span>
+                  </button>
+                  <button type="button" class="fx-del" aria-label="Usuń: {{n.title}}" onClick="{{n.remove}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                </div>
+              </sc-for>
+              <sc-if value="{{notifEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 28px 16px; text-align: center; color: var(--muted-foreground); font-size: 14px; border-top: 1px solid var(--border)">{{emptyText}}</p></sc-if>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 6px 16px; border-top: 1px solid var(--border); background: var(--background)">
+              <sc-if value="{{footNormal}}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="fx-act" onClick="{{markAllRead}}" disabled="{{noUnread}}">Oznacz wszystkie jako przeczytane</button>
+                <button type="button" class="fx-act mut" onClick="{{askDeleteAll}}" disabled="{{noItems}}">Usuń wszystkie</button>
+              </sc-if>
+              <sc-if value="{{footConfirm}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; font-weight: 600">Usunąć wszystkie powiadomienia?</span>
+                <span style="display: flex; gap: 6px"><button type="button" class="fx-btn" onClick="{{cancelDeleteAll}}">Anuluj</button><button type="button" class="fx-btn pri" onClick="{{deleteAll}}">Usuń</button></span>
+              </sc-if>
+              <sc-if value="{{footUndo}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; color: var(--muted-foreground)">{{undoText}}</span>
+                <button type="button" class="fx-act" onClick="{{undoDelete}}">Cofnij</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.45; color: var(--muted-foreground)"><a href="LoginMobile.dc.html" class="fx-lnk">Zaloguj się</a>, aby otrzymywać też wiadomości od administratora i innych użytkowników.</div>
+            </sc-if>
+            <sc-if value="{{loggedInN}}" hint-placeholder-val="{{ false }}">
+              <a href="#" class="fx-lnk" style="display: block; padding: 12px 16px; border-top: 1px solid var(--border); text-align: center; font-size: 14px">Zobacz wszystkie powiadomienia</a>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      </div>
+    </header>
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="om" style="flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow)">
+      <button type="button" class="nl" onClick="{{toggleLang}}" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 0; background: transparent; border-radius: 8px; font: 500 14px Inter, sans-serif; cursor: pointer">Język<span style="font-weight: 700; font-size: 13px">{{langLabel}}</span></button>
+      <a href="LandingMobile.dc.html" class="nl on" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Start</a>
+      <a href="#moduly" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Moduły</a>
+      <a href="#jak" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Jak to działa</a>
+      <a href="AboutMobile.dc.html" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">CV i współpraca</a>
+      <a href="LoginMobile.dc.html" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Zaloguj się</a>
+      <a href="RegisterMobile.dc.html" class="pri" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; justify-content: center; font-weight: 600; margin-top: 4px">Załóż konto</a>
+      </div>
+    </sc-if>
+
+    <section class="mt" style="max-width: 860px; margin: 88px auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+      <span class="tag" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 13px">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand)"></span>
+        Darmowe aplikacje webowe dla każdego
+      </span>
+      <h1 class="h1x" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 64px; line-height: 1.04; font-weight: 700; letter-spacing: -0.045em">Przydatne narzędzia<br>nie muszą <span style="color: var(--brand)">kosztować</span>.</h1>
+      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--muted-foreground)">FR-TECH to zestaw darmowych aplikacji webowych z prostymi narzędziami na co dzień. Wybierz moduł i korzystaj od razu w przeglądarce — bez instalacji i bez opłat. A jeśli czegoś Ci brakuje, powiedz nam — może to będzie nasz następny moduł.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px">
+        <a href="RegisterMobile.dc.html" class="btn pri">Załóż darmowe konto</a>
+        <a href="#pomysl" class="btn sec">Zaproponuj moduł</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 10px; color: var(--muted-foreground); font-size: 14px; font-weight: 500">
+        <sc-for list="{{perks}}" as="p" hint-placeholder-count="3">
+          <span style="display: inline-flex; align-items: center; gap: 8px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand)"><path d="M5 12l5 5L20 7"></path></svg>
+            {{p.label}}
+          </span>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <section id="moduly" style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 88px 24px 40px">
+    <div class="card cardp" style="padding: 48px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+      <span style="width: 56px; height: 56px; border-radius: 14px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>
+      </span>
+      <span class="tag" style="color: var(--brand)">Już wkrótce</span>
+      <h2 class="h2">Pierwsze moduły są w drodze</h2>
+      <p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted-foreground)">Pracujemy nad pierwszymi narzędziami. Załóż darmowe konto, żeby dostać dostęp od pierwszego dnia, albo podpowiedz nam, od czego zacząć.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px">
+        <a href="RegisterMobile.dc.html" class="btn pri">Załóż darmowe konto</a>
+        <a href="#pomysl" class="btn sec">Zaproponuj moduł</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak" style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 32px">
+    <h2 class="h2" style="text-align: center">Jak to działa?</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+        <div style="flex: 1 1 260px; display: flex; gap: 16px; align-items: flex-start">
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px; flex: none">{{s.n}}</span>
+          <div>
+            <h3 style="margin: 6px 0 6px; font-size: 18px; font-weight: 600">{{s.title}}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted-foreground)">{{s.text}}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 40px 24px 96px; display: flex; flex-wrap: wrap; gap: 20px">
+    <div id="pomysl" class="card cardp" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <span style="width: 48px; height: 48px; border-radius: 12px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+      </span>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Masz pomysł na narzędzie?</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted-foreground)">Najlepsze narzędzia biorą się z codziennych problemów. Napisz, czego potrzebujesz — najczęściej zgłaszane pomysły trafiają na listę kolejnych darmowych modułów.</p>
+      <form style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px">
+        <label for="idea" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Twój pomysł na moduł</label>
+        <input id="idea" type="text" placeholder="Np. kalkulator domowego budżetu" style="flex: 1 1 240px; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--background); color: var(--foreground); font: 15px Inter, sans-serif">
+        <button type="button" class="btn pri" style="border: 0; cursor: pointer; font-family: Inter, sans-serif">Wyślij pomysł</button>
+      </form>
+    </div>
+
+    <a href="AboutMobile.dc.html" class="card cardp" style="flex: 1 1 360px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: var(--primary); border-color: var(--primary); color: #fff">
+      <span style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>
+      </span>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Szukasz programisty?</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.9)">Za FR-TECH stoi człowiek, nie korporacja. Zobacz moje CV, projekty i sposoby współpracy — chętnie pomogę także przy Twoim pomyśle.</p>
+      <span style="margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px">CV i współpraca
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </span>
+    </a>
+  </section>
+
+  <footer style="margin-top: auto; border-top: 1px solid var(--border); background: var(--soft)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; letter-spacing: -0.02em">FR<span style="color: var(--brand)">-TECH</span></span>
+        <span style="color: var(--muted-foreground); font-size: 13px; margin-left: 8px">Proste narzędzia dla każdego</span>
+      </span>
+      <span style="display: flex; gap: 4px; flex-wrap: wrap">
+        <a href="#moduly" class="nl">Moduły</a>
+        <a href="AboutMobile.dc.html" class="nl">CV i współpraca</a>
+        <a href="#" class="nl">Kontakt</a>
+      </span>
+      <span style="color: var(--muted-foreground); font-size: 13px">© 2026 FR-TECH</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startNotifOpen":{"editor":"boolean","default":false},"startDark":{"editor":"boolean","default":true},"$preview":{"width":390,"height":3300}}'>
+class Component extends DCLogic {
+  prefVals(s) {
+    const lang = s.lang || 'pl';
+    const gOpen = s.gOpen ?? (this.props.startGearOpen ?? false);
+    return {
+      langLabel: lang === 'pl' ? 'PL' : 'EN',
+      langName: lang === 'pl' ? 'polski' : 'English',
+      langAria: lang === 'pl' ? 'Język: polski. Zmień na angielski' : 'Language: English. Switch to Polish',
+      toggleLang: () => this.setState({ lang: lang === 'pl' ? 'en' : 'pl', saved: true }),
+      gearOpen: gOpen,
+      toggleGear: () => this.setState({ gOpen: !gOpen, nOpen: false }),
+      closeGear: () => this.setState({ gOpen: false })
+    };
+  }
+  notifVals(s, loggedIn) {
+    const all = [
+      { id: 'u1', type: 'user', auth: true, initials: 'AK', title: 'Anna K. wysłała Ci wiadomość', text: 'Hej! Masz chwilę, żeby rzucić okiem na mój pomysł na moduł?', time: '5 min temu' },
+      { id: 'a2', type: 'admin', auth: true, title: 'Wiadomość od administratora', text: 'Dziękujemy za zgłoszenie pomysłu! Dodaliśmy go do listy kolejnych modułów.', time: '1 godz. temu' },
+      { id: 'n1', type: 'update', title: 'Nowość: tryb ciemny', text: 'Przełączaj motyw jednym kliknięciem — wybór zostanie zapamiętany.', time: '2 godz. temu' },
+      { id: 'a1', type: 'admin', title: 'Planowana przerwa techniczna', text: 'Wkrótce krótka przerwa na aktualizację. Termin podamy z wyprzedzeniem.', time: 'wczoraj' },
+      { id: 'n2', type: 'update', read: true, title: 'Witamy w FR-TECH', text: 'Pierwsze moduły są w drodze. Podpowiedz nam, od czego zacząć.', time: '3 dni temu' }
+    ].filter((n) => loggedIn || !n.auth);
+    const read = s.nRead || {};
+    const del = s.nDel || {};
+    const f = s.nFilter || 'all';
+    const isRead = (n) => !!(n.read || read[n.id] || s.nAllRead);
+    const live = all.filter((n) => !del[n.id]);
+    const list = live.filter((n) => f === 'all' || (f === 'updates' ? n.type === 'update' : n.type !== 'update'));
+    const unread = live.filter((n) => !isRead(n)).length;
+    const open = s.nOpen ?? (this.props.startNotifOpen ?? false);
+    const confirm = !!s.nConfirm;
+    const undo = !confirm && s.nUndo && s.nUndo.length ? s.nUndo : null;
+    const removeIds = (ids) => { const d = { ...del }; ids.forEach((i) => { d[i] = true; }); this.setState({ nDel: d, nConfirm: false, nUndo: ids }); };
+    const ICON = { update: 'M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z', admin: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12' };
+    const LABEL = { update: 'Aktualizacja', admin: 'Administrator', user: 'Wiadomość' };
+    const plural = (k) => (k === 1 ? 'powiadomienie' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? 'powiadomienia' : 'powiadomień'));
+    return {
+      notifOpen: open,
+      toggleNotif: () => this.setState({ nOpen: !open, gOpen: false }),
+      closeNotif: () => this.setState({ nOpen: false, nConfirm: false }),
+      unreadCount: unread,
+      hasUnread: unread > 0,
+      noUnread: unread === 0,
+      noItems: live.length === 0,
+      unreadLabel: unread ? 'Powiadomienia, nowe: ' + unread : 'Powiadomienia',
+      markAllRead: () => this.setState({ nAllRead: true, nUndo: null }),
+      nTabs: [['all', 'Wszystkie'], ['updates', 'Aktualizacje'], ['messages', 'Wiadomości']].map(([k, l]) => ({ label: l, sel: f === k, cls: f === k ? 'on' : '', pick: () => this.setState({ nFilter: k }) })),
+      notifs: list.map((n) => ({ ...n, isUser: n.type === 'user', notUser: n.type !== 'user', d: ICON[n.type] || '', label: LABEL[n.type], unread: !isRead(n), cls: isRead(n) ? '' : 'un', 
+        open: () => this.setState({ nRead: { ...read, [n.id]: true }, nUndo: null }),
+        remove: () => removeIds([n.id]) })),
+      notifEmpty: list.length === 0,
+      emptyText: live.length === 0 ? 'Nie masz żadnych powiadomień.' : 'Brak powiadomień w tej kategorii.',
+      askDeleteAll: () => this.setState({ nConfirm: true, nUndo: null }),
+      cancelDeleteAll: () => this.setState({ nConfirm: false }),
+      deleteAll: () => removeIds(live.map((n) => n.id)),
+      undoText: undo ? 'Usunięto ' + undo.length + ' ' + plural(undo.length) + '.' : '',
+      undoDelete: () => { const d = { ...del }; (s.nUndo || []).forEach((i) => { delete d[i]; }); this.setState({ nDel: d, nUndo: null }); },
+      footNormal: !confirm && !undo,
+      footConfirm: confirm,
+      footUndo: !!undo,
+      loggedOut: !loggedIn,
+      loggedInN: loggedIn
+    };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? (this.props.startDark ?? true);
+    return {
+      ...this.notifVals(s, false),
+      ...this.prefVals(s),
+      mode: dark ? 'dark' : '',
+      isDark: dark,
+      isLight: !dark,
+      menuOpen: !!s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      toggle: () => this.setState({ dark: !dark }),
+      perks: [{ label: 'Całkowicie za darmo' }, { label: 'Działa w przeglądarce' }, { label: 'Bez instalacji' }],
+      steps: [
+        { n: '1', title: 'Wybierz moduł', text: 'Przejrzyj listę i znajdź narzędzie, które rozwiąże Twój problem.' },
+        { n: '2', title: 'Otwórz w przeglądarce', text: 'Jedno kliknięcie i działa — bez instalacji i bez płatności.' },
+        { n: '3', title: 'Korzystaj i dziel się opinią', text: 'Używaj ile chcesz, a swoimi uwagami pomóż ulepszać kolejne wersje.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
@@ -7,14 +7,18 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\QueueMailer\QueueMailer.Application\QueueMailer.Application.csproj" />
+      <ProjectReference Include="..\..\ActionTokens\ActionTokens.Contracts\ActionTokens.Contracts.csproj" />
+      <ProjectReference Include="..\..\Mailer\Mailer.Contracts\Mailer.Contracts.csproj" />
       <ProjectReference Include="..\Identity.Core\Identity.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="AutoMapper" Version="14.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" />
       <PackageReference Include="FluentValidation" Version="12.2.0" />
-      <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <InternalsVisibleTo Include="MyApp.Identity.Tests.Unit" />
     </ItemGroup>
 
 </Project>

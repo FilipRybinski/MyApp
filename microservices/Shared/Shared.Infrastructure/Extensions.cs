@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using RequestClient;
+using InternalClient;
 using Shared.Application.Routes;
 using Shared.Core.Configuration;
 using Shared.Infrastructure.Authorization;
 using Shared.Infrastructure.Documentation;
 using Shared.Infrastructure.Exceptions;
 using Shared.Infrastructure.Exceptions.Middleware;
+using Shared.Infrastructure.Localization;
+using Shared.Infrastructure.Validation;
 
 namespace Shared.Infrastructure;
 
@@ -21,7 +23,9 @@ public static class Extensions
         
         services.ConfigureAuthorization(configuration);
         services.AddExceptionMiddleware();
-        services.AddRequestClient();
+        services.AddSharedLocalization();
+        services.AddRequestValidation();
+        services.AddInternalClient();
         services.AddSingleton<IRoutes, Routes.Routes>();
 
         return services;
@@ -30,6 +34,7 @@ public static class Extensions
     public static WebApplication UseSharedInfrastructure(this WebApplication app)
     {
         Culture.Culture.ConfigureCulture("en");
+        app.UseSharedLocalization();
         app.UseSwagger();
         app.UseSwaggerUI();
         app.UseMiddleware<ExceptionMiddleware>();

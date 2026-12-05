@@ -3,6 +3,7 @@ import { provideI18nScope, type TitleKey } from '@myapp/shared/util-i18n';
 
 import { DASHBOARD_SCOPE } from './dashboard-keys';
 import { ModulePage } from './module-page/module-page';
+import { PreferencesPage } from './preferences-page/preferences-page';
 import { DEFAULT_MODULE, findModule } from './modules';
 import { DashboardShell } from './shell/dashboard-shell';
 
@@ -30,6 +31,11 @@ export const dashboardRoutes: Route[] = [
     ],
     children: [
       { path: '', pathMatch: 'full', redirectTo: DEFAULT_MODULE },
+      {
+        path: 'preferences',
+        component: PreferencesPage,
+        title: 'titles.preferences',
+      },
       {
         path: ':module',
         canMatch: [knownModule],

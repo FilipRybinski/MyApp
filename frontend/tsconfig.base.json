@@ -36,7 +36,16 @@
         "./libs/shared/util-i18n/src/testing.ts"
       ],
       "@myapp/shared/util-models": ["./libs/shared/util-models/src/index.ts"],
-      "@myapp/shared/state": ["./libs/shared/state/src/index.ts"]
+      "@myapp/shared/state": ["./libs/shared/state/src/index.ts"],
+      "@myapp/notifications/data-access": [
+        "./libs/notifications/data-access/src/index.ts"
+      ],
+      "@myapp/notifications/feature-bell": [
+        "./libs/notifications/feature-bell/src/index.ts"
+      ],
+      "@myapp/shared/data-access-feature-flags": [
+        "./libs/shared/data-access-feature-flags/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -12,15 +12,16 @@ import {
   FormRoot,
   validateStandardSchema,
 } from '@angular/forms/signals';
+import { Router } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideEyeOff } from '@ng-icons/lucide';
 import { AuthStore, toAuthError } from '@myapp/auth/data-access';
 import { fieldErrorKey } from '@myapp/shared/util-i18n';
+import { APP_PATHS } from '@myapp/shared/util-models';
 import { ZardButtonComponent } from '@zard/components/button';
 import { ZardCheckboxComponent } from '@zard/components/checkbox';
 import { ZardInputComponent } from '@zard/components/input';
-import { ZardSonnerService } from '@zard/components/sonner';
 
 import { type AuthKey, isAuthKey } from '../auth-keys';
 import {
@@ -31,6 +32,8 @@ import {
   SUBMIT_CLASS,
 } from '../field-classes';
 import { loginSchema, type LoginModel } from '../form-schemas';
+import { createCooldown } from '../shared/cooldown';
+import { InboxStatus } from '../shared/inbox-status';
 
 type LoginField = 'email' | 'password';
 
@@ -44,13 +47,14 @@ type LoginField = 'email' | 'password';
     ZardButtonComponent,
     ZardCheckboxComponent,
     ZardInputComponent,
+    InboxStatus,
   ],
   viewProviders: [provideIcons({ lucideEye, lucideEyeOff })],
   templateUrl: './login-form.html',
 })
 export class LoginForm {
   private readonly store = inject(AuthStore);
-  private readonly toast = inject(ZardSonnerService);
+  private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
 
   /** E-mail to prefill (e.g. right after registration). */
@@ -81,6 +85,12 @@ export class LoginForm {
 
   protected readonly showPassword = signal<boolean>(false);
   protected readonly serverError = signal<AuthKey | null>(null);
+  /** 403 EmailNotConfirmed: the address to send a new confirmation link to. */
+  protected readonly unconfirmedEmail = signal<string | null>(null);
+  /** A new confirmation link was sent ("Sprawdź skrzynkę"). */
+  protected readonly confirmationSent = signal<boolean>(false);
+  protected readonly resending = signal<boolean>(false);
+  protected readonly cooldown = createCooldown();
 
   protected readonly fieldClass = FIELD_CLASS;
   protected readonly labelClass = LABEL_CLASS;
@@ -93,25 +103,56 @@ export class LoginForm {
     return fieldErrorKey(this.form[name](), isAuthKey, 'auth.errors.generic');
   }
 
+  /** "Nie pamiętasz hasła?": the typed e-mail goes along in the navigation state. */
   protected forgotPassword(): void {
-    // The backend has no password reset yet.
-    const key: AuthKey = 'auth.toast.soon';
-    this.toast.show(this.transloco.translate(key));
+    void this.router.navigate([APP_PATHS.forgotPassword], {
+      state: { email: this.model().email.trim() },
+    });
+  }
+
+  protected inboxText(): string {
+    return this.transloco.translate('auth.inbox.resentConfirm');
+  }
+
+  /** "Wyślij link ponownie" after a 403 EmailNotConfirmed. */
+  protected async resendConfirmation(): Promise<void> {
+    const email = this.unconfirmedEmail();
+    if (!email || this.resending()) return;
+    this.resending.set(true);
+    try {
+      await this.store.resendConfirmationEmail(email);
+      this.confirmationSent.set(true);
+      this.cooldown.start();
+    } catch {
+      // Shown by the global error snackbar.
+    } finally {
+      this.resending.set(false);
+    }
   }
 
   private async signIn(): Promise<void> {
     this.serverError.set(null);
+    this.unconfirmedEmail.set(null);
+    this.confirmationSent.set(false);
     const { email, password } = this.model();
     try {
       await this.store.login({ email: email.trim(), password });
       this.loggedIn.emit();
     } catch (error) {
       const { code } = toAuthError(error);
-      this.serverError.set(
-        code === 'invalidCredentials'
-          ? 'auth.errors.invalidCredentials'
-          : 'auth.errors.generic',
-      );
+      switch (code) {
+        case 'invalidCredentials':
+          this.serverError.set('auth.errors.invalidCredentials');
+          break;
+        case 'emailNotConfirmed':
+          this.unconfirmedEmail.set(email.trim());
+          break;
+        case 'unexpected':
+          // Network / server error: already in the global snackbar.
+          break;
+        default:
+          this.serverError.set('auth.errors.generic');
+      }
     }
   }
 }

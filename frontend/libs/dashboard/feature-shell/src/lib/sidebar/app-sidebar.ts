@@ -17,6 +17,7 @@ import { APP_PATHS } from '@myapp/shared/util-models';
 import { ZardAvatarComponent } from '@zard/components/avatar';
 
 import { APP_MODULES } from '../modules';
+import { fullName, initials } from '../user-display';
 
 /** Sidebar content: logo, module navigation, theme switch, profile. */
 @Component({
@@ -54,17 +55,10 @@ export class AppSidebar {
 
   protected readonly modules = APP_MODULES;
   protected readonly appPath = APP_PATHS.app;
+  protected readonly dashboardPath = APP_PATHS.dashboard;
   protected readonly user = this.auth.user;
-  protected readonly fullName = computed(() => {
-    const user = this.user();
-    return user ? `${user.name} ${user.surname}`.trim() : '';
-  });
-  protected readonly initials = computed(() => {
-    const user = this.user();
-    return user
-      ? `${user.name.charAt(0)}${user.surname.charAt(0)}`.toUpperCase()
-      : '';
-  });
+  protected readonly fullName = computed(() => fullName(this.user()));
+  protected readonly initials = computed(() => initials(this.user()));
 
   protected async logout(): Promise<void> {
     await this.auth.logout();

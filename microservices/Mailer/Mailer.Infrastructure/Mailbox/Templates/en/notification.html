@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{notification_title}} – FR-TECH</title>
+<style>
+body{margin:0;padding:0;width:100%!important;-webkit-text-size-adjust:100%}
+table{border-collapse:collapse}img{border:0;display:block}a{color:#2563EB}
+@media (max-width:620px){.container{width:100%!important}.card{padding:28px 22px!important}.h1{font-size:24px!important}}
+@media (prefers-color-scheme:dark){.bg{background:#0D1424!important}.card{background:#141D31!important;border-color:#26344F!important}.tx{color:#EAF0FA!important}.mu{color:#A0AECA!important}.box{background:#101828!important;border-color:#26344F!important}.brand{color:#7AA2FF!important}.m1{background:#2F64F0!important}.m2{background:#7AA2FF!important}}
+</style>
+</head>
+<body class="bg" style="margin:0;padding:0;background:#F2F7FF">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">{{preheader}}</div>
+  <table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F7FF" style="background:#F2F7FF">
+    <tr><td align="center" style="padding:32px 16px">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
+        <tr><td style="padding:0 4px 20px">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="padding-right:10px;vertical-align:middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="m1" width="9" height="9" bgcolor="#1D4ED8" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#1D4ED8">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td class="m1" width="9" height="9" bgcolor="#1D4ED8" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#1D4ED8">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td class="m1" width="9" height="9" bgcolor="#1D4ED8" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#1D4ED8">&nbsp;</td></tr><tr><td colspan="5" height="3" style="height:3px;font-size:0;line-height:0">&nbsp;</td></tr><tr><td class="m1" width="9" height="9" bgcolor="#1D4ED8" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#1D4ED8">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td class="m2" width="9" height="9" bgcolor="#60A5FA" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#60A5FA">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td width="9" style="width:9px;font-size:0;line-height:0">&nbsp;</td></tr><tr><td colspan="5" height="3" style="height:3px;font-size:0;line-height:0">&nbsp;</td></tr><tr><td class="m1" width="9" height="9" bgcolor="#1D4ED8" style="width:9px;height:9px;border-radius:3px;font-size:0;line-height:0;background:#1D4ED8">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td width="9" style="width:9px;font-size:0;line-height:0">&nbsp;</td><td width="3" style="width:3px;font-size:0;line-height:0">&nbsp;</td><td class="m2" width="9" height="9" bgcolor="#60A5FA" style="width:9px;height:9px;border-radius:50%;font-size:0;line-height:0;background:#60A5FA">&nbsp;</td></tr></table></td>
+            <td style="vertical-align:middle;font-family:'Space Grotesk',Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.4px;color:#0A1628" class="tx">FR<span class="brand" style="color:#2563EB">-TECH</span></td>
+          </tr></table>
+        </td></tr>
+        <tr><td class="card" bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #D6E4F7;border-radius:16px;padding:40px 40px 36px">
+            <p class="brand" style="margin:0 0 12px;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;font-weight:600;letter-spacing:0.3px;color:#2563EB">{{notification_label}}</p>
+            <h1 class="tx h1" style="margin:0;font-family:'Space Grotesk',Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.5px;color:#0A1628">{{notification_title}}</h1>
+            <p class="tx" style="margin:20px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:25px;color:#0A1628">Hi {{name}},</p>
+            <p class="tx" style="margin:16px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:25px;color:#0A1628">{{notification_text}}</p>
+            {{#if message}}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px"><tr>
+              <td class="box" bgcolor="#F2F7FF" style="background:#F2F7FF;border:1px solid #D6E4F7;border-radius:12px;padding:16px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="36" height="36" bgcolor="#2563EB" style="width:36px;height:36px;border-radius:18px;background:#2563EB;text-align:center;vertical-align:middle;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;font-weight:700;color:#FFFFFF">{{sender_initials}}</td>
+                <td style="padding-left:12px;vertical-align:middle"><p class="tx" style="margin:0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#0A1628">{{sender_name}}</p><p class="mu" style="margin:2px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;color:#52607A">{{sent_at}}</p></td>
+              </tr></table>
+              <p class="tx" style="margin:12px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:15px;line-height:24px;color:#0A1628">{{message}}</p></td>
+            </tr></table>
+            {{/if}}
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 8px"><tr>
+              <td bgcolor="#2563EB" style="border-radius:10px;background:#2563EB"><a href="{{cta_url}}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#FFFFFF;text-decoration:none;border-radius:10px">{{cta_label}}</a></td>
+            </tr></table>
+            <p class="mu" style="margin:16px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;line-height:20px;color:#52607A">If the button does not work, copy this link into your browser:<br><a href="{{cta_url}}" class="brand" style="color:#2563EB;word-break:break-all">{{cta_url}}</a></p>
+        </td></tr>
+        <tr><td style="padding:24px 16px 8px;text-align:center">
+          <p class="mu" style="margin:0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:19px;color:#52607A">You are receiving this message because e-mail notifications are turned on in FR-TECH.
+            {{#if unsubscribe_url}}<br><a href="{{unsubscribe_url}}" class="mu" style="color:#52607A;text-decoration:underline">Manage e-mail notifications</a>{{/if}}</p>
+          <p class="mu" style="margin:10px 0 0;font-family:Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:19px;color:#52607A">© {{year}} FR-TECH · Simple tools for everyone<br><a href="{{app_url}}" class="mu" style="color:#52607A;text-decoration:underline">{{app_url_label}}</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -89,6 +89,35 @@
       </p>
     }
 
+    @if (unconfirmedEmail()) {
+      @if (confirmationSent()) {
+        <app-inbox-status
+          [text]="inboxText()"
+          [cooldown]="cooldown"
+          [sending]="resending()"
+          (resend)="resendConfirmation()"
+        />
+      } @else {
+        <div
+          role="alert"
+          class="flex flex-col items-start gap-2 rounded-xl border border-border bg-soft p-4"
+        >
+          <p class="m-0 text-sm font-medium">
+            {{ t('auth.login.emailNotConfirmed') }}
+          </p>
+          <button
+            type="button"
+            class="text-sm"
+            [class]="linkClass"
+            [disabled]="resending()"
+            (click)="resendConfirmation()"
+          >
+            {{ t('auth.login.resend') }}
+          </button>
+        </div>
+      }
+    }
+
     <button
       z-button
       type="submit"

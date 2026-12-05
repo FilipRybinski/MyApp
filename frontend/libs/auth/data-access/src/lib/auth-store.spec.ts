@@ -1,4 +1,8 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  HttpClient,
+  provideHttpClient,
+  withInterceptors,
+} from '@angular/common/http';
 import {
   HttpTestingController,
   provideHttpClientTesting,
@@ -6,17 +10,18 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { Events } from '@ngrx/signals/events';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
+import { firstValueFrom } from 'rxjs';
 
 import { authEvents } from './auth-events';
 import { authQueryKeys } from './auth-queries';
 import { AuthStore } from './auth-store';
+import { provideI18nTesting } from '@myapp/shared/util-i18n/testing';
 import { credentialsInterceptor } from './credentials.interceptor';
 import type { Identity } from './models';
 
 const user: Identity = {
   id: '1',
   email: 'ala@example.pl',
-  username: 'ala',
   name: 'Ala',
   surname: 'Kowalska',
 };
@@ -35,6 +40,7 @@ describe('AuthStore', () => {
         provideHttpClient(withInterceptors([credentialsInterceptor])),
         provideHttpClientTesting(),
         provideTanStackQuery(() => queryClient),
+        provideI18nTesting(),
       ],
     });
     store = TestBed.inject(AuthStore);
@@ -133,18 +139,18 @@ describe('AuthStore', () => {
     expect(store.isAuthenticated()).toBe(false);
   });
 
-  it('registers without signing in', async () => {
+  it('registers without signing in, with the language of the e-mails', async () => {
     await signedOut();
     const request = {
       email: user.email,
-      username: 'ala',
       name: 'Ala',
       surname: 'Kowalska',
       password: 'haslo1234',
+      acceptTerms: true,
     };
     const done = store.register(request);
     const req = http.expectOne('/Identity/SignUp');
-    expect(req.request.body).toEqual(request);
+    expect(req.request.body).toEqual({ ...request, language: 'pl' });
     req.flush(user);
     await done;
     expect(store.isAuthenticated()).toBe(false);
@@ -169,5 +175,50 @@ describe('AuthStore', () => {
     expect(store.status()).toBe('anonymous');
     expect(queryClient.getQueryData(['projects'])).toBeUndefined();
     expect(signedOutEvents).toBe(1);
+  });
+
+  type LinkMethod =
+    'confirmEmail' | 'resendConfirmationEmail' | 'forgotPassword';
+  const linkCases: [LinkMethod, string, string, Record<string, string>][] = [
+    ['confirmEmail', 'abc', '/Identity/ConfirmEmail', { token: 'abc' }],
+    [
+      'resendConfirmationEmail',
+      'a@b.pl',
+      '/Identity/ResendConfirmationEmail',
+      { email: 'a@b.pl' },
+    ],
+    [
+      'forgotPassword',
+      'a@b.pl',
+      '/Identity/ForgotPassword',
+      { email: 'a@b.pl' },
+    ],
+  ];
+
+  it.each(linkCases)('%s posts to %s', async (method, arg, url, body) => {
+    const done = store[method](arg);
+    const req = http.expectOne(url);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(body);
+    expect(req.request.withCredentials).toBe(true);
+    req.flush(null, { status: 204, statusText: 'No Content' });
+    await expect(done).resolves.toBeUndefined();
+  });
+
+  it('resets the password with the token from the link', async () => {
+    const done = store.resetPassword({ token: 't', password: 'haslo1234' });
+    const req = http.expectOne('/Identity/ResetPassword');
+    expect(req.request.body).toEqual({ token: 't', password: 'haslo1234' });
+    req.flush(null, { status: 204, statusText: 'No Content' });
+    await done;
+  });
+
+  it('sends the cookie to the other gateway services too', async () => {
+    const client = TestBed.inject(HttpClient);
+    const done = firstValueFrom(client.get('/Notification/unread-count'));
+    const req = http.expectOne('/Notification/unread-count');
+    expect(req.request.withCredentials).toBe(true);
+    req.flush({ count: 0 });
+    await done;
   });
 });

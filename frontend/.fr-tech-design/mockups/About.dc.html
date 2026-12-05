@@ -29,12 +29,27 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .lb{font-size:13px;font-weight:600}
 .om{display:none!important}
 @media (max-width:640px){.hm{display:none!important}.om{display:flex!important}.h1x{font-size:38px!important}.mt{margin-top:40px!important}.pad{padding-left:16px!important;padding-right:16px!important}.cardp{padding:22px!important}.h2{font-size:28px!important}}
+.fx-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--foreground);cursor:pointer;padding:0;z-index:1;flex:none}
+.fx-bell:hover{background:var(--accent)}
+.fx-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--primary);color:#fff;font:700 11px/16px Inter,sans-serif;border:2px solid var(--background);display:flex;align-items:center;justify-content:center}
+.fx-drop{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,calc(100vw - 32px));z-index:1;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground);box-shadow:0 16px 40px rgba(10,22,40,.22);overflow:hidden;text-align:left;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.fx-tab{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:600 13px Inter,sans-serif;cursor:pointer}
+.fx-tab.on{background:var(--accent);color:var(--foreground)}
+.fx-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--border);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.fx-row:hover{background:var(--accent)}.fx-row.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.fx-lnk{color:var(--brand);font-weight:600}
+.fx-item{display:flex;align-items:stretch;border-top:1px solid var(--border)}.fx-item.un{background:color-mix(in srgb,var(--accent) 45%,transparent)}.fx-item:hover{background:var(--accent)}
+.fx-item .fx-row{border-top:0;background:transparent;flex:1;min-width:0}
+.fx-del{flex:none;width:40px;border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:14px}.fx-del:hover{color:var(--foreground)}
+.fx-act{border:0;background:none;padding:6px 0;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--brand)}.fx-act.mut{color:var(--muted-foreground)}.fx-act:disabled{opacity:.45;cursor:default}
+.fx-btn{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font:600 13px Inter,sans-serif;cursor:pointer}.fx-btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
 </style>
 </helmet>
 <div class="app {{mode}}" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); font-family: Inter, system-ui, sans-serif; font-size: 14px">
 
   <div class="hero-bg pad" style="padding: 16px 24px 64px; border-bottom: 1px solid var(--border)">
-    <header style="display: flex; justify-content: center">
+    <header style="display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"></div>
       <nav aria-label="Główna nawigacja" style="display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px 4px 4px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--nav); box-shadow: var(--shadow); backdrop-filter: blur(8px)">
         <a href="Landing.dc.html" style="display: flex; align-items: center; gap: 8px; margin-right: 10px">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 40 40" style="flex: none"><rect x="3" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="29" y="3" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="3" y="16" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><rect x="16" y="16" width="10" height="10" rx="3" style="fill: var(--mk2)"></rect><rect x="3" y="29" width="10" height="10" rx="3" style="fill: var(--mk1)"></rect><circle cx="34" cy="34" r="5" style="fill: var(--mk2)"></circle></svg>
@@ -44,6 +59,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
         <a href="Landing.dc.html" class="nl hm">Moduły</a>
         <a href="About.dc.html" class="nl on hm">CV i współpraca</a>
         <span class="hm" aria-hidden="true" style="width: 1px; height: 22px; background: var(--border); margin: 0 4px"></span>
+        <button aria-label="{{langAria}}" onClick="{{toggleLang}}" class="ib hm" style="font: 700 13px Inter, sans-serif">{{langLabel}}</button>
         <button aria-label="Przełącz tryb jasny / ciemny" onClick="{{toggle}}" class="ib">
           <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -57,9 +73,66 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
       </nav>
+      <div style="flex: 1; display: flex; justify-content: flex-end">
+      <div style="position: relative; z-index: 45; display: inline-flex">
+        <button class="fx-bell" aria-label="{{unreadLabel}}" aria-haspopup="true" aria-expanded="{{notifOpen}}" onClick="{{toggleNotif}}">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="fx-badge">{{unreadCount}}</span></sc-if>
+        </button>
+        <sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" onClick="{{closeNotif}}" style="position: fixed; inset: 0; z-index: 0"></div>
+          <div class="fx-drop" role="dialog" aria-label="Powiadomienia">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 10px">
+              <span style="font-weight: 700; font-size: 16px">Powiadomienia</span>
+            </div>
+            <div role="tablist" aria-label="Filtr powiadomień" style="display: flex; gap: 4px; padding: 0 12px 10px">
+              <sc-for list="{{nTabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" class="fx-tab {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+            </div>
+            <div style="max-height: 360px; overflow-y: auto">
+              <sc-for list="{{notifs}}" as="n" hint-placeholder-count="3">
+                <div class="fx-item {{n.cls}}">
+                  <button type="button" class="fx-row" onClick="{{n.open}}">
+                    <sc-if value="{{n.isUser}}" hint-placeholder-val="{{ false }}"><span style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none">{{n.initials}}</span></sc-if>
+                    <sc-if value="{{n.notUser}}" hint-placeholder-val="{{ true }}"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--brand); display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.d}}"></path></svg></span></sc-if>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="display: flex; gap: 6px; align-items: center; font-size: 12px"><span style="font-weight: 600; color: var(--brand)">{{n.label}}</span><span style="color: var(--muted-foreground)">· {{n.time}}</span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Nieprzeczytane" style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-left: 2px"></span></sc-if></span>
+                      <span style="font-weight: 600; font-size: 14px">{{n.title}}</span>
+                      <span style="font-size: 13px; line-height: 1.45; color: var(--muted-foreground)">{{n.text}}</span>
+                    </span>
+                  </button>
+                  <button type="button" class="fx-del" aria-label="Usuń: {{n.title}}" onClick="{{n.remove}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                </div>
+              </sc-for>
+              <sc-if value="{{notifEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 28px 16px; text-align: center; color: var(--muted-foreground); font-size: 14px; border-top: 1px solid var(--border)">{{emptyText}}</p></sc-if>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 6px 16px; border-top: 1px solid var(--border); background: var(--background)">
+              <sc-if value="{{footNormal}}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="fx-act" onClick="{{markAllRead}}" disabled="{{noUnread}}">Oznacz wszystkie jako przeczytane</button>
+                <button type="button" class="fx-act mut" onClick="{{askDeleteAll}}" disabled="{{noItems}}">Usuń wszystkie</button>
+              </sc-if>
+              <sc-if value="{{footConfirm}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; font-weight: 600">Usunąć wszystkie powiadomienia?</span>
+                <span style="display: flex; gap: 6px"><button type="button" class="fx-btn" onClick="{{cancelDeleteAll}}">Anuluj</button><button type="button" class="fx-btn pri" onClick="{{deleteAll}}">Usuń</button></span>
+              </sc-if>
+              <sc-if value="{{footUndo}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; color: var(--muted-foreground)">{{undoText}}</span>
+                <button type="button" class="fx-act" onClick="{{undoDelete}}">Cofnij</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.45; color: var(--muted-foreground)"><a href="Login.dc.html" class="fx-lnk">Zaloguj się</a>, aby otrzymywać też wiadomości od administratora i innych użytkowników.</div>
+            </sc-if>
+            <sc-if value="{{loggedInN}}" hint-placeholder-val="{{ false }}">
+              <a href="#" class="fx-lnk" style="display: block; padding: 12px 16px; border-top: 1px solid var(--border); text-align: center; font-size: 14px">Zobacz wszystkie powiadomienia</a>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      </div>
     </header>
     <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
       <div class="om" style="flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow)">
+      <button type="button" class="nl" onClick="{{toggleLang}}" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 0; background: transparent; border-radius: 8px; font: 500 14px Inter, sans-serif; cursor: pointer">Język<span style="font-weight: 700; font-size: 13px">{{langLabel}}</span></button>
       <a href="Landing.dc.html" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Start</a>
       <a href="Landing.dc.html#moduly" class="nl" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">Moduły</a>
       <a href="About.dc.html" class="nl on" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px">CV i współpraca</a>
@@ -167,12 +240,77 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startDark":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startNotifOpen":{"editor":"boolean","default":false},"startDark":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1560}}'>
 class Component extends DCLogic {
+  prefVals(s) {
+    const lang = s.lang || 'pl';
+    const gOpen = s.gOpen ?? (this.props.startGearOpen ?? false);
+    return {
+      langLabel: lang === 'pl' ? 'PL' : 'EN',
+      langName: lang === 'pl' ? 'polski' : 'English',
+      langAria: lang === 'pl' ? 'Język: polski. Zmień na angielski' : 'Language: English. Switch to Polish',
+      toggleLang: () => this.setState({ lang: lang === 'pl' ? 'en' : 'pl', saved: true }),
+      gearOpen: gOpen,
+      toggleGear: () => this.setState({ gOpen: !gOpen, nOpen: false }),
+      closeGear: () => this.setState({ gOpen: false })
+    };
+  }
+  notifVals(s, loggedIn) {
+    const all = [
+      { id: 'u1', type: 'user', auth: true, initials: 'AK', title: 'Anna K. wysłała Ci wiadomość', text: 'Hej! Masz chwilę, żeby rzucić okiem na mój pomysł na moduł?', time: '5 min temu' },
+      { id: 'a2', type: 'admin', auth: true, title: 'Wiadomość od administratora', text: 'Dziękujemy za zgłoszenie pomysłu! Dodaliśmy go do listy kolejnych modułów.', time: '1 godz. temu' },
+      { id: 'n1', type: 'update', title: 'Nowość: tryb ciemny', text: 'Przełączaj motyw jednym kliknięciem — wybór zostanie zapamiętany.', time: '2 godz. temu' },
+      { id: 'a1', type: 'admin', title: 'Planowana przerwa techniczna', text: 'Wkrótce krótka przerwa na aktualizację. Termin podamy z wyprzedzeniem.', time: 'wczoraj' },
+      { id: 'n2', type: 'update', read: true, title: 'Witamy w FR-TECH', text: 'Pierwsze moduły są w drodze. Podpowiedz nam, od czego zacząć.', time: '3 dni temu' }
+    ].filter((n) => loggedIn || !n.auth);
+    const read = s.nRead || {};
+    const del = s.nDel || {};
+    const f = s.nFilter || 'all';
+    const isRead = (n) => !!(n.read || read[n.id] || s.nAllRead);
+    const live = all.filter((n) => !del[n.id]);
+    const list = live.filter((n) => f === 'all' || (f === 'updates' ? n.type === 'update' : n.type !== 'update'));
+    const unread = live.filter((n) => !isRead(n)).length;
+    const open = s.nOpen ?? (this.props.startNotifOpen ?? false);
+    const confirm = !!s.nConfirm;
+    const undo = !confirm && s.nUndo && s.nUndo.length ? s.nUndo : null;
+    const removeIds = (ids) => { const d = { ...del }; ids.forEach((i) => { d[i] = true; }); this.setState({ nDel: d, nConfirm: false, nUndo: ids }); };
+    const ICON = { update: 'M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z', admin: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12' };
+    const LABEL = { update: 'Aktualizacja', admin: 'Administrator', user: 'Wiadomość' };
+    const plural = (k) => (k === 1 ? 'powiadomienie' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? 'powiadomienia' : 'powiadomień'));
+    return {
+      notifOpen: open,
+      toggleNotif: () => this.setState({ nOpen: !open, gOpen: false }),
+      closeNotif: () => this.setState({ nOpen: false, nConfirm: false }),
+      unreadCount: unread,
+      hasUnread: unread > 0,
+      noUnread: unread === 0,
+      noItems: live.length === 0,
+      unreadLabel: unread ? 'Powiadomienia, nowe: ' + unread : 'Powiadomienia',
+      markAllRead: () => this.setState({ nAllRead: true, nUndo: null }),
+      nTabs: [['all', 'Wszystkie'], ['updates', 'Aktualizacje'], ['messages', 'Wiadomości']].map(([k, l]) => ({ label: l, sel: f === k, cls: f === k ? 'on' : '', pick: () => this.setState({ nFilter: k }) })),
+      notifs: list.map((n) => ({ ...n, isUser: n.type === 'user', notUser: n.type !== 'user', d: ICON[n.type] || '', label: LABEL[n.type], unread: !isRead(n), cls: isRead(n) ? '' : 'un', 
+        open: () => this.setState({ nRead: { ...read, [n.id]: true }, nUndo: null }),
+        remove: () => removeIds([n.id]) })),
+      notifEmpty: list.length === 0,
+      emptyText: live.length === 0 ? 'Nie masz żadnych powiadomień.' : 'Brak powiadomień w tej kategorii.',
+      askDeleteAll: () => this.setState({ nConfirm: true, nUndo: null }),
+      cancelDeleteAll: () => this.setState({ nConfirm: false }),
+      deleteAll: () => removeIds(live.map((n) => n.id)),
+      undoText: undo ? 'Usunięto ' + undo.length + ' ' + plural(undo.length) + '.' : '',
+      undoDelete: () => { const d = { ...del }; (s.nUndo || []).forEach((i) => { delete d[i]; }); this.setState({ nDel: d, nUndo: null }); },
+      footNormal: !confirm && !undo,
+      footConfirm: confirm,
+      footUndo: !!undo,
+      loggedOut: !loggedIn,
+      loggedInN: loggedIn
+    };
+  }
   renderVals() {
     const s = this.state || {};
     const dark = s.dark ?? (this.props.startDark ?? true);
     return {
+      ...this.notifVals(s, false),
+      ...this.prefVals(s),
       mode: dark ? 'dark' : '',
       isDark: dark,
       isLight: !dark,

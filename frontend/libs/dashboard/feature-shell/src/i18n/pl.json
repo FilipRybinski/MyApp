@@ -39,5 +39,39 @@
     "content": "Zawartość",
     "tableDescription": "[Opis tabeli]",
     "status": "[Status]"
+  },
+  "gear": {
+    "label": "Ustawienia konta",
+    "preferences": "Preferencje",
+    "preferencesHint": "Motyw, język i więcej"
+  },
+  "preferences": {
+    "breadcrumb": "Konto / Preferencje",
+    "title": "Preferencje",
+    "lead": "Dostosuj wygląd i język aplikacji. Zmiany zapisują się automatycznie – potwierdzi je powiadomienie w rogu ekranu.",
+    "theme": {
+      "heading": "Wygląd",
+      "hint": "Motyw zmienisz też przyciskiem słońca / księżyca w górnym pasku.",
+      "light": "Jasny",
+      "lightHint": "Biel i jasny niebieski",
+      "dark": "Ciemny",
+      "darkHint": "Granat i ciemny niebieski",
+      "system": "Systemowy",
+      "systemHint": "Jak w ustawieniach urządzenia"
+    },
+    "language": {
+      "heading": "Język",
+      "hint": "Język interfejsu. Przełączysz go też przyciskiem „PL / EN” w górnym pasku.",
+      "pl": "Polski",
+      "plNative": "Polski",
+      "en": "Angielski",
+      "enNative": "English"
+    },
+    "notifications": {
+      "heading": "Powiadomienia",
+      "email": "Powiadomienia e-mail",
+      "emailHint": "Wiadomości od administratora i innych użytkowników także na Twój adres e-mail."
+    },
+    "more": "Kolejne opcje pojawią się tutaj wkrótce."
   }
 }

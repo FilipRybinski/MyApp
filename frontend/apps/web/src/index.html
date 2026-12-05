@@ -43,9 +43,288 @@
         } catch (e) {}
       })();
     </script>
+    <!--
+      Splash (SPEC § 4.8): plain HTML/CSS, visible before the Angular bundle
+      runs. Colors are the theme tokens (styles.css loads before first paint).
+      Hidden by hideSplash() (apps/web/src/app/splash.ts).
+    -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background-color: var(--background);
+        background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+        background-size: 22px 22px;
+        color: var(--foreground);
+        font-family: Inter, system-ui, sans-serif;
+        transition: opacity 200ms ease-out;
+      }
+      #splash.splash-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash .splash-name {
+        font:
+          700 22px 'Space Grotesk',
+          Inter,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      #splash .splash-name span {
+        color: var(--brand);
+      }
+      #splash rect,
+      #splash circle {
+        animation: splash-pulse 1.2s ease-in-out infinite;
+      }
+      #splash .splash-bar {
+        position: relative;
+        width: 168px;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+      #splash .splash-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        border-radius: inherit;
+        background: var(--primary);
+        animation: splash-slide 1.1s ease-in-out infinite;
+      }
+      #splash .splash-status {
+        min-height: 20px;
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted-foreground);
+      }
+      #splash .splash-tagline {
+        position: absolute;
+        bottom: 28px;
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      #splash .splash-error,
+      #splash.splash-failed .splash-loading {
+        display: none;
+      }
+      #splash.splash-failed .splash-error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        max-width: 320px;
+        text-align: center;
+      }
+      #splash.splash-failed rect,
+      #splash.splash-failed circle {
+        animation: none;
+      }
+      #splash .splash-error strong {
+        color: var(--destructive);
+        font-size: 17px;
+      }
+      #splash .splash-error p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted-foreground);
+      }
+      #splash button {
+        min-height: 44px;
+        margin-top: 8px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font:
+          600 14px Inter,
+          sans-serif;
+        cursor: pointer;
+      }
+      @keyframes splash-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @keyframes splash-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash,
+        #splash rect,
+        #splash circle {
+          animation: none;
+          transition: none;
+        }
+        #splash .splash-bar::after {
+          width: 100%;
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <app-root></app-root>
+    <div id="splash">
+      <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
+        <rect
+          x="3"
+          y="3"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-1)"
+          style="animation-delay: 0s"
+        />
+        <rect
+          x="16"
+          y="3"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-1)"
+          style="animation-delay: 0.12s"
+        />
+        <rect
+          x="29"
+          y="3"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-1)"
+          style="animation-delay: 0.24s"
+        />
+        <rect
+          x="3"
+          y="16"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-1)"
+          style="animation-delay: 0.36s"
+        />
+        <rect
+          x="16"
+          y="16"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-2)"
+          style="animation-delay: 0.48s"
+        />
+        <rect
+          x="3"
+          y="29"
+          width="10"
+          height="10"
+          rx="3"
+          fill="var(--logo-1)"
+          style="animation-delay: 0.6s"
+        />
+        <circle
+          cx="34"
+          cy="34"
+          r="5"
+          fill="var(--logo-2)"
+          style="animation-delay: 0.72s"
+        />
+      </svg>
+      <span class="splash-name">FR<span>-TECH</span></span>
+      <div class="splash-loading">
+        <div class="splash-bar" aria-hidden="true"></div>
+      </div>
+      <p class="splash-status splash-loading" role="status" data-splash-status>
+        Wczytywanie aplikacji…
+      </p>
+      <div class="splash-error" role="alert">
+        <strong data-splash-text="errorTitle">Nie udało się połączyć</strong>
+        <p data-splash-text="errorText">
+          Sprawdź połączenie z internetem i spróbuj ponownie.
+        </p>
+        <button
+          type="button"
+          data-splash-text="retry"
+          onclick="location.reload()"
+        >
+          Spróbuj ponownie
+        </button>
+      </div>
+      <p class="splash-tagline" data-splash-text="tagline">
+        Proste narzędzia dla każdego
+      </p>
+    </div>
+    <!--
+      Splash texts in the stored language, rotating status every 1.4 s and
+      the error state after 10 s (hideSplash() stops both).
+    -->
+    <script>
+      (function () {
+        var el = document.getElementById('splash');
+        var en = false;
+        try {
+          en = localStorage.getItem('lang') === 'en';
+        } catch (e) {}
+        var texts = en
+          ? {
+              status: [
+                'Loading the app…',
+                'Fetching your settings…',
+                'Checking notifications…',
+                'Almost ready…',
+              ],
+              errorTitle: 'Could not connect',
+              errorText: 'Check your internet connection and try again.',
+              retry: 'Try again',
+              tagline: 'Simple tools for everyone',
+            }
+          : {
+              status: [
+                'Wczytywanie aplikacji…',
+                'Pobieranie Twoich ustawień…',
+                'Sprawdzanie powiadomień…',
+                'Prawie gotowe…',
+              ],
+            };
+        if (en) {
+          el.querySelectorAll('[data-splash-text]').forEach(function (node) {
+            node.textContent = texts[node.getAttribute('data-splash-text')];
+          });
+        }
+        var status = el.querySelector('[data-splash-status]');
+        var i = 0;
+        status.textContent = texts.status[0];
+        var rotate = setInterval(function () {
+          i = Math.min(i + 1, texts.status.length - 1);
+          status.textContent = texts.status[i];
+        }, 1400);
+        var fail = setTimeout(function () {
+          clearInterval(rotate);
+          el.classList.add('splash-failed');
+        }, 10000);
+        window.__splash = {
+          shownAt: Date.now(),
+          stop: function () {
+            clearInterval(rotate);
+            clearTimeout(fail);
+          },
+        };
+      })();
+    </script>
     <noscript>Włącz JavaScript, aby korzystać z FR-TECH.</noscript>
   </body>
 </html>

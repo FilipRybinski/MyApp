@@ -25,14 +25,15 @@
     "remember": "Zapamiętaj mnie",
     "submit": "Zaloguj się",
     "noAccount": "Nie masz konta?",
-    "createAccount": "Załóż darmowe konto"
+    "createAccount": "Załóż darmowe konto",
+    "emailNotConfirmed": "Potwierdź adres e-mail, aby się zalogować.",
+    "resend": "Wyślij link ponownie"
   },
   "register": {
     "title": "Załóż darmowe konto",
     "subtitle": "Zajmie Ci to mniej niż minutę.",
     "name": "Imię",
     "surname": "Nazwisko",
-    "username": "Nazwa użytkownika",
     "email": "E-mail",
     "emailPlaceholder": "ty@przyklad.pl",
     "password": "Hasło",
@@ -53,8 +54,7 @@
   "errors": {
     "nameRequired": "Podaj imię.",
     "surnameRequired": "Podaj nazwisko.",
-    "usernameRequired": "Podaj nazwę użytkownika.",
-    "length": "Od 3 do 15 znaków.",
+    "length": "Maksymalnie 50 znaków.",
     "emailRequired": "Podaj adres e-mail.",
     "emailInvalid": "Podaj poprawny adres e-mail.",
     "passwordRequired": "Podaj hasło.",
@@ -63,19 +63,92 @@
     "mismatch": "Hasła nie są takie same.",
     "terms": "Zaakceptuj regulamin i politykę prywatności.",
     "emailTaken": "Ten e-mail jest już zajęty.",
-    "usernameTaken": "Ta nazwa użytkownika jest zajęta.",
     "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
     "generic": "Coś poszło nie tak. Spróbuj ponownie później.",
     "server": {
       "email": "Podaj poprawny adres e-mail.",
-      "username": "Nazwa użytkownika musi mieć od 3 do 15 znaków.",
-      "name": "Imię musi mieć od 3 do 15 znaków.",
-      "surname": "Nazwisko musi mieć od 3 do 15 znaków.",
-      "password": "Hasło musi mieć co najmniej 8 znaków."
+      "name": "Imię musi mieć od 1 do 50 znaków.",
+      "surname": "Nazwisko musi mieć od 1 do 50 znaków.",
+      "password": "Hasło musi mieć co najmniej 8 znaków i cyfrę."
     }
   },
-  "toast": {
-    "soon": "Funkcja będzie dostępna wkrótce.",
-    "registered": "Konto zostało utworzone. Sprawdź skrzynkę e-mail."
+  "layout": {
+    "footerBack": "Wróć do logowania",
+    "footerHome": "Strona główna"
+  },
+  "inbox": {
+    "title": "Sprawdź skrzynkę",
+    "registered": "Wysłaliśmy link na {{email}}. Link jest ważny 24 godziny.",
+    "resentConfirm": "Jeśli konto czeka na potwierdzenie, wysłaliśmy nowy link. Jest ważny przez 24 godziny.",
+    "spam": "Nie dostałeś wiadomości? Sprawdź folder spam albo",
+    "resend": "wyślij ponownie",
+    "resendIn": "wyślij ponownie za",
+    "resendButton": "Wyślij ponownie"
+  },
+  "forgot": {
+    "heading": "Nie pamiętasz hasła?",
+    "lead": "Podaj adres e-mail konta – wyślemy link do ustawienia nowego hasła. Link jest ważny przez 60 minut i działa tylko raz.",
+    "hint": "Jeśli przyszedłeś z logowania, adres jest już wpisany.",
+    "submit": "Wyślij link",
+    "sent": "Jeśli konto o tym adresie istnieje, wysłaliśmy link do ustawienia nowego hasła. Jest ważny przez 60 minut."
+  },
+  "expired": {
+    "submit": "Wyślij nowy link",
+    "confirm": {
+      "heading": "Link potwierdzający wygasł",
+      "lead": "Link do potwierdzenia adresu e-mail jest ważny przez 24 godziny i działa tylko raz. Ten wygasł albo został już użyty – wyślemy Ci nowy.",
+      "hint": "Podaj adres użyty przy rejestracji.",
+      "sent": "Jeśli konto czeka na potwierdzenie, wysłaliśmy nowy link. Jest ważny przez 24 godziny."
+    },
+    "reset": {
+      "heading": "Link do resetu hasła wygasł",
+      "lead": "Ze względów bezpieczeństwa link do zmiany hasła jest ważny przez 60 minut i działa tylko raz. Ten wygasł albo został już użyty.",
+      "hint": "Podaj adres e-mail swojego konta.",
+      "sent": "Jeśli konto o tym adresie istnieje, wysłaliśmy nowy link do zmiany hasła. Jest ważny przez 60 minut."
+    }
+  },
+  "reset": {
+    "heading": "Ustaw nowe hasło",
+    "lead": "Wpisz nowe hasło do swojego konta FR-TECH.",
+    "password": "Nowe hasło",
+    "confirmPassword": "Powtórz nowe hasło",
+    "rulesLabel": "Wymagania dotyczące hasła",
+    "rules": {
+      "length": "Co najmniej 8 znaków",
+      "digit": "Co najmniej jedna cyfra"
+    },
+    "ruleMet": "spełnione",
+    "ruleNotMet": "niespełnione",
+    "submit": "Zapisz nowe hasło",
+    "doneTitle": "Hasło zostało zmienione",
+    "doneText": "Możesz już zalogować się nowym hasłem.",
+    "login": "Zaloguj się"
+  },
+  "confirm": {
+    "loadingTitle": "Potwierdzamy Twój adres…",
+    "loadingText": "To potrwa tylko chwilę.",
+    "title": "Adres e-mail potwierdzony",
+    "text": "Dziękujemy! Twoje konto jest aktywne. Zaloguj się, aby korzystać ze wszystkich modułów FR-TECH – za darmo.",
+    "next": "Co dalej?",
+    "steps": {
+      "one": "Zajrzyj do panelu i wybierz pierwszy moduł.",
+      "two": "Ustaw tryb jasny lub ciemny – zapamiętamy wybór.",
+      "three": "Masz pomysł na narzędzie? Zgłoś go ze strony głównej."
+    },
+    "login": "Zaloguj się",
+    "goToApp": "Przejdź do aplikacji",
+    "errorTitle": "Nie udało się potwierdzić adresu",
+    "errorText": "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
+    "retry": "Spróbuj ponownie"
+  },
+  "unsubscribe": {
+    "heading": "Wyłączyć powiadomienia e-mail?",
+    "lead": "Nie będziemy wysyłać e-maili o nowych powiadomieniach. Powiadomienia w aplikacji zostaną bez zmian.",
+    "submit": "Wyłącz powiadomienia e-mail",
+    "doneTitle": "Powiadomienia e-mail wyłączone",
+    "doneText": "Nie wyślemy już e-maili o powiadomieniach na adres {{email}}. Możesz je włączyć ponownie w preferencjach.",
+    "invalidTitle": "Link jest nieaktualny",
+    "invalidText": "Powiadomienia e-mail wyłączysz też w preferencjach konta.",
+    "preferences": "Przejdź do preferencji"
   }
 }

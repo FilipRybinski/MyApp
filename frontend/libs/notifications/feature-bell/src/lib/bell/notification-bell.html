@@ -1,0 +1,227 @@
+<ng-container *transloco="let t">
+  <button
+    type="button"
+    class="relative inline-flex size-11 flex-none items-center justify-center rounded-[10px] border border-border bg-card text-foreground outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? panelId : null"
+    [attr.aria-label]="
+      store.unreadCount() > 0
+        ? t('notifications.bellUnread', { count: store.unreadCount() })
+        : t('notifications.bell')
+    "
+    (click)="toggle()"
+  >
+    <ng-icon name="lucideBell" size="20" aria-hidden="true" />
+    @if (store.unreadCount() > 0) {
+      <span
+        aria-hidden="true"
+        class="absolute -end-[7px] -top-[7px] flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-primary px-[5px] text-[11px] leading-4 font-bold text-primary-foreground"
+        >{{ badge() }}</span
+      >
+    }
+  </button>
+
+  @if (open()) {
+    <div
+      role="dialog"
+      [id]="panelId"
+      [attr.aria-label]="t('notifications.title')"
+      class="absolute end-0 top-[calc(100%+10px)] z-50 w-[min(380px,calc(100vw-32px))] overflow-hidden rounded-[14px] border border-border bg-card text-start text-sm text-card-foreground shadow-dropdown"
+    >
+      <div class="px-4 pt-3.5 pb-2.5">
+        <span class="text-base font-bold">{{ t('notifications.title') }}</span>
+      </div>
+
+      <div
+        role="tablist"
+        class="flex gap-1 px-3 pb-2.5"
+        [attr.aria-label]="t('notifications.filterLabel')"
+      >
+        @for (f of filters; track f) {
+          <button
+            type="button"
+            role="tab"
+            [attr.data-filter]="f"
+            [attr.aria-selected]="filter() === f"
+            [attr.tabindex]="filter() === f ? 0 : -1"
+            class="min-h-8 rounded-lg px-3 text-[13px] font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            [class]="
+              filter() === f
+                ? 'bg-accent text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
+            "
+            (click)="selectFilter(f)"
+            (keydown)="onTabKeydown($event)"
+          >
+            {{ t(filterKeys[f]) }}
+          </button>
+        }
+      </div>
+
+      <div class="max-h-[360px] overflow-y-auto" role="tabpanel">
+        @if (store.isLoading()) {
+          <p
+            role="status"
+            class="m-0 border-t border-border px-4 py-7 text-center text-muted-foreground"
+          >
+            {{ t('notifications.loading') }}
+          </p>
+        } @else {
+          @for (item of visible(); track item.id) {
+            <div
+              class="flex items-stretch border-t border-border hover:bg-accent"
+              [class.bg-accent-soft]="!item.read"
+            >
+              <button
+                type="button"
+                class="flex min-w-0 flex-1 items-start gap-3 px-4 py-3 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+                (click)="openItem(item)"
+              >
+                @if (item.type === 'user') {
+                  <span
+                    aria-hidden="true"
+                    class="flex size-9 flex-none items-center justify-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground"
+                    >{{ item.sender?.initials }}</span
+                  >
+                } @else {
+                  <span
+                    aria-hidden="true"
+                    class="flex size-9 flex-none items-center justify-center rounded-[10px] bg-accent text-brand"
+                  >
+                    <ng-icon
+                      [name]="
+                        item.type === 'update'
+                          ? 'lucideSparkles'
+                          : 'lucideMegaphone'
+                      "
+                      size="18"
+                    />
+                  </span>
+                }
+                <span class="flex min-w-0 flex-1 flex-col gap-[3px]">
+                  <span class="flex items-center gap-1.5 text-xs">
+                    <span class="font-semibold text-brand">{{
+                      t(typeKeys[item.type])
+                    }}</span>
+                    <span class="text-muted-foreground"
+                      >· {{ time(item) }}</span
+                    >
+                    @if (!item.read) {
+                      <span
+                        role="img"
+                        class="ms-0.5 size-2 rounded-full bg-primary"
+                        [attr.aria-label]="t('notifications.unread')"
+                      ></span>
+                    }
+                  </span>
+                  <span class="text-sm font-semibold">{{ item.title }}</span>
+                  <span
+                    class="text-[13px] leading-[1.45] text-muted-foreground"
+                    >{{ item.text }}</span
+                  >
+                </span>
+              </button>
+              <button
+                type="button"
+                class="flex w-10 flex-none justify-center pt-3.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+                [attr.aria-label]="
+                  t('notifications.remove', { title: item.title })
+                "
+                (click)="removeItem(item)"
+              >
+                <ng-icon name="lucideTrash2" size="16" aria-hidden="true" />
+              </button>
+            </div>
+          } @empty {
+            <p
+              class="m-0 border-t border-border px-4 py-7 text-center text-muted-foreground"
+            >
+              {{
+                store.notifications().length === 0
+                  ? t('notifications.emptyAll')
+                  : t('notifications.emptyFilter')
+              }}
+            </p>
+          }
+        }
+      </div>
+
+      <div
+        class="flex min-h-12 items-center justify-between gap-2 border-t border-border bg-background px-4 py-1.5"
+        aria-live="polite"
+      >
+        @if (confirmingRemoveAll()) {
+          <span class="text-[13px] font-semibold">{{
+            t('notifications.confirmRemoveAll')
+          }}</span>
+          <span class="flex gap-1.5">
+            <button
+              type="button"
+              class="min-h-8 rounded-lg border border-border bg-card px-3 text-[13px] font-semibold"
+              (click)="confirmingRemoveAll.set(false)"
+            >
+              {{ t('notifications.cancel') }}
+            </button>
+            <button
+              type="button"
+              class="min-h-8 rounded-lg bg-primary px-3 text-[13px] font-semibold text-primary-foreground"
+              (click)="removeAll()"
+            >
+              {{ t('notifications.confirm') }}
+            </button>
+          </span>
+        } @else if (store.lastRemoved(); as removed) {
+          <span class="text-[13px] text-muted-foreground">{{
+            t(removedKey(), { count: removed.length })
+          }}</span>
+          <button
+            type="button"
+            class="py-1.5 text-[13px] font-semibold text-brand"
+            (click)="undo()"
+          >
+            {{ t('notifications.undo') }}
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="py-1.5 text-[13px] font-semibold text-brand disabled:cursor-default disabled:opacity-45"
+            [disabled]="!hasUnreadVisible()"
+            (click)="markAllRead()"
+          >
+            {{ t('notifications.markAllRead') }}
+          </button>
+          <button
+            type="button"
+            class="py-1.5 text-[13px] font-semibold text-muted-foreground disabled:cursor-default disabled:opacity-45"
+            [disabled]="visible().length === 0"
+            (click)="askRemoveAll()"
+          >
+            {{ t('notifications.removeAll') }}
+          </button>
+        }
+      </div>
+
+      @if (store.isGuest()) {
+        <p
+          class="m-0 border-t border-border px-4 py-3 text-[13px] leading-[1.45] text-muted-foreground"
+        >
+          <a
+            class="font-semibold text-brand hover:underline"
+            [routerLink]="loginPath"
+            (click)="close()"
+            >{{ t('notifications.guestLogin') }}</a>{{
+            t('notifications.guestHint')
+          }}
+        </p>
+      } @else {
+        <a
+          class="block border-t border-border px-4 py-3 text-center font-semibold text-brand hover:underline"
+          [routerLink]="allNotificationsPath"
+          (click)="close()"
+          >{{ t('notifications.seeAll') }}</a
+        >
+      }
+    </div>
+  }
+</ng-container>

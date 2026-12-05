@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error" xml:space="preserve">
+    <value>An unexpected error occurred. Try again later.</value>
+    <comment>Any unhandled server error (code Error).</comment>
+  </data>
+  <data name="InternalClient" xml:space="preserve">
+    <value>A service is temporarily unavailable. Try again in a moment.</value>
+    <comment>Exception key: InternalClientException.</comment>
+  </data>
+  <data name="InvalidBody" xml:space="preserve">
+    <value>The request data is missing or invalid.</value>
+    <comment>Body that is not valid JSON or is missing.</comment>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>The value is invalid.</value>
+    <comment>A field that could not be read (wrong type or format).</comment>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>Correct the highlighted fields.</value>
+    <comment>Reason of a 400 VALIDATION_FAILED response.</comment>
+  </data>
+</root>

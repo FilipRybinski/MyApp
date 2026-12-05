@@ -5,7 +5,8 @@
  * convention), so keep the names and change only the values. Every
  * *-foreground is the text color on top of its pair.
  */
-:root {
+:root,
+.theme-light {
   --background: #ffffff;
   --foreground: #0a1628;
 
@@ -26,10 +27,10 @@
   /* Not in the mockups' palette; values from SPEC §4.4. */
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --success: var(--palette-green-600);
+  --success: #15803d; /* FR-TECH 2026-12-05: snackbar */
   --success-foreground: var(--palette-neutral-50);
-  --warning: var(--palette-amber-500);
-  --warning-foreground: var(--palette-neutral-950);
+  --warning: #b45309;
+  --warning-foreground: var(--palette-neutral-50);
   --info: var(--palette-sky-600);
   --info-foreground: var(--palette-neutral-50);
 
@@ -60,6 +61,10 @@
   --nav: rgb(255 255 255 / 0.85); /* translucent pill navbar */
   --dots: #d6e4f7; /* dot pattern of hero sections */
   --scrim: rgb(10 22 40 / 0.35); /* overlay under the mobile menu */
+  /* unread notification row: accent at 45% (Palette, 2026-12-05) */
+  --accent-soft: color-mix(in srgb, var(--accent) 45%, transparent);
+  /* dropdowns of the top bar (bell, gear) */
+  --shadow-dropdown: 0 16px 40px rgb(10 22 40 / 0.22);
   --shadow-card:
     0 1px 2px rgb(10 22 40 / 0.06), 0 8px 24px rgb(37 99 235 / 0.08);
   --shadow-card-strong:
@@ -86,9 +91,9 @@
 
   --destructive: #f87171;
   --destructive-foreground: #0d1424;
-  --success: var(--palette-green-500);
+  --success: #4ade80;
   --success-foreground: var(--palette-neutral-950);
-  --warning: var(--palette-amber-500);
+  --warning: #fbbf24;
   --warning-foreground: var(--palette-neutral-950);
   --info: var(--palette-sky-500);
   --info-foreground: var(--palette-neutral-950);
@@ -119,6 +124,7 @@
   --nav: rgb(20 29 49 / 0.85);
   --dots: #1e2a44;
   --scrim: rgb(0 0 0 / 0.55);
+  --accent-soft: color-mix(in srgb, var(--accent) 45%, transparent);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
   --shadow-card-strong:
     0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.3);

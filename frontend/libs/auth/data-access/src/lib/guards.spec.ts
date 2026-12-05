@@ -10,11 +10,32 @@ import {
   provideRouter,
 } from '@angular/router';
 import { signal } from '@angular/core';
+import {
+  type FeatureFlag,
+  FeatureFlags,
+} from '@myapp/shared/data-access-feature-flags';
 
 import { AuthStore } from './auth-store';
-import { authGuard, guestGuard, safeReturnUrl } from './guards';
+import {
+  authGuard,
+  featureGuard,
+  guestGuard,
+  publicGuard,
+  safeReturnUrl,
+} from './guards';
 
-function setup(authenticated: boolean) {
+function setup(
+  authenticated: boolean,
+  enabled: readonly FeatureFlag[] = ['dashboard'],
+) {
+  const fakeFlags = {
+    load: vi.fn(async () => ({
+      dashboard: enabled.includes('dashboard'),
+      finance: enabled.includes('finance'),
+      management: enabled.includes('management'),
+      marketplace: enabled.includes('marketplace'),
+    })),
+  };
   const status = signal<'unknown' | 'authenticated' | 'anonymous'>('unknown');
   const fakeStore = {
     status,
@@ -24,7 +45,11 @@ function setup(authenticated: boolean) {
     }),
   };
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), { provide: AuthStore, useValue: fakeStore }],
+    providers: [
+      provideRouter([]),
+      { provide: AuthStore, useValue: fakeStore },
+      { provide: FeatureFlags, useValue: fakeFlags },
+    ],
   });
   return fakeStore;
 }
@@ -79,10 +104,40 @@ describe('guestGuard', () => {
     expect(await run(guestGuard, segments('login'))).toBe(true);
   });
 
-  it('sends a signed-in user to the app', async () => {
+  it('sends a signed-in user to the dashboard', async () => {
     setup(true);
     expect(await redirectOf(run(guestGuard, segments('login')))).toBe(
       '/app/dashboard',
+    );
+    expect(await redirectOf(run(guestGuard, segments()))).toBe(
+      '/app/dashboard',
+    );
+  });
+
+  it('keeps a signed-in user on the landing page while the panel is off', async () => {
+    setup(true, []);
+    expect(await run(guestGuard, segments())).toBe(true);
+    expect(await redirectOf(run(guestGuard, segments('login')))).toBe('/');
+  });
+});
+
+describe('publicGuard', () => {
+  it('lets everyone in', async () => {
+    setup(false);
+    expect(await run(publicGuard, segments('cv'))).toBe(true);
+  });
+});
+
+describe('featureGuard', () => {
+  it('lets in while the flag is on', async () => {
+    setup(false, ['finance']);
+    expect(await run(featureGuard('finance'), segments('finance'))).toBe(true);
+  });
+
+  it('sends to the start page while the flag is off', async () => {
+    setup(true, ['dashboard']);
+    expect(await redirectOf(run(featureGuard('finance'), segments()))).toBe(
+      '/',
     );
   });
 });

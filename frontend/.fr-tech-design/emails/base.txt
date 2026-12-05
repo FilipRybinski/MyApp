@@ -1,0 +1,14 @@
+{{title}}
+
+{{#if greeting}}{{greeting}}
+
+{{/if}}{{body_text}}
+
+{{#if cta_url}}{{cta_label}}: {{cta_url}}
+
+{{/if}}{{#if note}}{{note}}
+
+{{/if}}--
+{{footer_reason}}
+{{#if unsubscribe_url}}Zarządzaj powiadomieniami: {{unsubscribe_url}}
+{{/if}}© {{year}} FR-TECH · {{app_url}}

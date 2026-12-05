@@ -14,14 +14,13 @@ const emailField = z.pipe(
   z.email(message('auth.errors.emailInvalid')),
 );
 
-/** Name-like fields: required, then the backend's 3–15 characters. */
+/** Name and surname: required (not only spaces), at most 50 characters. */
 const nameField = (required: AuthKey) =>
   z
     .string()
     .check(
       z.trim(),
       z.minLength(1, message(required)),
-      z.minLength(SIGN_UP_RULES.nameMin, message('auth.errors.length')),
       z.maxLength(SIGN_UP_RULES.nameMax, message('auth.errors.length')),
     );
 
@@ -42,7 +41,6 @@ export type LoginModel = z.input<typeof loginSchema>;
 export const registerSchema = z.object({
   name: nameField('auth.errors.nameRequired'),
   surname: nameField('auth.errors.surnameRequired'),
-  username: nameField('auth.errors.usernameRequired'),
   email: emailField,
   password: z
     .string()
@@ -62,3 +60,42 @@ export const registerSchema = z.object({
     .check(z.refine((accepted) => accepted, message('auth.errors.terms'))),
 });
 export type RegisterModel = z.input<typeof registerSchema>;
+
+/** "Wyślij link": only the e-mail. */
+export const emailSchema = z.object({ email: emailField });
+export type EmailModel = z.input<typeof emailSchema>;
+
+/**
+ * New password (reset link): the same rules as registration. The live
+ * checklist uses PASSWORD_RULES; matching is a cross-field rule of the form.
+ */
+export const resetPasswordSchema = z.object({
+  password: z
+    .string()
+    .check(
+      z.minLength(1, message('auth.errors.passwordRequired')),
+      z.minLength(
+        SIGN_UP_RULES.passwordMin,
+        message('auth.errors.passwordWeak'),
+      ),
+      z.regex(/\d/, message('auth.errors.passwordWeak')),
+    ),
+  confirmPassword: z
+    .string()
+    .check(z.minLength(1, message('auth.errors.confirmRequired'))),
+});
+export type ResetPasswordModel = z.input<typeof resetPasswordSchema>;
+
+/** One line of the live password checklist. */
+export interface PasswordRule {
+  label: AuthKey;
+  test(password: string): boolean;
+}
+
+export const PASSWORD_RULES: readonly PasswordRule[] = [
+  {
+    label: 'auth.reset.rules.length',
+    test: (password) => password.length >= SIGN_UP_RULES.passwordMin,
+  },
+  { label: 'auth.reset.rules.digit', test: (password) => /\d/.test(password) },
+];

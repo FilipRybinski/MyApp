@@ -1,0 +1,23 @@
+{
+  "name": "notifications-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/notifications/data-access/src",
+  "prefix": "app",
+  "projectType": "library",
+  "tags": ["type:data-access", "scope:notifications"],
+  "// targets": "to see all targets run: nx show project notifications-data-access --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "options": {
+        "commands": [
+          "ngc -p libs/notifications/data-access/tsconfig.lib.json --noEmit",
+          "tsc -p libs/notifications/data-access/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

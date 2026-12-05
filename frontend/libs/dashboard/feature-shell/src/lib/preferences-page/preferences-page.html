@@ -1,0 +1,190 @@
+<ng-container *transloco="let t">
+  <header>
+    <p class="m-0 mb-1.5 text-[13px] text-muted-foreground">
+      {{ t('dashboard.preferences.breadcrumb') }}
+    </p>
+    <h1
+      class="m-0 mb-1.5 text-[30px] leading-tight font-bold tracking-[-0.02em]"
+    >
+      {{ t('dashboard.preferences.title') }}
+    </h1>
+    <p class="m-0 text-[15px] leading-normal text-muted-foreground">
+      {{ t('dashboard.preferences.lead') }}
+    </p>
+  </header>
+
+  <section
+    aria-labelledby="pf-look"
+    class="flex flex-col gap-3.5 rounded-[14px] border border-border bg-card p-6 shadow-card"
+  >
+    <h2 id="pf-look" class="m-0 text-lg font-semibold">
+      {{ t('dashboard.preferences.theme.heading') }}
+    </h2>
+    <p class="-mt-2 mb-0 text-sm leading-normal text-muted-foreground">
+      {{ t('dashboard.preferences.theme.hint') }}
+    </p>
+    <div
+      role="radiogroup"
+      aria-labelledby="pf-look"
+      class="flex flex-wrap gap-3"
+    >
+      @for (option of themes; track option.value) {
+        @let checked = preferences.theme() === option.value;
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="checked"
+          [attr.tabindex]="checked ? 0 : -1"
+          class="flex flex-[1_1_150px] cursor-pointer flex-col gap-2.5 rounded-xl border-[1.5px] bg-background p-3 text-start text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          [class]="
+            checked ? 'border-primary ring-3 ring-primary/22' : 'border-border'
+          "
+          (click)="selectTheme(option.value)"
+          (keydown)="
+            onRadioKeydown($event, themeValues, option.value, selectThemeFn)
+          "
+        >
+          @if (option.value === 'system') {
+            <span
+              aria-hidden="true"
+              class="relative flex h-16 overflow-hidden rounded-lg border border-border"
+            >
+              <span class="theme-light flex-1 bg-background"></span>
+              <span class="dark flex-1 bg-background"></span>
+              <span
+                class="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-1.5"
+              >
+                <span class="h-2 w-[70%] rounded bg-brand/60"></span>
+                <span class="h-2 w-[40%] rounded bg-primary"></span>
+              </span>
+            </span>
+          } @else {
+            <span
+              aria-hidden="true"
+              class="flex h-16 flex-col justify-end gap-1.5 rounded-lg border border-border bg-background p-2.5"
+              [class]="option.previewClass"
+            >
+              <span class="h-2 w-[70%] rounded bg-accent"></span>
+              <span class="h-2 w-[40%] rounded bg-primary"></span>
+            </span>
+          }
+          <span class="flex items-center justify-between text-sm font-semibold">
+            {{ t(option.label) }}
+            <span
+              aria-hidden="true"
+              class="size-[18px] flex-none rounded-full"
+              [class]="
+                checked
+                  ? 'border-[5px] border-primary'
+                  : 'border-2 border-border'
+              "
+            ></span>
+          </span>
+          <span class="text-[13px] leading-[1.45] text-muted-foreground">{{
+            t(option.description)
+          }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="pf-lang"
+    class="flex flex-col gap-3.5 rounded-[14px] border border-border bg-card p-6 shadow-card"
+  >
+    <h2 id="pf-lang" class="m-0 text-lg font-semibold">
+      {{ t('dashboard.preferences.language.heading') }}
+    </h2>
+    <p class="-mt-2 mb-0 text-sm leading-normal text-muted-foreground">
+      {{ t('dashboard.preferences.language.hint') }}
+    </p>
+    <div
+      role="radiogroup"
+      aria-labelledby="pf-lang"
+      class="flex flex-col gap-2"
+    >
+      @for (option of languages; track option.value) {
+        @let checked = preferences.language() === option.value;
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="checked"
+          [attr.tabindex]="checked ? 0 : -1"
+          class="flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xl border-[1.5px] bg-background px-3.5 py-2.5 text-start text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          [class]="
+            checked ? 'border-primary ring-3 ring-primary/22' : 'border-border'
+          "
+          (click)="selectLanguage(option.value)"
+          (keydown)="
+            onRadioKeydown(
+              $event,
+              languageValues,
+              option.value,
+              selectLanguageFn
+            )
+          "
+        >
+          <span
+            aria-hidden="true"
+            class="flex h-7 w-9 flex-none items-center justify-center rounded-md bg-accent text-xs font-bold text-brand"
+            >{{ option.code }}</span
+          >
+          <span class="flex flex-1 flex-col">
+            <span class="text-sm font-semibold">{{ t(option.label) }}</span>
+            <span
+              class="text-[13px] text-muted-foreground"
+              [attr.lang]="option.value"
+              >{{ t(option.native) }}</span
+            >
+          </span>
+          <span
+            aria-hidden="true"
+            class="size-[18px] flex-none rounded-full"
+            [class]="
+              checked ? 'border-[5px] border-primary' : 'border-2 border-border'
+            "
+          ></span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="pf-notif"
+    class="flex flex-col gap-3.5 rounded-[14px] border border-border bg-card p-6 shadow-card"
+  >
+    <h2 id="pf-notif" class="m-0 text-lg font-semibold">
+      {{ t('dashboard.preferences.notifications.heading') }}
+    </h2>
+    <button
+      type="button"
+      role="switch"
+      [attr.aria-checked]="preferences.emailNotifications()"
+      class="flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xl border-[1.5px] border-border bg-background px-3.5 py-2.5 text-start text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      (click)="toggleEmail()"
+    >
+      <span class="flex flex-1 flex-col">
+        <span class="text-sm font-semibold">{{
+          t('dashboard.preferences.notifications.email')
+        }}</span>
+        <span class="text-[13px] leading-[1.45] text-muted-foreground">{{
+          t('dashboard.preferences.notifications.emailHint')
+        }}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        class="relative h-[26px] w-11 flex-none rounded-full transition-colors"
+        [class]="preferences.emailNotifications() ? 'bg-primary' : 'bg-border'"
+      >
+        <span
+          class="absolute start-[3px] top-[3px] size-5 rounded-full bg-primary-foreground transition-transform motion-reduce:transition-none"
+          [class.translate-x-[18px]]="preferences.emailNotifications()"
+        ></span>
+      </span>
+    </button>
+  </section>
+
+  <p class="m-0 text-center text-[13px] text-muted-foreground">
+    {{ t('dashboard.preferences.more') }}
+  </p>
+</ng-container>

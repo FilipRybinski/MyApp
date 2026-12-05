@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import { mockIdentity } from './support/identity-mock';
 
@@ -29,15 +29,39 @@ test('theme toggle switches to light mode and remembers it', async ({
   await expect(page.locator('html')).not.toHaveClass(/dark/);
 });
 
-test('language toggle switches the page to English', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Zmień język na angielski' }).click();
+test(
+  'language toggle switches the page to English',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('button', { name: 'Język: polski. Zmień na angielski' })
+      .click();
+    await expectEnglish(page);
+  },
+);
+
+test(
+  'the mobile menu has the language row',
+  { tag: '@mobile' },
+  async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page
+      .getByRole('button', { name: 'Język: polski. Zmień na angielski' })
+      .filter({ visible: true })
+      .click();
+    await expectEnglish(page);
+  },
+);
+
+async function expectEnglish(page: Page) {
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'cost a thing',
   );
   await expect(page).toHaveTitle('FR-TECH: free tools for everyone');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-});
+}
 
 test(
   'navigates from the landing page to the CV page',

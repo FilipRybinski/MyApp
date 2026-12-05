@@ -20,12 +20,23 @@
     "Host": ""
   },
   "RoutesConfiguration": {
-    "QueueMailerRoutes": {
+    "ActionTokensRoutes": {
+      "Issue": "",
+      "Consume": "",
+      "Check": "",
+      "Revoke": ""
+    },
+    "MailerRoutes": {
       "SendConfirmationEmail": "",
-      "SendResetPasswordEmail": ""
+      "SendResetPasswordEmail": "",
+      "SendNotificationEmail": ""
     },
     "NotificationRoutes": {
 
+    },
+    "IdentityRoutes": {
+      "GetUser": "",
+      "CreateUnsubscribeLink": ""
     }
   }
 }

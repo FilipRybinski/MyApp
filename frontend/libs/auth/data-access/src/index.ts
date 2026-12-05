@@ -7,3 +7,4 @@ export * from './lib/auth-queries';
 export * from './lib/auth-store';
 export * from './lib/credentials.interceptor';
 export * from './lib/guards';
+export * from './lib/preferences-sync';

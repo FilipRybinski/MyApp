@@ -15,8 +15,8 @@
     "register": "Załóż konto",
     "contactMe": "Napisz do mnie",
     "contact": "Kontakt",
-    "offer": "Oferta",
-    "about": "O nas"
+    "about": "O nas",
+    "dashboard": "Pulpit"
   },
   "menu": {
     "open": "Menu",
@@ -28,8 +28,9 @@
     "dark": "Tryb ciemny"
   },
   "language": {
-    "switch": "Zmień język na angielski",
-    "short": "EN"
+    "switch": "Język: polski. Zmień na angielski",
+    "short": "PL",
+    "menuLabel": "Język"
   },
   "titles": {
     "home": "FR-TECH: darmowe narzędzia dla każdego",
@@ -41,11 +42,107 @@
     "messages": "Wiadomości | FR-TECH",
     "calendar": "Kalendarz | FR-TECH",
     "files": "Pliki | FR-TECH",
-    "settings": "Ustawienia | FR-TECH"
+    "settings": "Ustawienia | FR-TECH",
+    "forgotPassword": "Nie pamiętasz hasła? | FR-TECH",
+    "confirmEmail": "Potwierdzenie adresu e-mail | FR-TECH",
+    "resetPassword": "Nowe hasło | FR-TECH",
+    "preferences": "Preferencje | FR-TECH",
+    "unsubscribe": "Powiadomienia e-mail | FR-TECH"
   },
   "pwa": {
     "updateReady": "Dostępna jest nowa wersja FR-TECH.",
     "reload": "Odśwież",
     "unrecoverable": "Aplikacja wymaga ponownego załadowania, aby działać poprawnie."
+  },
+  "apiErrors": {
+    "offline": {
+      "title": "Brak połączenia z internetem",
+      "text": "Sprawdź połączenie i spróbuj ponownie."
+    },
+    "network": {
+      "title": "Serwer nie odpowiada",
+      "text": "Spróbuj ponownie za chwilę."
+    },
+    "server": {
+      "title": "Coś poszło nie tak",
+      "text": "Serwer nie odpowiada. Spróbuj ponownie za chwilę."
+    },
+    "tooManyRequests": {
+      "title": "Za dużo prób",
+      "text": "Spróbuj ponownie za {{seconds}} s."
+    },
+    "tooManyRequestsLater": {
+      "title": "Za dużo prób",
+      "text": "Spróbuj ponownie za chwilę."
+    },
+    "unauthorized": {
+      "title": "Sesja wygasła",
+      "text": "Zaloguj się ponownie."
+    },
+    "forbidden": {
+      "title": "Brak uprawnień",
+      "text": "Nie możesz wykonać tej operacji."
+    },
+    "notFound": {
+      "title": "Nie znaleziono",
+      "text": "To mogło zostać już usunięte."
+    },
+    "validation": {
+      "title": "Popraw dane",
+      "text": "Sprawdź wprowadzone dane i spróbuj ponownie."
+    },
+    "generic": {
+      "title": "Nie udało się wykonać operacji",
+      "text": "Spróbuj ponownie."
+    }
+  },
+  "notifications": {
+    "title": "Powiadomienia",
+    "bell": "Powiadomienia",
+    "bellUnread": "Powiadomienia, nowe: {{count}}",
+    "filterLabel": "Filtr powiadomień",
+    "filters": {
+      "all": "Wszystkie",
+      "updates": "Aktualizacje",
+      "messages": "Wiadomości"
+    },
+    "types": {
+      "update": "Aktualizacja",
+      "admin": "Administrator",
+      "user": "Wiadomość"
+    },
+    "unread": "Nieprzeczytane",
+    "remove": "Usuń: {{title}}",
+    "emptyAll": "Nie masz żadnych powiadomień.",
+    "emptyFilter": "Brak powiadomień w tej kategorii.",
+    "loading": "Wczytywanie powiadomień…",
+    "markAllRead": "Oznacz wszystkie jako przeczytane",
+    "removeAll": "Usuń wszystkie",
+    "confirmRemoveAll": "Usunąć wszystkie powiadomienia?",
+    "cancel": "Anuluj",
+    "confirm": "Usuń",
+    "removed": {
+      "one": "Usunięto 1 powiadomienie.",
+      "few": "Usunięto {{count}} powiadomienia.",
+      "many": "Usunięto {{count}} powiadomień."
+    },
+    "undo": "Cofnij",
+    "guestLogin": "Zaloguj się",
+    "guestHint": ", aby otrzymywać też wiadomości od administratora i innych użytkowników.",
+    "seeAll": "Zobacz wszystkie powiadomienia"
+  },
+  "snackbar": {
+    "region": "Powiadomienia o akcjach",
+    "close": "Zamknij powiadomienie"
+  },
+  "preferencesSave": {
+    "saved": {
+      "title": "Zapisano zmiany",
+      "text": "Twoje preferencje zostały zaktualizowane."
+    },
+    "failed": {
+      "title": "Nie udało się zapisać",
+      "text": "Serwer nie odpowiada. Spróbuj ponownie za chwilę."
+    }
   }
 }

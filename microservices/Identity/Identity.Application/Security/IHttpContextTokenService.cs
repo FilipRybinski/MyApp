@@ -4,7 +4,8 @@ namespace Identity.Application.Security;
 
 public interface IHttpContextTokenService
 {
-    Guid? ExtractUserIdentityIdentifier();
+    /// <summary>Id of the user from a valid session cookie, or null for an anonymous request.</summary>
+    Task<Guid?> AuthenticateAsync();
     void Set(JwtDto jwt);
     void Remove();
 }

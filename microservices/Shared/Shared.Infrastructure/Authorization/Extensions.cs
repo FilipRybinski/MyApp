@@ -63,6 +63,9 @@ internal static class Extensions
             
             options.AddPolicy(AuthPolicies.External, policy => policy.AddAuthenticationSchemes(AuthPolicies.External).RequireAuthenticatedUser());
             options.AddPolicy(AuthPolicies.Internal, policy => policy.AddAuthenticationSchemes(AuthPolicies.Internal).RequireAuthenticatedUser());
+            options.AddPolicy(AuthPolicies.Admin, policy => policy.AddAuthenticationSchemes(AuthPolicies.External)
+                .RequireAuthenticatedUser()
+                .RequireRole(AuthPolicies.AdministratorRole));
         });
         
         return services;

@@ -1,0 +1,37 @@
+[
+  {
+    "Name": "Backend",
+    "Projects": [
+      {
+        "Path": "microservices\\ActionTokens\\ActionTokens.Api\\ActionTokens.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "microservices\\Mailer\\Mailer.Api\\Mailer.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "microservices\\Identity\\Identity.Api\\Identity.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "microservices\\Notification\\Notification.Api\\Notification.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "microservices\\FeatureFlags\\FeatureFlags.Api\\FeatureFlags.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "microservices\\Gateway\\Gateway.Api\\Gateway.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ]
+  }
+]

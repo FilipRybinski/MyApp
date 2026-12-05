@@ -87,6 +87,15 @@ const eslintConfig = [
                 'scope:shared',
               ],
             },
+            // Notifications differ for guests and signed-in users: they read auth.
+            {
+              sourceTag: 'scope:notifications',
+              onlyDependOnLibsWithTags: [
+                'scope:notifications',
+                'scope:auth',
+                'scope:shared',
+              ],
+            },
             {
               sourceTag: 'scope:web',
               onlyDependOnLibsWithTags: [
@@ -95,6 +104,7 @@ const eslintConfig = [
                 'scope:auth',
                 'scope:marketing',
                 'scope:dashboard',
+                'scope:notifications',
               ],
             },
           ],
